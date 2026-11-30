@@ -1,0 +1,24 @@
+$scales: 2, 3;
+
+// Primitive icon : carré de 1em (via --icon-size), couleur héritée du texte.
+.c-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: currentcolor;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @each $scale in $scales {
+    &.c-icon--x#{$scale} {
+      width: calc(var(--icon-size) * #{$scale});
+      height: calc(var(--icon-size) * #{$scale});
+    }
+  }
+}

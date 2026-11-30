@@ -1,0 +1,51 @@
+// Statistiques — layout uniquement (le skin fond/bordure/spacing vient de .c-card).
+// Deux variantes : --bar (KPI horizontaux centrés) et --list (lignes label/valeur à séparateurs).
+// Élements communs : __label (gris) et __value (gras dark).
+.c-stat {
+  margin: 0;
+
+  &__label {
+    color: var(--b-color-neutral-60);
+  }
+
+  &__value {
+    font-weight: bold;
+    color: var(--b-color-neutral-80);
+    margin: 0;
+  }
+}
+
+// Variante barre : rangée de KPI (score, série…)
+.c-stat--bar {
+  display: flex;
+  justify-content: space-between;
+
+  .c-stat__item {
+    text-align: center;
+  }
+
+  .c-stat__label {
+    display: block;
+    font-size: var(--b-font-size-small);
+    margin-bottom: var(--size-4);
+  }
+
+  .c-stat__value {
+    display: block;
+    font-size: var(--b-font-size-large);
+  }
+}
+
+// Variante liste : lignes label ↔ valeur avec séparateurs
+.c-stat--list {
+  .c-stat__item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--size-8) 0;
+    font-size: var(--font-size);
+
+    &:not(:last-child) {
+      border-bottom: var(--border);
+    }
+  }
+}

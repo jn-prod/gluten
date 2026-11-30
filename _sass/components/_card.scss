@@ -1,0 +1,70 @@
+// Composant skin réutilisable : fond, bordure, border-radius, spacing.
+// Le contenu (ex. .c-callout) se pose dessus et lit --card-fg pour la couleur de texte.
+.c-card {
+  --card-bg: transparent;
+  --card-bg-image: none; // si défini (url), s'affiche PAR-DESSUS --card-bg (= couleur de fallback)
+  --card-fg: var(--b-color-neutral-80);
+  --card-pad: var(--size-16); // medium par défaut
+  --card-radius: var(--size-8); // medium par défaut ; proportionnel à la taille
+
+  background-color: var(--card-bg);
+  background-image: var(--card-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--card-fg);
+  border: var(--border); // toutes les cards sont bordées
+  border-radius: var(--card-radius);
+  padding: var(--card-pad);
+}
+
+// Variantes pleines (fond + couleur de texte contrastée)
+.c-card--flat {
+  --card-bg: var(--b-color-neutral-0);
+  --card-fg: var(--b-color-neutral-80);
+}
+
+.c-card--neutral {
+  --card-bg: var(--b-color-neutral-10);
+  --card-fg: var(--b-color-neutral-80);
+}
+
+.c-card--brand {
+  --card-bg: var(--b-color-brand);
+  --card-fg: var(--b-color-neutral-0);
+}
+
+.c-card--info {
+  --card-bg: var(--b-color-semantic-info-background-muted);
+  --card-fg: var(--b-color-semantic-info-foreground);
+
+  border-color: var(--b-color-semantic-info-border);
+}
+
+.c-card--alert {
+  --card-bg: var(--b-color-semantic-alert-background-muted);
+  --card-fg: var(--b-color-semantic-alert-foreground);
+
+  border-color: var(--b-color-semantic-alert-border);
+}
+
+// Modificateur de bordure : bordure dark
+.c-card--outline {
+  border-color: var(--b-color-neutral-80);
+}
+
+// Spacings — padding + border-radius proportionnels (radius large = radius des images, --size-16)
+.c-card--small {
+  --card-pad: var(--size-8);
+  --card-radius: var(--size-4);
+}
+
+.c-card--medium {
+  --card-pad: var(--size-16);
+  --card-radius: var(--size-8);
+}
+
+.c-card--large {
+  --card-pad: var(--size-32);
+  --card-radius: var(--size-16);
+}

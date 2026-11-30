@@ -1,0 +1,38 @@
+# Site du quiz « Gluten ou pas gluten ? ».
+# Extrait de jn-prod/jn-prod (dernier build Jekyll, commit 7bd56ab).
+title: "Gluten ou pas gluten ?"
+description: "Un quiz pour rendre visible le réflexe quotidien : gluten ou pas gluten ?"
+url: "https://jn-prod.github.io"
+baseurl: "/gluten"
+lang: "fr"
+logo: "/images/icons/avatar.svg"
+og_image: "/images/og/og-default.png"
+
+author:
+  name: "Nicolas Jouanno"
+  email: "contact@nicolasjouanno.com"
+  handle: "@bynicolasjd"
+  url: "https://www.nicolasjouanno.com/"
+
+lsi: false
+# Même posture que le site d'origine : pas de plugin hors liste blanche.
+safe: true
+whitelist:
+  - jekyll-sitemap
+permalink: /:title:output_ext
+
+plugins:
+  - jekyll-sitemap
+
+markdown: kramdown
+highlighter: rouge
+future: false
+
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+  - package.json
+  - package-lock.json
+  - .github

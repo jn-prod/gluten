@@ -1,0 +1,23 @@
+---
+layout: base
+---
+
+<div class="c-layout__header-bar">
+  <header role="banner" class="c-layout__header">
+    <div class="c-navigation">
+      <a href="{{ '/' | relative_url }}" class="c-navigation__title u-link--dark">
+        {{ site.title }}
+      </a>
+    </div>
+  </header>
+</div>
+
+<main role="main" id="main-content" class="c-layout__content">{{ content }}</main>
+
+<footer role="contentinfo" class="c-layout__footer c-section c-section--compact">
+  <p>
+    © {{ site.time | date: "%Y" }},
+    <a href="{{ site.author.url }}">{{ site.author.name }}</a>.
+    Quiz extrait de <a href="https://github.com/jn-prod/jn-prod">jn-prod</a>.
+  </p>
+</footer>

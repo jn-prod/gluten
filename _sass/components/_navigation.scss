@@ -1,0 +1,32 @@
+.c-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--size-8);
+  max-width: var(--breakpoint-m);
+  margin: auto;
+
+  &__title {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-h5);
+  }
+
+  &__actions {
+    display: flex;
+  }
+
+  &__link-list {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: var(--size-8);
+
+    &-element {
+      display: flex;
+      justify-content: center;
+    }
+  }
+}

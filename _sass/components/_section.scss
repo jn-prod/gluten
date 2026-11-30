@@ -1,0 +1,80 @@
+@use "sass:map";
+
+$variants: (
+  "brand": (
+    "background": var(--b-color-brand),
+    "foreground": var(--b-color-neutral-0),
+  ),
+  "dark": (
+    "background": var(--b-color-neutral-80),
+    "foreground": var(--b-color-neutral-0),
+  ),
+  "light": (
+    "background": var(--b-color-neutral-0),
+    "foreground": var(--b-color-neutral-80),
+  ),
+);
+
+@mixin section-variantes($variants) {
+  @each $variant, $tokens in $variants {
+    &.c-section--#{$variant} {
+      background-color: map.get($tokens, "background");
+      color: map.get($tokens, "foreground");
+
+      a:not(.c-button) {
+        color: inherit;
+      }
+    }
+  }
+}
+
+.c-section {
+  padding: var(--section-spacing);
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-16);
+
+  &__title.c-section__title--center {
+    text-align: center;
+  }
+
+  &__cta {
+    display: flex;
+
+    &--center {
+      justify-content: center;
+    }
+  }
+
+  &.c-section--main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &.c-section--compact {
+    p {
+      margin: 0;
+    }
+  }
+
+  @include section-variantes($variants);
+}
+
+@media screen and (width <= 90rem) {
+  .c-section {
+    padding: var(--size-16);
+  }
+
+  .c-section--main.c-section {
+    flex-wrap: wrap;
+
+    .c-section__image {
+      order: 1;
+    }
+
+    .c-section__text {
+      order: 2;
+    }
+  }
+}

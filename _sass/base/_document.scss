@@ -1,0 +1,48 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+// Schéma clair déclaré, fond et texte explicites : sans eux, une webview en mode sombre
+// (navigateur intégré de X) peint le fond en noir sous un texte resté noir.
+html {
+  color-scheme: light;
+  font-size: 62.5%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--b-color-neutral-0);
+  color: var(--b-color-neutral-100);
+  font-size: var(--font-size);
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+@each $n in 1, 2, 3, 4, 5, 6 {
+  h#{$n} {
+    font-family: var(--font-family-heading);
+    font-weight: normal;
+    font-size: var(--font-size-h#{$n});
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--b-color-brand);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-16);
+}
+
+[hidden] {
+  display: none !important;
+}

@@ -1,0 +1,25 @@
+.c-progress {
+  display: block;
+  height: var(--size-8);
+  appearance: none;
+  border: none;
+  border-radius: var(--size-4);
+  overflow: hidden;
+  background: var(--b-color-neutral-40);
+
+  &::-webkit-progress-bar {
+    background: var(--b-color-neutral-40);
+    border-radius: var(--size-4);
+  }
+
+  &::-webkit-progress-value {
+    background: var(--b-color-brand);
+    border-radius: var(--size-4);
+    transition: width var(--b-duration-base) ease;
+  }
+
+  &::-moz-progress-bar {
+    background: var(--b-color-brand);
+    border-radius: var(--size-4);
+  }
+}

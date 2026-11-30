@@ -1,0 +1,31 @@
+// Couche de contenu : titre + texte centrés (+ CTA optionnel), posée sur une .c-card.
+// Le skin (fond, bordure, spacing) est porté par .c-card ; ici on lit --card-fg.
+.c-callout {
+  text-align: center;
+  margin-block: var(--size-32); // rythme externe des encarts autonomes
+
+  &__title {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-h3);
+    color: var(--card-fg);
+    margin-top: 0; // neutralise la marge par défaut quand le titre est un <h2>
+    margin-bottom: var(--size-8);
+  }
+
+  &__text {
+    color: var(--card-fg);
+    line-height: var(--line-height);
+    margin-bottom: var(--size-16);
+
+    // Encart sans CTA (note d’archive, « Le savais-tu ? ») : le texte est le dernier élément.
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    // Liens inline lisibles, héritent de la couleur de la card.
+    a {
+      color: var(--card-fg);
+      text-decoration: underline;
+    }
+  }
+}

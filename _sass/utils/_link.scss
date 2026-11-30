@@ -1,0 +1,10 @@
+// Lien « dark » : couleur dark, sans soulignement, souligné au survol/focus.
+.u-link--dark {
+  color: var(--b-color-neutral-80);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}

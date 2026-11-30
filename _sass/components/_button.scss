@@ -1,0 +1,108 @@
+@use "sass:map";
+
+$variants: (
+  "brand": (
+    "color": var(--b-color-brand),
+    "contrast": var(--b-color-neutral-0),
+  ),
+  "dark": (
+    "color": var(--b-color-neutral-80),
+    "contrast": var(--b-color-neutral-0),
+  ),
+  "light": (
+    "color": var(--b-color-neutral-0),
+    "contrast": var(--b-color-neutral-80),
+  ),
+);
+
+@mixin button-variantes($variants, $outline) {
+  @each $variant, $tokens in $variants {
+    $color: map.get($tokens, "color");
+    $contrast: map.get($tokens, "contrast");
+
+    @if $outline {
+      .c-button.c-button--#{$variant}-outline {
+        color: $color;
+        background-color: transparent;
+        border-color: $color;
+
+        &:hover,
+        &:focus-visible {
+          background-color: var(--b-color-neutral-80);
+          color: var(--b-color-neutral-0);
+        }
+      }
+    } @else {
+      .c-button.c-button--#{$variant} {
+        color: $contrast;
+        background-color: $color;
+        border-color: $color;
+
+        &:hover,
+        &:focus-visible {
+          border: var(--border);
+        }
+      }
+    }
+  }
+}
+
+.c-button {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--b-control-height);
+  padding: var(--size-4) var(--size-16);
+  border: var(--border);
+  border-color: transparent;
+  border-radius: var(--b-control-radius);
+  text-decoration: none;
+  color: var(--b-color-neutral-80);
+  font-weight: bold;
+  font-size: var(--b-control-font-size);
+  font-family: var(--font-family);
+
+  &--active,
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+@include button-variantes($variants, $outline: false);
+@include button-variantes($variants, $outline: true);
+
+.c-button--icon {
+  --icon-size: calc(var(--b-control-height) - 2 * var(--size-4));
+
+  padding: var(--size-4);
+  border-radius: 50%;
+  width: var(--b-control-height);
+  height: var(--b-control-height);
+  background: transparent;
+  border-color: transparent;
+  justify-content: center;
+
+  .c-icon {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    fill: currentcolor;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--b-color-neutral-80);
+    color: var(--b-color-neutral-0);
+    text-decoration: none;
+  }
+}
+
+.c-button--fullwidth {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.c-button[disabled] {
+  opacity: var(--b-disabled-opacity);
+  cursor: not-allowed;
+}

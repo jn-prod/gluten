@@ -1,0 +1,8 @@
+{
+  "name": "gluten",
+  "private": true,
+  "description": "Quiz Gluten ou pas gluten ?",
+  "dependencies": {
+    "modern-normalize": "^3.0.1"
+  }
+}
