@@ -32,11 +32,11 @@ jobs:
         run: node scripts/analytics/observatoire.mjs
 
       - name: Relever les allergènes
-        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        if: ${{ success() && steps.tests.outcome == 'success' }}
         run: node scripts/analytics/observatoire-allergenes.mjs
 
       - name: Persister les données
-        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        if: ${{ success() && steps.tests.outcome == 'success' }}
         run: |
           if [ -z "$(git status --porcelain -- _data/observatoire.json _data/allergenes.json)" ]; then
             echo 'Aucun changement.'
