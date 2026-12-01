@@ -1,0 +1,50 @@
+name: Observatoire du surcoût
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 5 1 * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: observatoire
+  cancel-in-progress: false
+
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Tester les scripts
+        id: tests
+        run: node --test scripts/analytics/*.test.mjs
+
+      - name: Relever les prix
+        run: node scripts/analytics/observatoire.mjs
+
+      - name: Relever les allergènes
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        run: node scripts/analytics/observatoire-allergenes.mjs
+
+      - name: Persister les données
+        if: ${{ !cancelled() && steps.tests.outcome == 'success' }}
+        run: |
+          if [ -z "$(git status --porcelain -- _data/observatoire.json _data/allergenes.json)" ]; then
+            echo 'Aucun changement.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- _data/observatoire.json _data/allergenes.json
+          git commit -m 'data(observatoire): relevé mensuel du surcoût sans gluten et des allergènes'
+          git pull --rebase
+          git push
