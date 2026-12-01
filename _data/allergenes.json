@@ -1,0 +1,152 @@
+{
+  "generated_at": "2026-11-16T12:57:16.965Z",
+  "source": {
+    "nom": "Open Food Facts",
+    "licence": "ODbL",
+    "url": "https://world.openfoodfacts.org"
+  },
+  "methode": "produits vendus en France dont les ingrédients sont saisis ; recette : allergène déclaré ou lu dans les ingrédients ; traces : mention « peut contenir » sans l'allergène dans la recette ; plancher, les traces ne sont saisies que si le contributeur les recopie",
+  "produits": 323823,
+  "allergenes": [
+    {
+      "allergene": "Lait",
+      "tag": "en:milk",
+      "recette": 106107,
+      "traces": 25939,
+      "part_recette": 32.8,
+      "part_traces": 8,
+      "part_totale": 40.8,
+      "traces_hors_recette": 11.9
+    },
+    {
+      "allergene": "Gluten",
+      "tag": "en:gluten",
+      "recette": 90629,
+      "traces": 20039,
+      "part_recette": 28,
+      "part_traces": 6.2,
+      "part_totale": 34.2,
+      "traces_hors_recette": 8.6
+    },
+    {
+      "allergene": "Soja",
+      "tag": "en:soybeans",
+      "recette": 37326,
+      "traces": 32721,
+      "part_recette": 11.5,
+      "part_traces": 10.1,
+      "part_totale": 21.6,
+      "traces_hors_recette": 11.4
+    },
+    {
+      "allergene": "Fruits à coque",
+      "tag": "en:nuts",
+      "recette": 26817,
+      "traces": 39835,
+      "part_recette": 8.3,
+      "part_traces": 12.3,
+      "part_totale": 20.6,
+      "traces_hors_recette": 13.4
+    },
+    {
+      "allergene": "Œufs",
+      "tag": "en:eggs",
+      "recette": 41886,
+      "traces": 23719,
+      "part_recette": 12.9,
+      "part_traces": 7.3,
+      "part_totale": 20.3,
+      "traces_hors_recette": 8.4
+    },
+    {
+      "allergene": "Moutarde",
+      "tag": "en:mustard",
+      "recette": 11840,
+      "traces": 15697,
+      "part_recette": 3.7,
+      "part_traces": 4.8,
+      "part_totale": 8.5,
+      "traces_hors_recette": 5
+    },
+    {
+      "allergene": "Sésame",
+      "tag": "en:sesame-seeds",
+      "recette": 7256,
+      "traces": 19462,
+      "part_recette": 2.2,
+      "part_traces": 6,
+      "part_totale": 8.3,
+      "traces_hors_recette": 6.1
+    },
+    {
+      "allergene": "Poisson",
+      "tag": "en:fish",
+      "recette": 15605,
+      "traces": 9458,
+      "part_recette": 4.8,
+      "part_traces": 2.9,
+      "part_totale": 7.7,
+      "traces_hors_recette": 3.1
+    },
+    {
+      "allergene": "Céleri",
+      "tag": "en:celery",
+      "recette": 8889,
+      "traces": 14717,
+      "part_recette": 2.7,
+      "part_traces": 4.5,
+      "part_totale": 7.3,
+      "traces_hors_recette": 4.7
+    },
+    {
+      "allergene": "Arachide",
+      "tag": "en:peanuts",
+      "recette": 5523,
+      "traces": 13087,
+      "part_recette": 1.7,
+      "part_traces": 4,
+      "part_totale": 5.7,
+      "traces_hors_recette": 4.1
+    },
+    {
+      "allergene": "Sulfites",
+      "tag": "en:sulphur-dioxide-and-sulphites",
+      "recette": 11287,
+      "traces": 4583,
+      "part_recette": 3.5,
+      "part_traces": 1.4,
+      "part_totale": 4.9,
+      "traces_hors_recette": 1.5
+    },
+    {
+      "allergene": "Crustacés",
+      "tag": "en:crustaceans",
+      "recette": 4098,
+      "traces": 8920,
+      "part_recette": 1.3,
+      "part_traces": 2.8,
+      "part_totale": 4,
+      "traces_hors_recette": 2.8
+    },
+    {
+      "allergene": "Mollusques",
+      "tag": "en:molluscs",
+      "recette": 3221,
+      "traces": 7272,
+      "part_recette": 1,
+      "part_traces": 2.2,
+      "part_totale": 3.2,
+      "traces_hors_recette": 2.3
+    },
+    {
+      "allergene": "Lupin",
+      "tag": "en:lupin",
+      "recette": 918,
+      "traces": 2740,
+      "part_recette": 0.3,
+      "part_traces": 0.8,
+      "part_totale": 1.1,
+      "traces_hors_recette": 0.8
+    }
+  ]
+}
