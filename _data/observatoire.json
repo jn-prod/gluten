@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-11-15T09:24:44.821Z",
+  "periode": {
+    "depuis": "2025-11-15",
+    "jusqu": "2026-11-15"
+  },
+  "source": {
+    "nom": "Open Prices, Open Food Facts",
+    "licence": "ODbL",
+    "url": "https://prices.openfoodfacts.org"
+  },
+  "methode": "médiane au kilo des médianes par produit, prix saisis en France ; sans gluten : label ou catégorie sans gluten",
+  "produits": [
+    {
+      "type": "Pâtes (spaghetti, penne, fusilli)",
+      "sans_gluten": {
+        "mediane_eur_kg": 10.32,
+        "produits": 9,
+        "prix": 19
+      },
+      "standard": {
+        "mediane_eur_kg": 2.38,
+        "produits": 158,
+        "prix": 441
+      },
+      "ecart": 4.3,
+      "suffisant": true
+    },
+    {
+      "type": "Pain de mie",
+      "sans_gluten": {
+        "mediane_eur_kg": 11.36,
+        "produits": 28,
+        "prix": 82
+      },
+      "standard": {
+        "mediane_eur_kg": 3.38,
+        "produits": 243,
+        "prix": 863
+      },
+      "ecart": 3.4,
+      "suffisant": true
+    },
+    {
+      "type": "Farine",
+      "sans_gluten": {
+        "mediane_eur_kg": 9,
+        "produits": 29,
+        "prix": 46
+      },
+      "standard": {
+        "mediane_eur_kg": 1.71,
+        "produits": 93,
+        "prix": 163
+      },
+      "ecart": 5.3,
+      "suffisant": true
+    }
+  ]
+}
