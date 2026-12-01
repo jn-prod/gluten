@@ -1,6 +1,6 @@
 // Entrée de l'indicateur des allergènes de l'observatoire (workflow mensuel) : compte, dans
 // Open Food Facts, les produits vendus en France par allergène, dans la recette ou en traces
-// seulement, et écrit analytics/allergenes.json, son état actuel ; l'historique est dans git.
+// seulement, et écrit _data/allergenes.json, son état actuel ; l'historique est dans git.
 import { writeFile } from "node:fs/promises";
 import { ALLERGENES, BASE, repartition, requetes } from "./allergenes.mjs";
 import { compterEnFrance } from "./openfoodfacts.mjs";
