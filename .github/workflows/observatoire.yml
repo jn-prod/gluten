@@ -1,6 +1,8 @@
 name: Observatoire du surcoût
 
 on:
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '30 5 1 * *'
@@ -29,10 +31,11 @@ jobs:
         run: node --test scripts/analytics/*.test.mjs
 
       - name: Relever les prix
+        if: ${{ github.event_name != 'pull_request' }}
         run: node scripts/analytics/observatoire.mjs
 
       - name: Relever les allergènes
-        if: ${{ success() && steps.tests.outcome == 'success' }}
+        if: ${{ success() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' }}
         run: node scripts/analytics/observatoire-allergenes.mjs
 
       - name: Persister les données
