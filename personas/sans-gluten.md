@@ -24,7 +24,7 @@ Relevé le 2026-11-14.
 
 | Acteur | Rôle | Fait sourcé |
 | --- | --- | --- |
-| Personnes sans gluten | contrainte de santé, rarement mode | ~1 % de cœliaques, 10 à 20 % diagnostiqués (AFDIAG) ; 10,3 % des adultes non cœliaques évitent le gluten, 1,65 % totalement (NutriNet-Santé 2019, 20 456 adultes, données de 2016 pondérées sur le recensement) ; motif « allergie, intolérance » déclaré par 20,8 % de ceux qui l'évitent totalement et 8,2 % de ceux qui l'évitent en partie, les autres pour le bien-être (25,6 et 38,9 %), la santé à long terme (22,1 et 27,8 %) ou le goût (26,1 et 20,7 %) (tableau 2), soit environ 1 % des adultes qui évitent le gluten pour une intolérance déclarée (calcul d'Alfred) ; 63 % de femmes, 88 % hors Paris, 6 % par mode (Because Gus 2019, non pondéré) |
+| Personnes sans gluten | contrainte de santé, rarement mode | ~1 % de cœliaques, 10 à 20 % diagnostiqués (AFDIAG) ; 10,3 % des adultes non cœliaques évitent le gluten, 1,65 % totalement (NutriNet-Santé 2019, 20 456 adultes, données de 2016 pondérées sur le recensement) ; motif « allergie, intolérance » déclaré par 20,8 % de ceux qui l'évitent totalement et 8,2 % de ceux qui l'évitent en partie, les autres pour le bien-être (25,6 et 38,9 %), la santé à long terme (22,1 et 27,8 %) ou le goût (26,1 et 20,7 %) (tableau 2), soit environ 1 % des adultes qui évitent le gluten pour une intolérance déclarée (calcul indicatif) ; 63 % de femmes, 88 % hors Paris, 6 % par mode (Because Gus 2019, non pondéré) |
 | Entourage et parents | gèrent le régime au foyer, à l'école, en voyage | s'informent d'abord auprès d'un professionnel de santé (38 %), puis entourage et internet (Because Gus 2019) |
 | Médecins (gastro-entérologues, pédiatres, généralistes), diététiciens | diagnostic et suivi | diagnostic en moyenne dix ans après les premiers symptômes chez l'adulte, deux tiers des cas posés à l'âge adulte (Pr Cellier, e-JFHOD) ; un quart des 1 740 adultes d'une enquête française de 2022 déclarent plus de dix ans de délai (note de cadrage HAS, 2024) |
 | HAS | recommandations de diagnostic et de prise en charge | saisie en 2018, note de cadrage en octobre 2024 : diagnostic sans biopsie possible chez l'enfant sous conditions (ESPGHAN 2020) ; recommandation annoncée le 2026-07-28 (LeMedecin.fr), texte HAS non lu, à vérifier |
@@ -43,7 +43,7 @@ Relevé le 2026-11-14.
 | Industrie pharmaceutique | premiers traitements, aucun sur le marché | TAK-062 (zamaglutenase) arrêté après une phase 2 sans bénéfice ; ZED1227/TAK-227 (inhibiteur de TG2) en phase 2b relancée au 2ᵉ trimestre 2026 ; latiglutenase en préparation de phase 3, disponibilité au plus tôt 2027-2028 (revue UEG 2026, sources secondaires) |
 | Industrie agroalimentaire | reformulation, transformation, contamination croisée | produits industriels sans gluten souvent ultra-transformés : charge glycémique élevée, peu de fibres et de protéines, sel et additifs (60 millions de consommateurs, 2018) ; contaminations croisées mal maîtrisées (DGCCRF) ; leader et parts de marché non trouvés |
 | Distribution, prix | accès et surcoût | panier sans gluten jusqu'à 35 % plus cher, pain 3,1 fois, pâtes 2 fois, 77 % des répondants ont du mal à payer (Coeliac UK 2024) ; +79 %, soit +421 CHF par an et par malade (Suisse, Health Economics Review 2025) ; marché français estimé à 200-230 M€ en 2025 (source commerciale, sans méthode) |
-| Restauration commerciale | servir hors du foyer ; obligation d'informer, pas de servir | information écrite sur les allergènes obligatoire depuis le 2015-07-01 pour les denrées non préemballées, restaurants compris (règlement UE 1169/2011, décret 2015-447) ; « taux important de non-conformités », chaînes mieux informées que les indépendants (DGCCRF, 2015) ; 21 % d'anomalies sur 646 restaurants qui livrent, l'absence d'information sur les allergènes parmi les plus fréquentes (enquête 2023, publiée le 2025-08-08) ; une personne par établissement formée à l'hygiène, 14 h (arrêté du 2011-10-05), allergènes au programme selon les organismes de formation ; 73 % des sans gluten limitent le restaurant, personnel mal informé (Because Gus 2019) ; une table de 4 sur 14 environ compte au moins un convive qui ne mange pas de gluten du tout, cœliaque diagnostiqué (0,1 à 0,2 %) ou adulte qui l'évite totalement (1,65 %) (calcul d'Alfred, convives pris au hasard : ordre de grandeur) ; aucune donnée française sur le chiffre d'affaires perdu, sources britanniques sur le choix du restaurant par la table non vérifiées (pages Coeliac UK et FSA en 404, 2026-11-18) ; ~32 % des tests de plats « sans gluten » positifs, pizza 53 %, pâtes 51 %, contamination croisée suspectée (États-Unis, capteur Nima, données participatives, Am. J. Gastroenterology 2019) |
+| Restauration commerciale | servir hors du foyer ; obligation d'informer, pas de servir | information écrite sur les allergènes obligatoire depuis le 2015-07-01 pour les denrées non préemballées, restaurants compris (règlement UE 1169/2011, décret 2015-447) ; « taux important de non-conformités », chaînes mieux informées que les indépendants (DGCCRF, 2015) ; 21 % d'anomalies sur 646 restaurants qui livrent, l'absence d'information sur les allergènes parmi les plus fréquentes (enquête 2023, publiée le 2025-08-08) ; une personne par établissement formée à l'hygiène, 14 h (arrêté du 2011-10-05), allergènes au programme selon les organismes de formation ; 73 % des sans gluten limitent le restaurant, personnel mal informé (Because Gus 2019) ; une table de 4 sur 14 environ compte au moins un convive qui ne mange pas de gluten du tout, cœliaque diagnostiqué (0,1 à 0,2 %) ou adulte qui l'évite totalement (1,65 %) (calcul indicatif, convives pris au hasard : ordre de grandeur) ; aucune donnée française sur le chiffre d'affaires perdu, sources britanniques sur le choix du restaurant par la table non vérifiées (pages Coeliac UK et FSA en 404, 2026-11-18) ; ~32 % des tests de plats « sans gluten » positifs, pizza 53 %, pâtes 51 %, contamination croisée suspectée (États-Unis, capteur Nima, données participatives, Am. J. Gastroenterology 2019) |
 | Restauration collective hors école | hôpital, EHPAD, entreprise, administration, vacances | EGAlim couvre ces établissements sur la qualité des achats, rien trouvé sur les régimes sans gluten ; guide AFDIAG de la cuisine collective sans gluten, contre les refus systématiques (2013) |
 | Associations côté restauration | partenaires, formation | AFDIAG : réseau de partenaires certifiés sans gluten, formation restauration (newsletters 2025, rapport d'activité 2023) ; nombre d'établissements non trouvé ; l'Italie a des restaurants accrédités par son association (AIC) |
 | Agriculture | céréales sans gluten, filières, contamination au champ | sarrasin : 31 100 t collectées sur 68 800 ha en 2024, surface triplée en dix ans, ~2 650 livreurs, importations en recul ; Bretagne premier bassin, IGP « Blé noir – Tradition Bretagne » (FranceAgriMer, fiche 2026) ; avoine souvent contaminée par le blé au champ, au transport ou à la transformation : gluten non déclaré dans 18 des 261 produits « avoine sans gluten » contrôlés (ACIA, Canada) ; filière française d'avoine sans gluten et travaux INRAE sur les blés non trouvés |
@@ -53,7 +53,7 @@ Relevé le 2026-11-14.
 | Médecins créateurs, janvier 2026 | ceux qui ont été crus pendant la polémique de la galette | selon Meta AI (relayé par Nicolas le 2026-11-15, non vérifié) : quatre médecins sur Instagram (Pauline Guillouche, Julien Scanzi, Alexandre Mensier, Jérémy Guy, de 160 000 à 520 000 abonnés) démentent Wauquiez entre le 14 et le 25 janvier, remerciés par leurs abonnés, avec des prix d'anecdote (« 2 à 3 fois », « jusqu'à 5 fois ») et la comparaison avec Crohn et l'insuline, remboursés à 100 % ; une patiente créatrice qui dit la même chose est attaquée ; aucune créatrice de recettes ne prend position ; vidéos à voir par Nicolas avant d'en faire un fait |
 | X, en 2026 | conversation publique | sujet de communauté et de consommation (recettes, produits, contamination), sans élu ni journaliste qui le porte ; les deux questions écrites de 2025 et 2026 n'y apparaissent pas (Grok, relayé par Nicolas le 2026-11-15, avec réserve) ; la PPL n° 3231 non plus : aucun post d'élu, de journaliste, d'association ou de restaurateur depuis octobre 2026 (Grok, relayé par Nicolas le 2026-11-17, avec réserve ; sa réponse omet l'article 3 sur les restaurants) ; galette de janvier 2026 : buzz modéré de 10 à 15 jours (surtout du 13 au 20 janvier), polarisé entre « scandale » et rectifications, posts les plus repris ceux qui corrigent ou raillent, puis retombée rapide (Grok, relayé par Nicolas le 2026-11-17, avec réserve ; il reprend « 3,81 € remboursés ») ; presse : test cadmium de 60 Millions de consommateurs (2026-08), pâtes sans gluten globalement épargnées, repris par Le Parisien |
 
-Lecture (Alfred, à valider) : cinq tensions publiques se dessinent. Le remboursement, peu
+Lecture (hypothèse à valider par Nicolas) : cinq tensions publiques se dessinent. Le remboursement, peu
 élevé, lourd à demander, et contesté au Parlement, alors que le surcoût est mesuré. Le
 diagnostic sans biopsie qui avance, alors que le remboursement exige une biopsie. L'accueil
 en collectivité, laissé au PAI de chaque établissement. Le sans gluten sans diagnostic, porté
@@ -95,7 +95,7 @@ Prix en rayon, ce qui rend le remboursement nécessaire (relevé le 2026-11-15) 
   galettes de maïs Gerblé 70 % plus chères (60 Millions de consommateurs, presse de 2018).
 - **Allemagne** : aucune comparaison trouvée.
 
-Lecture (Alfred, à valider) : la France est au milieu. Elle rembourse, quand l'Espagne et
+Lecture (hypothèse à valider par Nicolas) : la France est au milieu. Elle rembourse, quand l'Espagne et
 l'Allemagne ne le font pas, mais bien moins que l'Italie, où un enfant de 6 à 9 ans reçoit
 70 € par mois quand un adulte français touche au plus environ 27 €. Sur l'école, l'Italie et l'Espagne ont écrit
 une obligation dans la loi, la France s'en remet au PAI. Sur la restauration, l'Italie mise
@@ -120,7 +120,7 @@ au sans gluten ?
 | Allergies | le PAI à l'école (circulaire de 2003), appliqué par la commune ; guide de l'accueil en restauration collective de 2007, écrit par l'AFDIAG, l'AFPRAL et l'Association des polyallergiques | aucune prise de position de l'AFPRAL trouvée en 2026 |
 | Halal, sans porc | menus de substitution permis, pas obligatoires (jurisprudence de Chalon-sur-Saône) | débat de laïcité ; exemples d'Orgères et de Marignane en 2026 selon Meta AI, non retrouvés |
 
-Lecture (Alfred, à valider) : un régime obtient une voix politique quand il porte une cause
+Lecture (hypothèse à valider par Nicolas) : un régime obtient une voix politique quand il porte une cause
 qui dépasse ceux qui le vivent (le végétarien) ou quand il a le statut de soin (la
 phénylcétonurie). Le sans gluten n'a ni l'un ni l'autre : la mode de bien-être le fait passer
 pour un choix, et son aliment de substitution, prescrit sur diagnostic, est remboursé dans un
@@ -185,7 +185,7 @@ trois le contient ou peut en contenir. Les fruits à coque, le sésame et l'arac
 plus souvent en traces que dans la recette ; le gluten, comme le lait, est d'abord un
 ingrédient.
 
-Lecture (Alfred, à valider) : près d'un produit sans gluten par sa recette sur dix porte une
+Lecture (hypothèse à valider par Nicolas) : près d'un produit sans gluten par sa recette sur dix porte une
 mention de traces, et jusqu'à quatre chocolats sur dix ; c'est la part des produits que la
 mention de précaution retire au cœliaque sans dire si le risque est réel, ce que le
 règlement européen en préparation doit encadrer. Un plancher, pas une mesure : les traces ne
@@ -223,7 +223,7 @@ des produits sans gluten dans la recette qui portent une mention de traces de gl
 | Charcuterie | 9 % de 12 784 | Marque Repère 27 %, Madrange 19 % | Fleury Michon 0,2 %, Herta 1,6 % |
 | Sauces | 6 % de 9 840 | Marque Repère 19 %, Auchan 17 % | Heinz et Bénédicta 0, Amora 0,5 % |
 
-Lecture (Alfred, à valider) : dans un même rayon, la mention varie du simple au décuple, ce
+Lecture (hypothèse à valider par Nicolas) : dans un même rayon, la mention varie du simple au décuple, ce
 que la recette n'explique pas : c'est un choix d'étiquetage ou d'organisation des lignes de
 chaque fabricant, ce que le règlement européen sur « peut contenir » veut soumettre à une
 évaluation du risque. Les marques de distributeur sont souvent plus prudentes que les marques
@@ -251,7 +251,7 @@ secondaire est dite.
 | Exposé des motifs | Assurance maladie (6 % des enfants allergiques), HAS (1 % de cœliaques, 700 000 personnes), loi italienne de 2005 ; une enfant cœliaque de 10 ans en « illustration concrète » ; ni association, ni pétition, ni rapport, ni consultation cités |
 | Hors du texte | le remboursement ; aucun chiffre de prix |
 
-Origine : non connue ; une famille de la circonscription est une hypothèse d'Alfred, rien
+Origine : non connue ; une famille de la circonscription est une hypothèse non vérifiée, rien
 trouvé dans la presse locale. Le même jour, la députée dépose une proposition sur le recul du
 trait de côte.
 
@@ -289,7 +289,7 @@ porte la mention ne peut pas se dire sans gluten ; l'avoine n'en demande pas. AO
 que les 4 mg par prise et les 20 mg/kg du « sans gluten » ne se comparent pas. Le texte du
 Codex est volontaire : il ne s'applique qu'une fois repris par les États ou l'UE.
 
-Lecture (Alfred, à valider) : la mobilisation existe, mais à l'international et chez les
+Lecture (hypothèse à valider par Nicolas) : la mobilisation existe, mais à l'international et chez les
 fédérations : AOECS a fait entrer le gluten dans un texte qui l'ignorait, et EFA porte les
 allergiques. Aucun élu français, député ou eurodéputé, n'apparaît, et l'AFDIAG n'est pas
 nommée. La date de 2027 tient mal : l'avis de l'EFSA est attendu en juillet 2028, et la
@@ -311,7 +311,7 @@ religion, la langue, la politique et l'économie. S'en passer, c'est sortir du p
 | Consommation | 100 à 110 g de pain par jour et par personne (CRÉDOC 2016) ; chaque génération en mange un peu moins que la précédente (CRÉDOC, Observatoire du pain) |
 | Économie | blé tendre : 33,3 Mt récoltées en France en 2025 (Agreste), 128 Mt dans l'UE ; 8 Mt d'exportations attendues en 2025-2026 (Argus) |
 
-Lecture (Alfred, à valider) : la langue donne le sujet. Le compagnon partage le pain, celui qui
+Lecture (hypothèse à valider par Nicolas) : la langue donne le sujet. Le compagnon partage le pain, celui qui
 ne peut pas le manger reste à côté de la table, à la messe, à la cantine, au repas de famille.
 Une matière à jeux de mots qui n'a pas besoin du foyer : ce que la civilisation du blé fait à
 ceux qui ne le digèrent pas. Expressions candidates, Nicolas choisit : « long comme un jour sans
@@ -381,7 +381,7 @@ recoupé quand les sources divergent ; à refaire au-delà de trois mois (skill 
   étymologie et expressions ; guerre des farines, prix du pain en 1978 ; baguette à l'UNESCO ;
   consommation (CRÉDOC) ; récolte 2025.
 
-- Passe 4, restauration (demande de Nicolas, skill `persona`) : obligation d'information
+- Passe 4, restauration (demande de Nicolas, méthode de relevé) : obligation d'information
   allergènes ; contrôles DGCCRF ; formation hygiène ; contamination des plats servis ;
   partenaires et formation AFDIAG ; restauration collective hors école (EGAlim) ; refus et
   suppléments.
