@@ -22,3 +22,20 @@ npm ci
 bundle install
 bundle exec jekyll build
 ```
+
+
+## Observatoire
+
+Les données de l'observatoire sont générées directement dans ce dépôt :
+
+- `_data/observatoire.json` — relevé du surcoût sans gluten (Open Prices).
+- `_data/allergenes.json` — répartition des 14 allergènes (Open Food Facts).
+- `personas/sans-gluten.md` — persona et veille documentaire du domaine.
+- `scripts/analytics/` — calculs, adaptateurs API et tests.
+
+Le workflow [Observatoire du surcoût](.github/workflows/observatoire.yml) exécute les tests et
+actualise les deux fichiers le premier de chaque mois à 05:30 UTC. Il peut aussi être lancé
+manuellement depuis GitHub Actions.
+
+Les données sont initialisées avec le dernier relevé disponible lors du transfert depuis
+Alfred ; les prochains relevés seront produits et versionnés par ce dépôt.
