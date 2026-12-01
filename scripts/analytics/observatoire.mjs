@@ -1,5 +1,5 @@
 // Entrée de l'observatoire du surcoût sans gluten (workflow mensuel) : relève Open Prices et
-// écrit analytics/observatoire.json, son état actuel ; l'historique des relevés est dans git.
+// écrit _data/observatoire.json, son état actuel ; l'historique des relevés est dans git.
 import { writeFile } from "node:fs/promises";
 import { prixEnFrance, produitsDeCategorie } from "./openprices.mjs";
 import { classer, comparer, fenetre, prixAuKilo } from "./surcout.mjs";
