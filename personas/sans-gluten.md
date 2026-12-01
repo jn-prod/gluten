@@ -2,7 +2,7 @@
 
 Ressource partagée, en construction : public candidat, distinct du pratiquant de nature (persona
 outdoor), à confronter aux deux autres (`plans/strategie.md`). Chaque élément dit d'où il vient
-: **Nicolas** (hypothèse de départ), **Alfred** (proposition à valider, sans valeur tant que
+: **Nicolas** (hypothèse de départ), **Analyse** (hypothèse à valider, sans valeur tant que
 Nicolas ne l'a pas reprise), **marché** (études, textes, sources publiées, pas nos lecteurs),
 **lecteurs** (signal confirmé par un abonné ou un visiteur).
 
