@@ -1,12 +1,12 @@
 # Persona sans gluten : l'écosystème autour de celui qui ne peut pas manger de gluten
 
-Ressource partagée, en construction : public candidat, distinct du pratiquant de nature (persona
-outdoor), à confronter aux deux autres (`plans/strategie.md`). Chaque élément dit d'où il vient
-: **Nicolas** (hypothèse de départ), **Analyse** (hypothèse à valider, sans valeur tant que
+Ressource de référence du domaine sans gluten. Chaque élément dit d'où il vient :
+**Nicolas** (hypothèse de départ), **Analyse** (hypothèse à valider, sans valeur tant que
 Nicolas ne l'a pas reprise), **marché** (études, textes, sources publiées, pas nos lecteurs),
 **lecteurs** (signal confirmé par un abonné ou un visiteur).
 
-Cadre (`prohibitions.md`) : Famille, parent jamais l'enfant ; rien de l'emploi.
+Cadre éditorial : le parent est le seul sujet de vécu ; l'enfant n'est jamais un personnage,
+aucune donnée personnelle ou de santé détaillée ; aucune information sur l'emploi.
 
 ## Pourquoi ce public (Nicolas)
 
@@ -161,7 +161,7 @@ de gluten (2,9 %), 974 un gluten dans les allergènes : erreurs de saisie ou ami
 de blé sans gluten, à ne pas lire comme des fraudes.
 
 Les 14 allergènes réglementaires, même base (323 823 produits ; état mensuel dans
-`analytics/allergenes.json`, workflow « Observatoire du surcoût ») :
+`_data/allergenes.json`, workflow « Observatoire du surcoût ») :
 
 | Allergène | Dans la recette | En traces seulement | Total |
 | --- | --- | --- | --- |
@@ -328,7 +328,7 @@ Réponses du 2026-11-14.
 | Lecteur | le décideur du sujet : élu, association, soignant, journaliste, celui qui fait bouger remboursement, école, étiquetage |
 | Ce qu'il retient de toi | un parent qui tient une veille sourcée du sans gluten et plaide sur les faits |
 | Sujets | politique et aides (remboursement, Parlement, PAI, étiquetage) ; filière et industrie (sarrasin, avoine, qualité, prix) ; civilisation du blé (religion, langue, histoire) ; exclus : médical et recherche portés en propre, recettes, lieux où manger |
-| Foyer | parent, jamais l'enfant : « parent d'un enfant qui vit sans gluten » comme un fait ; ni âge, ni prénom, ni école, ni scène, ni diagnostic détaillé (`prohibitions.md`, Famille) |
+| Foyer | parent, jamais l'enfant : « parent d'un enfant qui vit sans gluten » comme un fait ; ni âge, ni prénom, ni école, ni scène, ni diagnostic détaillé (cadre éditorial ci-dessus) |
 | Ton | le fait daté et sourcé, et le plaidoyer argumenté quand le sujet l'appelle, comme [la galette des rois](https://bynicolasjd.substack.com/p/galette-sans-gluten-ce-que-rembourse-26-01-15) (Substack, 2026-01-15), qui répond à la polémique sur ce que rembourse la Sécurité sociale |
 | Après lecture | il te contacte : association, élu ou journaliste écrit pour un témoignage, un échange, une collaboration |
 | Ce que les agents apportent | données publiques : veille sourcée, observatoire du surcoût (panier sans gluten face à son équivalent, en France), RappelConso pour une seule alerte, un produit vendu sans gluten rappelé pour du gluten (pas d'indicateur suivi : une douzaine de rappels gluten par an, des erreurs signalées et non la contamination réelle, rien qui fasse bouger un décideur ; 2026-11-16), suivi des textes (Parlement, ministères, HAS, EUR-Lex, budget de la Sécurité sociale), carte des acteurs tenue à jour ; production et relation : brouillons de posts datés et sourcés, dossier sourcé par sujet à donner au décideur qui contacte, récit de l'agent comme preuve pour l'employabilité ; exclu : outil de démarche public |
