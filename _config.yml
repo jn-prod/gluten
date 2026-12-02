@@ -2,8 +2,8 @@
 # Extrait de jn-prod/jn-prod (dernier build Jekyll, commit 7bd56ab).
 title: "Gluten ou pas gluten ?"
 description: "Un quiz pour rendre visible le réflexe quotidien : gluten ou pas gluten ?"
-url: "https://jn-prod.github.io"
-baseurl: "/gluten"
+url: "https://gluten.nicolasjouanno.com"
+baseurl: "/"
 lang: "fr"
 logo: "/images/icons/avatar.svg"
 og_image: "/images/og/og-default.png"
