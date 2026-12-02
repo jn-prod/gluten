@@ -5,7 +5,7 @@ description: "Un quiz pour rendre visible le réflexe quotidien : gluten ou pas 
 url: "https://gluten.nicolasjouanno.com"
 baseurl: "/"
 lang: "fr"
-logo: "/images/icons/avatar.svg"
+logo: "/images/icons/logo.svg"
 og_image: "/images/og/og-default.png"
 
 author:
