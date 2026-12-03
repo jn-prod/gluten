@@ -1,7 +1,8 @@
-# Gluten — world model et agent de sensibilisation
+# Gluten — World Model du sans-gluten en France
 
-> World model et agent de sensibilisation sur le sans-gluten et la maladie cœliaque en France.
-> L'agent n'est pas là pour discuter. Il est là pour agir : produire des contenus, des faits, des alertes et des actions concrètes de sensibilisation.
+> Un modèle de connaissance structuré de l'écosystème du sans-gluten en France, conçu pour être exploité par un agent IA spécialisé.
+
+Gluten représente un domaine réel — ses acteurs, ses règles, ses données, ses enjeux et leurs relations — afin de permettre à un agent de l'observer, de l'analyser et de préparer des actions fondées sur des informations vérifiables. Ce dépôt n'est ni un modèle de langage ni un modèle prédictif : c'est le socle métier et documentaire qui donne à l'agent une représentation explicite du domaine.
 
 ## Mission
 
