@@ -26,9 +26,9 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      - name: Tester les scripts
+      - name: Tester les scripts et l'architecture
         id: tests
-        run: node --test scripts/analytics/*.test.mjs
+        run: npm test
 
       - name: Relever les prix
         if: ${{ github.event_name != 'pull_request' }}
