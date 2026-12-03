@@ -16,21 +16,34 @@ Observer ne vaut pas validation éditoriale ; produire ne vaut pas publier ; tou
 - [data/](data/) — données structurées et relevés versionnés.
 - [actions/](actions/) — playbooks d'observation, de production et d'intervention.
 - [agent/](agent/) — rôle, outils et garde-fous.
+- [hermes/](hermes/) — intégration Hermes Agent, compétence Gluten et procédure de déploiement.
+- [HERMES.md](HERMES.md) — instructions de projet chargées automatiquement par Hermes.
 - [scripts/analytics/](scripts/analytics/) — collecte, calculs et tests.
 - [.github/workflows/observatoire.yml](.github/workflows/observatoire.yml) — tests et actualisation mensuelle.
 
 ## Utilisation par un agent
 
-1. Lire agent/SYSTEM.md et agent/safety.md.
-2. Charger WORLD_MODEL.md.
-3. Consulter knowledge/ et vérifier les sources.
-4. Lire le playbook actions/ adapté.
-5. Vérifier la fraîcheur des données dans data/.
-6. Produire un résultat traçable ; demander une validation humaine avant diffusion.
+1. Lire `HERMES.md`, `agent/SYSTEM.md` et `agent/safety.md`.
+2. Charger `WORLD_MODEL.md`.
+3. Consulter `knowledge/` et vérifier les sources.
+4. Lire le playbook `actions/` adapté.
+5. Vérifier la fraîcheur des données dans `data/`.
+6. Produire un résultat traçable dans un espace de travail hors du dépôt.
+7. Demander une validation humaine avant toute modification des connaissances ou diffusion externe.
+
+## Déploiement Hermes
+
+Le dépôt est préparé pour [Hermes Agent](https://hermes-agent.nousresearch.com/docs/). La procédure et les limites de sécurité sont documentées dans [hermes/README.md](hermes/README.md). La compétence se trouve dans [hermes/skills/gluten/SKILL.md](hermes/skills/gluten/SKILL.md) et peut être installée avec :
+
+```bash
+bash scripts/hermes/install-skill.sh
+```
+
+Hermes utilise un modèle distant via API ; aucun modèle local n'est requis. Le dépôt de référence doit être monté en lecture seule pour le compte Hermes. Les brouillons et rapports sont écrits hors du dépôt. Les pipelines déterministes restent exécutés par GitHub Actions.
 
 ## Données et maintenance
 
-Les relevés Open Prices et Open Food Facts sont actualisés chaque mois par GitHub Actions. Les scripts sont testés avec npm test. Node.js est versionné dans .nvmrc. Les données conservent leur date de génération, période, source et méthode. Les données contributives sont sous ODbL et ne constituent pas des statistiques exhaustives de la population.
+Les relevés Open Prices et Open Food Facts sont actualisés chaque mois par GitHub Actions. Les scripts sont testés avec `npm test`. Node.js est versionné dans `.nvmrc`. Les données conservent leur date de génération, période, source et méthode. Les données contributives sont sous ODbL et ne constituent pas des statistiques exhaustives de la population.
 
 ## Principes
 
@@ -39,3 +52,4 @@ Les relevés Open Prices et Open Food Facts sont actualisés chaque mois par Git
 - Séparer faits, calculs, hypothèses, opinions et inconnues.
 - Ne jamais transformer une donnée descriptive en conseil médical.
 - Préserver les pipelines de connaissance ; supprimer uniquement les composants de présentation.
+- Aucune publication, prise de contact ou modification de référence sans validation humaine.
