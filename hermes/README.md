@@ -4,16 +4,17 @@ Cette intégration cible un petit VPS : Hermes tourne sur la machine, tandis que
 
 ## Architecture
 
-- **Hermes** : orchestration, dialogue Telegram, lecture des fichiers, veille et rédaction.
-- **Modèle** : fournisseur distant configuré dans Hermes ; les clés restent dans `~/.hermes/.env`.
+- **Hermes** : runtime, orchestration, dialogue, outils et planification.
+- **Alfred** : harnais transversal séparé ; seuls des skills génériques sélectionnés peuvent être partagés.
+- **Modèle** : fournisseur distant configuré dans Hermes ; les clés restent dans l'environnement Hermes, jamais dans Git.
 - **Connaissances** : clone du dépôt Gluten, monté en lecture seule pour le compte de l'agent.
-- **Compétence** : `hermes/skills/gluten/SKILL.md`, installable dans le répertoire de skills Hermes.
+- **Skill métier** : `.hermes/skills/gluten/SKILL.md`, versionné avec le projet et activé après approbation du dépôt.
 - **Espace de travail** : répertoire séparé, inscriptible par l'agent, hors du dépôt.
 - **Collecte et calculs** : GitHub Actions et scripts existants ; Hermes ne devient pas le pipeline de données.
 
 ## Pré-requis recommandés
 
-Pour le VPS de départ : 2 vCPU, environ 4 Gio de RAM, pas de modèle local. Prévoir de l'espace disque pour Hermes, ses sessions et ses journaux. Le disque ayant déjà peu de marge, vérifier l'espace avant l'installation et surveiller les logs.
+Pour le VPS de départ : 2 vCPU et environ 4 Gio de RAM, sans modèle local. Prévoir de l'espace disque pour Hermes, ses sessions et ses journaux. Vérifier l'espace disponible avant l'installation et surveiller les logs.
 
 ## Installation
 
@@ -23,28 +24,37 @@ Installer Hermes sous un compte Unix dédié, sans privilèges sudo. Ne pas lanc
 2. Cloner la branche validée de Gluten dans un chemin stable, par exemple `/opt/gluten`.
 3. Rendre le dépôt lisible mais non inscriptible par le compte Unix Hermes.
 4. Créer un espace de travail privé et inscriptible, par exemple `/var/lib/gluten-agent/workspace`.
-5. Depuis la racine du dépôt, installer la compétence :
+5. Depuis la racine du dépôt, après avoir relu `HERMES.md` et `.hermes/skills/gluten/SKILL.md`, approuver les skills de ce dépôt :
 
    ```bash
-   bash scripts/hermes/install-skill.sh
+   hermes skills trust .
+   hermes skills list
    ```
 
-6. Configurer le fournisseur de modèle et Telegram avec les commandes interactives Hermes. Les secrets doivent être saisis dans Hermes et stockés dans `~/.hermes/.env`, jamais dans Git, une conversation ou un fichier de ce dépôt.
-7. Configurer le répertoire de travail Hermes pour que ses sessions démarrent dans `/opt/gluten`, afin que `HERMES.md` soit détecté.
+6. Configurer le fournisseur de modèle et les canaux de messagerie avec les commandes interactives Hermes. Les secrets doivent rester dans la configuration privée de Hermes, jamais dans Git, une conversation ou un fichier de ce dépôt.
+7. Démarrer Hermes depuis la racine du dépôt ou configurer explicitement le workspace de la session sur ce chemin. Vérifier que le contexte projet est bien chargé.
 
-## Configuration Hermes
+Il n'y a pas de copie du skill vers `~/.hermes/skills/` : le dépôt est sa source de vérité. Les skills de projet sont découverts dans `.hermes/skills/` et nécessitent une approbation explicite du dépôt.
 
-Après l'installation et le choix du fournisseur, vérifier la configuration avec `hermes config check`. Le terminal doit utiliser le backend local et le répertoire de travail du dépôt :
+## Partager des skills Alfred
+
+Ne pas exposer directement `~/alfred/skills`. Ce répertoire contient des compétences personnelles ou propres à d'autres projets. Créer un répertoire allowlist contenant uniquement les skills transversaux qui ont été relus, puis le déclarer dans `~/.hermes/config.yaml` :
 
 ```yaml
-terminal:
-  backend: local
-  cwd: /opt/gluten
+skills:
+  external_dirs:
+    - /opt/alfred/hermes-skills
 ```
 
-Ce choix n'est sûr que si Hermes s'exécute sous le compte dédié, sans sudo, et si le dépôt est réellement non inscriptible par ce compte. Le backend local donne au processus les droits Unix de ce compte ; ce n'est pas un bac à sable.
+Le chemin est indicatif et doit correspondre à l'installation réelle. Voir [alfred-integration.md](alfred-integration.md) pour les règles de sélection, de priorité et de permissions.
 
-Au démarrage, conserver uniquement les outils nécessaires : lecture de fichiers, recherche web et terminal local si nécessaire. Désactiver le navigateur automatisé, les sous-agents et les intégrations de publication au début. N'ajouter Telegram qu'après avoir activé l'authentification/pairing et restreint les utilisateurs autorisés.
+## Configuration et sécurité
+
+Le terminal local donne au processus les droits Unix de son compte ; ce n'est pas un bac à sable. Le compte Hermes ne doit pas avoir sudo, ne doit pas pouvoir écrire dans le dépôt Gluten et ne doit pas pouvoir modifier les skills Alfred partagés.
+
+Les répertoires externes de skills ne sont pas protégés en écriture par Hermes : leurs permissions doivent être imposées par le système de fichiers, avec un propriétaire distinct du compte Hermes. Un répertoire allowlist ne remplace pas cette protection.
+
+Au démarrage, conserver uniquement les outils nécessaires : lecture de fichiers, recherche web et terminal local si nécessaire. Désactiver le navigateur automatisé, les sous-agents et les intégrations de publication au début. N'ajouter un canal de messagerie qu'après avoir activé l'authentification/pairing et restreint les utilisateurs autorisés.
 
 ## Vérifications initiales
 
@@ -52,7 +62,7 @@ Depuis la racine du dépôt :
 
 ```bash
 npm test
-hermes config check
+hermes skills list
 ```
 
 Dans une première conversation Hermes, demander :
@@ -73,4 +83,4 @@ Vérifier les permissions Unix et l'absence de fichiers modifiés dans le dépô
 
 ## Limites
 
-Cette intégration fournit les instructions et la compétence du projet. Elle ne configure pas à elle seule les identifiants Telegram, le fournisseur de modèle, le service systemd, les permissions Unix ou les sauvegardes du VPS. Ces éléments doivent être configurés et vérifiés sur la machine.
+Cette intégration fournit les instructions et les skills du projet. Elle ne configure pas à elle seule les identifiants, le fournisseur de modèle, le service systemd, les permissions Unix, les sauvegardes ou les connexions externes du VPS. Ces éléments doivent être configurés et vérifiés sur la machine.
