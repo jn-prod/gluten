@@ -10,7 +10,17 @@ Ce dépôt est la source de vérité du projet Gluten. Il décrit le sans-gluten
 4. Lire le playbook correspondant dans `actions/`.
 5. Vérifier la date, la méthode et les limites des données dans `data/`.
 
+La compétence métier est `.hermes/skills/gluten/SKILL.md`. Elle est chargée comme skill de projet uniquement après approbation explicite du dépôt avec Hermes.
+
 Ne charge pas tout le dépôt dans le contexte par défaut. Utilise la lecture ciblée des fichiers.
+
+## Alfred
+
+Alfred est un harnais indépendant. N'importe quel skill externe doit être explicitement sélectionné et relu ; ne charge pas directement tout `~/alfred/skills`.
+
+Ne lis pas le `AGENTS.md` d'Alfred, sa mémoire, son scratchpad, ses plans, ses personas ou ses règles personnelles. Ils ne constituent pas le contexte du projet Gluten. Les skills Alfred sélectionnés peuvent être exposés via un répertoire externe allowlist, documenté dans `hermes/alfred-integration.md`.
+
+Les skills de projet Gluten restent la référence pour le domaine et priment sur les skills externes de même nom.
 
 ## Règles d'exploitation
 
