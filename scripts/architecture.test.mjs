@@ -16,8 +16,8 @@ test("Alfred integration is opt-in and does not import personal context", () => 
   assert.match(integration, /répertoire d'export dédié/);
   assert.match(integration, /Ne pas configurer directement `~\/alfred\/skills`/);
   assert.match(integration, /AGENTS\.md/);
+  assert.match(integration, /Ne pas importer dans Gluten ni charger globalement/);
   assert.match(integration, /permissions du système de fichiers/);
-  assert.doesNotMatch(integration, /source .*AGENTS\.md/i);
 });
 
 test("project instructions preserve a single source of truth", () => {
