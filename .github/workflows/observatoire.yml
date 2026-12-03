@@ -30,6 +30,11 @@ jobs:
         id: tests
         run: node --test scripts/analytics/*.test.mjs
 
+      - name: Vérifier l'intégration Hermes
+        run: |
+          bash -n scripts/hermes/install-skill.sh
+          bash scripts/hermes/install-skill.sh --help
+
       - name: Relever les prix
         if: ${{ github.event_name != 'pull_request' }}
         run: node scripts/analytics/observatoire.mjs
