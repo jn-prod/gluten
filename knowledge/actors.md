@@ -1,6 +1,10 @@
 # Acteurs et contexte du domaine
 
-Notes de veille issues du document de référence historique. Les dates et statuts propres à chaque information doivent être conservés ; vérifier les éléments sensibles avant publication.
+## Conventions de provenance
+
+Chaque élément distingue son origine : vécu personnel initial, hypothèse à valider, information issue d'études ou de textes publiés, ou signal confirmé par des lecteurs. Une hypothèse ne devient pas un fait sans validation indépendante. Le vécu du parent est le seul vécu personnel mobilisable ; ne pas faire de l'enfant un personnage et ne pas exposer de données personnelles ou de santé détaillées.
+
+Les notes ci-dessous proviennent du document de référence historique. Les dates et statuts propres à chaque information doivent être conservés ; vérifier les éléments sensibles avant publication.
 
 ## Pourquoi ce public (Nicolas)
 
