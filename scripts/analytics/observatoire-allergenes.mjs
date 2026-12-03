@@ -1,6 +1,6 @@
 // Entrée de l'indicateur des allergènes de l'observatoire (workflow mensuel) : compte, dans
 // Open Food Facts, les produits vendus en France par allergène, dans la recette ou en traces
-// seulement, et écrit _data/allergenes.json, son état actuel ; l'historique est dans git.
+// seulement, et écrit data/allergenes.json, son état actuel ; l'historique est dans git.
 import { writeFile } from "node:fs/promises";
 import { ALLERGENES, BASE, repartition, requetes } from "./allergenes.mjs";
 import { compterEnFrance } from "./openfoodfacts.mjs";
@@ -26,5 +26,5 @@ const releve = {
   produits: base,
   allergenes: repartition({ base, parTag }),
 };
-await writeFile(new URL("../../_data/allergenes.json", import.meta.url), `${JSON.stringify(releve, null, 2)}\n`);
+await writeFile(new URL("../../data/allergenes.json", import.meta.url), `${JSON.stringify(releve, null, 2)}\n`);
 console.log(releve.allergenes.map((a) => `${a.allergene} : ${a.part_recette} % recette, ${a.part_traces} % traces`).join("\n"));

@@ -1,5 +1,5 @@
 // Entrée de l'observatoire du surcoût sans gluten (workflow mensuel) : relève Open Prices et
-// écrit _data/observatoire.json, son état actuel ; l'historique des relevés est dans git.
+// écrit data/observatoire.json, son état actuel ; l'historique des relevés est dans git.
 import { writeFile } from "node:fs/promises";
 import { prixEnFrance, produitsDeCategorie } from "./openprices.mjs";
 import { classer, comparer, fenetre, prixAuKilo } from "./surcout.mjs";
@@ -43,5 +43,5 @@ const releve = {
   methode: "médiane au kilo des médianes par produit, prix saisis en France ; sans gluten : label ou catégorie sans gluten",
   produits,
 };
-await writeFile(new URL("../../_data/observatoire.json", import.meta.url), `${JSON.stringify(releve, null, 2)}\n`);
+await writeFile(new URL("../../data/observatoire.json", import.meta.url), `${JSON.stringify(releve, null, 2)}\n`);
 console.log(produits.map((p) => `${p.type} : ×${p.ecart}${p.suffisant ? "" : " (échantillon insuffisant)"}`).join("\n"));
