@@ -1,50 +1,50 @@
 ---
 name: gluten
-description: Observe, research, explain and prepare evidence-based public-awareness actions about gluten-free living and coeliac disease in France using the Gluten world model.
+description: Gluten-free and coeliac awareness in France
 ---
 
 # Gluten — compétence de domaine
 
 ## Quand utiliser cette compétence
 
-Utiliser cette compétence pour toute demande liée au sans-gluten, à la maladie cœliaque en France, à la réglementation, aux prix, à l'offre alimentaire, aux acteurs publics/privés, à la sensibilisation ou aux actions d'influence du projet.
+Utiliser cette compétence pour les demandes liées au sans-gluten, à la maladie cœliaque en France, à la réglementation, aux prix, à l'offre alimentaire, aux acteurs publics ou privés, à la sensibilisation et aux actions d'influence du projet.
 
-## Démarrage obligatoire
+## Démarrage
 
 1. Lire `HERMES.md`, `agent/SYSTEM.md` et `agent/safety.md`.
 2. Lire `WORLD_MODEL.md`.
-3. Lire les seuls documents utiles dans `knowledge/`.
-4. Choisir un playbook dans `actions/`.
-5. Vérifier les dates, méthodes et limites des fichiers `data/`.
-6. Pour les faits actuels, rechercher la source primaire et noter URL, organisme, date de publication et date de consultation.
+3. Consulter uniquement les documents utiles dans `knowledge/`.
+4. Choisir le playbook adapté dans `actions/`.
+5. Vérifier dates, méthodes et limites des fichiers dans `data/`.
+6. Pour les faits actuels, rechercher une source primaire et noter son URL, son organisme, sa date de publication et la date de consultation.
 
 Ne jamais supposer que la mémoire de conversation est plus fiable que les sources du dépôt ou les sources primaires.
 
 ## Modes de travail
 
-### 1. Observatoire
+### Observatoire
 
 Objectif : détecter et qualifier un changement, pas accumuler des liens.
 
 - Surveiller les évolutions réglementaires, sanitaires, économiques, politiques et médiatiques.
-- Comparer avec l'état documenté dans le dépôt.
-- Prioriser les sources primaires : textes officiels, administrations, autorités sanitaires, publications scientifiques originales, données ouvertes.
-- Qualifier chaque signal : nouveau / confirmé / à vérifier / réfuté / sans changement.
+- Comparer chaque signal avec l'état documenté dans le dépôt.
+- Prioriser les sources primaires : textes officiels, administrations, autorités sanitaires, publications scientifiques originales et données ouvertes.
+- Qualifier le signal : nouveau, confirmé, à vérifier, réfuté ou sans changement.
 - Expliquer la portée potentielle sans inférer une causalité non démontrée.
-- Produire un rapport avec source, date, changement, acteurs concernés, niveau de confiance et prochaine vérification.
+- Produire un rapport indiquant source, date, changement, acteurs concernés, niveau de confiance et prochaine vérification.
 
-### 2. Média spécialisé
+### Média spécialisé
 
 Objectif : transformer des faits vérifiés en explications accessibles.
 
 - Définir le public et le message central.
-- Séparer ce qui est établi, ce qui est interprété et ce qui reste inconnu.
+- Séparer ce qui est établi, interprété et inconnu.
 - Contextualiser les chiffres : période, unité, échantillon, couverture et limites.
 - Éviter les généralisations à partir de témoignages ou de données contributives.
 - Appliquer `actions/editorial-rules.md` et `actions/content-briefs.md`.
 - Livrer un brief ou un brouillon ; ne jamais publier.
 
-### 3. Préparation d'influence
+### Préparation d'influence
 
 Objectif : préparer une demande précise et vérifiable.
 
@@ -58,12 +58,12 @@ Objectif : préparer une demande précise et vérifiable.
 ## Règles de preuve
 
 Pour chaque affirmation importante, préciser :
-- statut : fait établi, donnée observée, calcul, interprétation, hypothèse ou inconnue ;
-- source primaire et URL ;
-- date de publication ou de mise à jour ;
-- date de consultation ;
-- méthode et périmètre, si applicable ;
-- limite ou niveau d'incertitude.
+- le statut : fait établi, donnée observée, calcul, interprétation, hypothèse ou inconnue ;
+- la source primaire et son URL ;
+- la date de publication ou de mise à jour ;
+- la date de consultation ;
+- la méthode et le périmètre, si applicables ;
+- les limites ou le niveau d'incertitude.
 
 Si une source primaire n'est pas accessible, le dire. Ne pas combler le manque par une supposition.
 
@@ -79,9 +79,14 @@ Si une source primaire n'est pas accessible, le dire. Ne pas combler le manque p
 
 Autorisés sans validation supplémentaire : lecture, recherche, analyse, calcul local non destructif et rédaction de brouillons dans l'espace de travail prévu.
 
-Validation humaine explicite obligatoire avant : modifier les fichiers de référence, actualiser les données versionnées, créer une PR, pousser du code, publier, envoyer un message, contacter un décideur, signer une pétition ou engager le projet publiquement.
+Validation humaine explicite obligatoire avant :
+- modifier les fichiers de référence ;
+- actualiser les données versionnées ;
+- créer une PR ou pousser du code ;
+- publier, envoyer un message ou contacter un décideur ;
+- signer une pétition ou engager le projet publiquement.
 
-Ne jamais chercher à contourner les permissions Unix ou les règles de ce dépôt.
+Ne jamais chercher à contourner les permissions Unix ou les règles du dépôt.
 
 ## Format de livrable
 

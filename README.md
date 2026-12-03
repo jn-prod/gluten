@@ -16,8 +16,9 @@ Observer ne vaut pas validation éditoriale ; produire ne vaut pas publier ; tou
 - [data/](data/) — données structurées et relevés versionnés.
 - [actions/](actions/) — playbooks d'observation, de production et d'intervention.
 - [agent/](agent/) — rôle, outils et garde-fous.
-- [hermes/](hermes/) — intégration Hermes Agent, compétence Gluten et procédure de déploiement.
-- [HERMES.md](HERMES.md) — instructions de projet chargées automatiquement par Hermes.
+- [.hermes/skills/gluten/](.hermes/skills/gluten/) — compétence métier native Hermes, chargée depuis le dépôt après approbation.
+- [hermes/](hermes/) — documentation de déploiement et intégration du harnais Alfred.
+- [HERMES.md](HERMES.md) — instructions de projet chargées par Hermes.
 - [scripts/analytics/](scripts/analytics/) — collecte, calculs et tests.
 - [.github/workflows/observatoire.yml](.github/workflows/observatoire.yml) — tests et actualisation mensuelle.
 
@@ -33,13 +34,17 @@ Observer ne vaut pas validation éditoriale ; produire ne vaut pas publier ; tou
 
 ## Déploiement Hermes
 
-Le dépôt est préparé pour [Hermes Agent](https://hermes-agent.nousresearch.com/docs/). La procédure et les limites de sécurité sont documentées dans [hermes/README.md](hermes/README.md). La compétence se trouve dans [hermes/skills/gluten/SKILL.md](hermes/skills/gluten/SKILL.md) et peut être installée avec :
+Le dépôt est préparé pour [Hermes Agent](https://hermes-agent.nousresearch.com/docs/). La procédure et les limites de sécurité sont documentées dans [hermes/README.md](hermes/README.md).
 
-```bash
-bash scripts/hermes/install-skill.sh
-```
+La compétence Gluten est un skill de projet dans `.hermes/skills/gluten/`. Depuis la racine du dépôt, après revue du contenu, autoriser explicitement ses skills avec `hermes skills trust .`. Il n'est pas nécessaire de copier le skill dans `~/.hermes/skills/` ni de lancer un script d'installation.
 
 Hermes utilise un modèle distant via API ; aucun modèle local n'est requis. Le dépôt de référence doit être monté en lecture seule pour le compte Hermes. Les brouillons et rapports sont écrits hors du dépôt. Les pipelines déterministes restent exécutés par GitHub Actions.
+
+## Alfred comme harnais transversal
+
+Alfred reste un dépôt indépendant. Seuls des skills transversaux sélectionnés et relus peuvent être exposés à Hermes via un répertoire externe dédié. Ne pas exposer directement toutes les compétences ni le `AGENTS.md` d'Alfred : ils contiennent aussi des règles personnelles et propres à d'autres projets.
+
+Voir [hermes/alfred-integration.md](hermes/alfred-integration.md) pour la frontière d'intégration, la configuration Hermes et les permissions attendues.
 
 ## Données et maintenance
 
