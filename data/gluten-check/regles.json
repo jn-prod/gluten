@@ -1,0 +1,256 @@
+{
+  "description": "Table de décision pour vérifier un produit à partir de son étiquette (liste des ingrédients, mentions) ou de sa fiche Open Food Facts. Chaque règle renvoie aux assertions du world model qui la fondent. Information générale, pas un conseil médical : le verdict reste « probable », jamais une garantie.",
+  "verdicts": {
+    "contient": "Contient du gluten.",
+    "doute": "Doute : impossible de conclure sans plus d'information (fabricant, code-barres, logo).",
+    "probable-sans-gluten": "Probablement sans gluten d'après l'étiquette lue, sans garantie."
+  },
+  "ordre": "Appliquer les règles de mention d'abord, puis chaque ingrédient, puis les traces. Le verdict final est le plus prudent trouvé : contient > doute > probable-sans-gluten. Une mention « sans gluten » ou l'épi barré l'emporte sur un ingrédient dérivé d'une céréale à gluten, sauf si l'étiquette se contredit.",
+  "regles": [
+    {
+      "id": "mention.sans-gluten",
+      "type": "mention",
+      "termes": [
+        "sans gluten",
+        "gluten free",
+        "senza glutine",
+        "glutenfrei"
+      ],
+      "verdict": "probable-sans-gluten",
+      "explication": "La mention « sans gluten » n'est autorisée que jusqu'à 20 mg/kg de gluten dans le produit vendu.",
+      "assertions": [
+        "etiquetage.sans-gluten.seuil",
+        "etiquetage.mentions.liste-fermee",
+        "etiquetage.sans-gluten.enquete-dgccrf-2020"
+      ]
+    },
+    {
+      "id": "mention.epi-barre",
+      "type": "mention",
+      "termes": [
+        "épi barré",
+        "crossed grain",
+        "logo AOECS"
+      ],
+      "verdict": "probable-sans-gluten",
+      "explication": "L'épi barré impose une analyse annuelle de chaque produit par un laboratoire indépendant et un audit du site de fabrication.",
+      "assertions": [
+        "etiquetage.epi-barre.exigences",
+        "etiquetage.epi-barre.propriete"
+      ]
+    },
+    {
+      "id": "mention.tres-faible-teneur",
+      "type": "mention",
+      "termes": [
+        "très faible teneur en gluten"
+      ],
+      "verdict": "contient",
+      "explication": "« Très faible teneur en gluten » autorise jusqu'à 100 mg/kg : ce n'est pas un produit sans gluten.",
+      "assertions": [
+        "etiquetage.tres-faible-teneur.seuil"
+      ]
+    },
+    {
+      "id": "ingredient.cereales-gluten",
+      "type": "ingredient",
+      "termes": [
+        "blé",
+        "froment",
+        "blé dur",
+        "épeautre",
+        "petit épeautre",
+        "engrain",
+        "amidonnier",
+        "kamut",
+        "blé de Khorasan",
+        "seigle",
+        "orge",
+        "triticale",
+        "semoule de blé",
+        "boulgour",
+        "couscous",
+        "chapelure",
+        "gluten de blé",
+        "seitan",
+        "son de blé",
+        "germe de blé"
+      ],
+      "verdict": "contient",
+      "explication": "Blé (dont épeautre et Khorasan), seigle, orge, leurs hybrides et les produits à base de ces céréales sont des céréales contenant du gluten.",
+      "assertions": [
+        "etiquetage.allergenes.cereales-gluten",
+        "etiquetage.gluten.definition"
+      ]
+    },
+    {
+      "id": "ingredient.malt",
+      "type": "ingredient",
+      "termes": [
+        "malt",
+        "malt d'orge",
+        "extrait de malt",
+        "farine maltée",
+        "sirop de malt"
+      ],
+      "verdict": "contient",
+      "explication": "Le malt vient en général de l'orge, céréale à gluten. Seuls les sirops de glucose à base d'orge sont exclus de l'allergène, pas le malt.",
+      "assertions": [
+        "etiquetage.allergenes.cereales-gluten",
+        "etiquetage.allergenes.exceptions-gluten"
+      ]
+    },
+    {
+      "id": "ingredient.amidon-de-ble",
+      "type": "ingredient",
+      "termes": [
+        "amidon de blé"
+      ],
+      "verdict": "contient",
+      "explication": "L'amidon de blé est un produit à base de blé. Seule exception : un produit qui porte aussi la mention « sans gluten » (amidon traité, au plus 20 mg/kg) ; appliquer alors la règle mention.sans-gluten.",
+      "assertions": [
+        "etiquetage.allergenes.cereales-gluten",
+        "etiquetage.sans-gluten.seuil"
+      ]
+    },
+    {
+      "id": "ingredient.avoine",
+      "type": "ingredient",
+      "termes": [
+        "avoine",
+        "flocons d'avoine",
+        "son d'avoine"
+      ],
+      "verdict": "doute",
+      "explication": "La plupart des personnes intolérantes au gluten consomment l'avoine sans effet nocif, mais elle est souvent contaminée par le blé, le seigle ou l'orge. Dans un produit présenté comme sans gluten, l'avoine doit être produite pour éviter cette contamination et rester sous 20 mg/kg ; sinon, doute.",
+      "assertions": [
+        "etiquetage.avoine.condition",
+        "etiquetage.avoine.tolerance",
+        "etiquetage.allergenes.cereales-gluten"
+      ]
+    },
+    {
+      "id": "ingredient.exceptions",
+      "type": "ingredient",
+      "termes": [
+        "sirop de glucose de blé",
+        "dextrose de blé",
+        "maltodextrine de blé",
+        "sirop de glucose d'orge",
+        "alcool de céréales distillé"
+      ],
+      "verdict": "probable-sans-gluten",
+      "explication": "Ces dérivés sont exclus de l'allergène « céréales contenant du gluten » par l'annexe II du règlement INCO.",
+      "assertions": [
+        "etiquetage.allergenes.exceptions-gluten"
+      ]
+    },
+    {
+      "id": "ingredient.farine-non-precisee",
+      "type": "ingredient",
+      "termes": [
+        "farine",
+        "farine de céréales",
+        "céréales"
+      ],
+      "verdict": "doute",
+      "explication": "Une farine ou des céréales sans espèce indiquée : si c'est du blé, du seigle ou de l'orge, la céréale doit être nommée et mise en évidence. Une étiquette qui ne la nomme pas est soit incomplète, soit mal lue : vérifier la photo ou le code-barres.",
+      "assertions": [
+        "etiquetage.allergenes.mention-obligatoire",
+        "etiquetage.allergenes.mise-en-evidence",
+        "etiquetage.allergenes.cereales-gluten"
+      ]
+    },
+    {
+      "id": "ingredient.origine-non-precisee",
+      "type": "ingredient",
+      "termes": [
+        "amidon",
+        "amidon modifié",
+        "arôme",
+        "arôme naturel",
+        "épaississant",
+        "protéines végétales",
+        "fibres végétales"
+      ],
+      "verdict": "probable-sans-gluten",
+      "explication": "Un ingrédient issu d'une céréale à gluten et présent dans le produit fini doit être déclaré comme allergène. Sans céréale nommée ni mise en évidence, l'étiquette ne signale pas de gluten. Si l'étiquette est illisible, incomplète ou étrangère, passer en doute.",
+      "assertions": [
+        "etiquetage.allergenes.mention-obligatoire",
+        "etiquetage.allergenes.mise-en-evidence"
+      ]
+    },
+    {
+      "id": "ingredient.naturellement-sans-gluten",
+      "type": "ingredient",
+      "termes": [
+        "riz",
+        "maïs",
+        "sarrasin",
+        "blé noir",
+        "millet",
+        "quinoa",
+        "sorgho",
+        "teff",
+        "amarante",
+        "châtaigne",
+        "pomme de terre",
+        "manioc",
+        "tapioca",
+        "pois chiche",
+        "lentille"
+      ],
+      "verdict": "probable-sans-gluten",
+      "explication": "Ces ingrédients ne figurent pas parmi les céréales contenant du gluten. Le sarrasin, ou blé noir, n'est pas du blé. Ils peuvent toutefois être contaminés en culture ou en usine : voir les traces.",
+      "assertions": [
+        "etiquetage.allergenes.cereales-gluten"
+      ]
+    },
+    {
+      "id": "traces.peut-contenir",
+      "type": "traces",
+      "termes": [
+        "peut contenir du gluten",
+        "peut contenir du blé",
+        "traces de gluten",
+        "traces de blé",
+        "traces d'orge",
+        "traces de seigle",
+        "fabriqué dans un atelier qui utilise du blé"
+      ],
+      "verdict": "doute",
+      "explication": "La mention « peut contenir » est volontaire : le règlement INCO charge la Commission d'en fixer les règles, et toute information volontaire ne doit pas induire en erreur. Elle signale un risque de contamination sans en donner le niveau ; pour une personne cœliaque, mieux vaut éviter le produit sauf mention « sans gluten » ou épi barré.",
+      "assertions": [
+        "etiquetage.peut-contenir.habilitation",
+        "etiquetage.information-volontaire.exigences"
+      ]
+    },
+    {
+      "id": "contexte.non-preemballe",
+      "type": "contexte",
+      "termes": [
+        "boulangerie",
+        "restaurant",
+        "cantine",
+        "rayon traiteur",
+        "vrac"
+      ],
+      "verdict": "doute",
+      "explication": "Pour un produit non préemballé, il n'y a pas de liste d'ingrédients sur le produit, mais l'information sur les allergènes reste obligatoire et, en restauration, doit être disponible par écrit : la demander.",
+      "assertions": [
+        "etiquetage.allergenes.non-preemballe",
+        "etiquetage.allergenes.restauration-ecrit"
+      ]
+    }
+  ],
+  "open_food_facts": {
+    "url": "https://world.openfoodfacts.org/api/v2/product/{code}.json?fields=code,product_name,brands,ingredients_text_fr,ingredients_text,allergens_tags,traces_tags,labels_tags",
+    "champs": {
+      "allergens_tags": "contient en:gluten → verdict contient (sauf mention sans gluten).",
+      "traces_tags": "contient en:gluten → doute.",
+      "labels_tags": "en:no-gluten → mention « sans gluten » ; en:crossed-grain-trademark → épi barré.",
+      "ingredients_text_fr": "liste des ingrédients à repasser dans la table."
+    },
+    "limites": "Base collaborative : données saisies par des contributeurs, parfois anciennes ou incomplètes. L'étiquette du produit en main fait foi ; Open Food Facts sert à lever un doute, pas à contredire l'étiquette. status 0 = produit inconnu."
+  }
+}
