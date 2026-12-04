@@ -2,6 +2,8 @@
 
 Notes documentaires historiques. Vérifier les textes consolidés et décisions les plus récentes avant toute utilisation publique.
 
+Les règles d'étiquetage vérifiées (seuils « sans gluten », avoine, allergènes, information hors préemballé, « épi barré ») sont des assertions sourcées dans [data/world-model/assertions.json](../data/world-model/assertions.json) ; elles priment sur ces notes.
+
 ## Traces de gluten en rayon (marché)
 
 Relevé le 2026-11-16 dans Open Food Facts, produits vendus en France dont les ingrédients

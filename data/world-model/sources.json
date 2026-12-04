@@ -13,5 +13,25 @@
     "nature": "primaire",
     "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
     "publie_le": "2014-07-31"
+  },
+  "legifrance-decret-2015-447": {
+    "titre": "Décret n° 2015-447 du 17 avril 2015 relatif à l'information des consommateurs sur les allergènes et les denrées alimentaires non préemballées",
+    "editeur": "Légifrance, Journal officiel de la République française",
+    "nature": "primaire",
+    "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000030491684",
+    "version": "version publiée au Journal officiel",
+    "publie_le": "2015-04-19"
+  },
+  "afdiag-epi-barre": {
+    "titre": "AFDIAG — Logo « épi barré »",
+    "editeur": "Association française des intolérants au gluten (AFDIAG)",
+    "nature": "primaire",
+    "url": "https://afdiag.fr/au-quotidien/logo-epi-barre/"
+  },
+  "dgccrf-controle-inco-2015": {
+    "titre": "Étiquetage des denrées alimentaires : contrôle de l'application du règlement « INCO »",
+    "editeur": "DGCCRF, ministère de l'Économie",
+    "nature": "primaire",
+    "url": "https://www.economie.gouv.fr/node/35354"
   }
 }

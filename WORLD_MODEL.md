@@ -40,6 +40,8 @@ L'observatoire alimente le média et l'influence. Le média rend les enjeux comp
 
 ## Assertions structurées
 
+Périmètre actuel : **étiquetage** (mentions « sans gluten » et « très faible teneur en gluten », seuils, avoine, déclaration des allergènes, information hors préemballé, logo « épi barré »). Les autres sujets (remboursement, diagnostic, prix, cantine, restauration) restent dans `knowledge/` tant que ce domaine n'est pas tenu : chaque assertion relue contre sa source, à jour, testée. Élargir ensuite un domaine à la fois, en ajoutant sa valeur à l'énumération `domaine` du schéma.
+
 Les faits vérifiés vivent dans [data/world-model/assertions.json](data/world-model/assertions.json), un fait par assertion. Chaque assertion porte un id stable (`domaine.sujet.precision`), un type (`regle`, `definition`, `procedure`, `statistique`, `constat`), une juridiction, un statut, ses dates de validité, la date de dernière vérification et au moins une source du registre [data/world-model/sources.json](data/world-model/sources.json) avec la localisation et la citation exacte. Le format est fixé par [schemas/assertion.schema.json](schemas/assertion.schema.json) et contrôlé par `npm test`.
 
 Chaque assertion se périme : elle doit être revérifiée contre sa source avant `verifie_le` + le délai fixé par [data/world-model/fraicheur.json](data/world-model/fraicheur.json) (30 jours pour un projet de texte, 180 pour une statistique, 365 pour une règle ou une procédure, 730 pour une définition ou un constat). `npm run fraicheur` liste celles à revoir. Un agent ne présente jamais une assertion périmée comme actuelle sans la revérifier.
