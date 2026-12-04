@@ -1,0 +1,143 @@
+{
+  "description": "Grille pour évaluer un restaurant pour une personne qui mange sans gluten, à partir de la certification, de la carte, des avis et d'un appel. Chaque signal dit sur quoi il se fonde : une assertion du world model, un organisme de certifications.json, ou une pratique de prudence (non sourcée, signalée comme telle). Information générale, pas un conseil médical : le verdict n'est jamais une garantie.",
+  "verdicts": {
+    "certifie": "Certifié : l'établissement figure aujourd'hui dans la liste d'un organisme qui audite ses pratiques.",
+    "adapte-coeliaque-probable": "Adapté aux cœliaques probable : formation reconnue ou précautions contre la contamination décrites, et avis concordants. À confirmer par téléphone.",
+    "options-seulement": "Options sans gluten seulement : des plats sans gluten existent, mais rien ne montre que la contamination en cuisine est maîtrisée. Pas adapté à une personne cœliaque sans confirmation.",
+    "doute": "Doute ou inconnu : informations absentes, contradictoires, anciennes, ou avis de réactions."
+  },
+  "ordre": "Chercher d'abord la certification dans la liste de l'organisme du pays, puis lire la carte, puis les avis. Le verdict part du meilleur niveau prouvé, puis descend au premier signal négatif : un avis de réaction récent ou une mention « contamination possible » plafonne le verdict, quelle que soit la carte. Un logo vu sans l'établissement dans la liste officielle reste un doute. Sans appel au restaurant, ne jamais dépasser « adapte-coeliaque-probable ».",
+  "signaux": [
+    {
+      "id": "certification.liste-audit",
+      "type": "certification",
+      "termes": ["établissement présent dans la liste officielle d'un organisme de niveau « audit »"],
+      "effet": "certifie",
+      "explication": "Seuls les organismes qui auditent les pratiques donnent ce niveau. Vérifier la liste de l'année en cours, pas un ancien autocollant.",
+      "fondement": { "certifications": ["uk-coeliac-uk-gf-accreditation", "es-face-restauracion", "de-dzg-gepruft", "nl-ncv-zorgeloos-glutenvrij", "pt-apc-gluten-free", "us-gig-gffs", "ca-gffp"] }
+    },
+    {
+      "id": "certification.liste-formation",
+      "type": "certification",
+      "termes": ["réseau Gluton de l'AFDIAG", "macaron AFDIAG de l'année", "AFC (AIC)", "Eating Out Pledge"],
+      "effet": "adapte-coeliaque-probable",
+      "explication": "Personnel formé aux risques de contamination, sans audit sur place annoncé : un bon signe, pas une certification.",
+      "fondement": { "certifications": ["fr-afdiag-gluton", "it-aic-afc", "ie-coeliac-society-pledge"] }
+    },
+    {
+      "id": "certification.adhesion",
+      "type": "certification",
+      "termes": ["membre gastronomie d'une association", "recommandé par des membres"],
+      "effet": "options-seulement",
+      "explication": "Une adhésion ou une recommandation n'est pas un contrôle : à juger sur la carte, les avis et l'appel.",
+      "fondement": { "certifications": ["ch-ig-zoeliakie", "at-oaz"] }
+    },
+    {
+      "id": "certification.logo-non-verifie",
+      "type": "certification",
+      "termes": ["logo ou autocollant vu en photo, établissement absent de la liste ou liste illisible"],
+      "effet": "doute",
+      "explication": "Les macarons et distinctifs se renouvellent chaque année : un logo ancien ne prouve plus rien. Le dire et demander au restaurant.",
+      "fondement": { "certifications": ["fr-afdiag-gluton", "es-face-restauracion"] }
+    },
+    {
+      "id": "carte.info-allergenes-ecrite",
+      "type": "carte",
+      "termes": ["tableau des allergènes", "liste des allergènes par plat", "information allergènes disponible sur demande"],
+      "effet": "aucun",
+      "explication": "En France, l'information sur les allergènes est obligatoire et doit être disponible par écrit sur place. Sa présence est normale ; son absence en ligne ne prouve rien, mais elle est à demander.",
+      "fondement": { "assertions": ["etiquetage.allergenes.restauration-ecrit", "etiquetage.allergenes.non-preemballe", "etiquetage.allergenes.decret-2015"] }
+    },
+    {
+      "id": "carte.plats-sans-gluten",
+      "type": "carte",
+      "termes": ["SG", "sans gluten", "GF", "gluten free", "pictogramme sans gluten"],
+      "effet": "options-seulement",
+      "explication": "Des plats sans gluten à la carte disent ce qui est servi, pas comment c'est préparé.",
+      "fondement": { "assertions": ["etiquetage.allergenes.restauration-ecrit", "etiquetage.sans-gluten.seuil"] }
+    },
+    {
+      "id": "carte.cuisine-dediee",
+      "type": "carte",
+      "termes": ["100 % sans gluten", "cuisine sans gluten", "établissement sans gluten", "aucune farine de blé en cuisine"],
+      "effet": "adapte-coeliaque-probable",
+      "explication": "Une cuisine entièrement sans gluten supprime la plupart des risques de contamination. Vérifier que c'est toujours vrai (desserts, pain livré, bière).",
+      "fondement": { "pratique": true }
+    },
+    {
+      "id": "carte.precautions-decrites",
+      "type": "carte",
+      "termes": ["friteuse dédiée", "plan de travail séparé", "ustensiles dédiés", "eau de cuisson séparée", "préparé à part", "personnel formé"],
+      "effet": "adapte-coeliaque-probable",
+      "explication": "Des précautions contre la contamination, décrites par le restaurant, font passer des options à un accueil possible pour une personne cœliaque, à confirmer par téléphone.",
+      "fondement": { "pratique": true }
+    },
+    {
+      "id": "carte.contamination-possible",
+      "type": "carte",
+      "termes": ["traces possibles", "nous ne pouvons garantir l'absence de gluten", "cuisine non dédiée", "peut contenir du gluten", "friteuse commune"],
+      "effet": "options-seulement",
+      "explication": "Le restaurant prévient lui-même que la contamination n'est pas maîtrisée : options pour une éviction légère, pas pour une personne cœliaque.",
+      "fondement": { "pratique": true }
+    },
+    {
+      "id": "carte.risque-farine",
+      "type": "carte",
+      "termes": ["crêperie", "pizzeria", "boulangerie", "pâtes fraîches maison", "fritures panées"],
+      "effet": "doute",
+      "explication": "Farine de blé en suspension, billig ou four partagés, huile de friture commune : les plats sans gluten de ces cuisines sont à haut risque sans espace séparé. Exemple : une galette de sarrasin peut contenir de la farine de blé et cuire sur le même billig que les crêpes de froment.",
+      "fondement": { "assertions": ["etiquetage.allergenes.cereales-gluten"], "pratique": true }
+    },
+    {
+      "id": "avis.coeliaque-positif",
+      "type": "avis",
+      "termes": ["cœliaque", "coeliaque", "celiac", "pas de réaction", "le serveur connaissait", "ils ont pris les précautions", "friteuse à part"],
+      "effet": "monte",
+      "explication": "Un avis récent d'une personne cœliaque qui décrit les précautions vaut beaucoup plus qu'un « bonnes options sans gluten ». Monter d'un niveau au plus, jamais jusqu'à « certifie ».",
+      "fondement": { "pratique": true }
+    },
+    {
+      "id": "avis.reaction",
+      "type": "avis",
+      "termes": ["malade", "réaction", "contaminé", "glutené", "glutened", "symptômes après", "pas pris au sérieux"],
+      "effet": "doute",
+      "explication": "Un avis récent de réaction ou de demande ignorée plafonne le verdict à « doute », quelle que soit la carte. Citer l'avis et sa date.",
+      "fondement": { "pratique": true }
+    },
+    {
+      "id": "avis.preference",
+      "type": "avis",
+      "termes": ["sans gluten par choix", "j'évite le gluten", "option healthy"],
+      "effet": "aucun",
+      "explication": "Un avis de personne qui évite le gluten par préférence ne dit rien de la contamination.",
+      "fondement": { "pratique": true }
+    },
+    {
+      "id": "avis.ancien",
+      "type": "avis",
+      "termes": ["avis de plus de 18 mois", "changement de propriétaire", "nouveau chef", "nouvelle carte"],
+      "effet": "doute",
+      "explication": "Carte, équipe et pratiques changent : un avis ancien ou d'avant un changement d'équipe pèse peu.",
+      "fondement": { "pratique": true }
+    }
+  ],
+  "enfants": {
+    "description": "Quand l'utilisateur mentionne des enfants, évaluer séparément le menu enfant et la carte adulte : un restaurant peut avoir des plats sans gluten pour adultes et aucun menu enfant adapté.",
+    "signaux": [
+      { "id": "enfants.menu-enfant-sans-gluten", "termes": ["menu enfant sans gluten", "menu enfant adaptable"], "explication": "Le menu enfant est indiqué sans gluten ou adaptable : le dire, avec les mêmes réserves de contamination que pour les adultes." },
+      { "id": "enfants.menu-enfant-absent", "termes": ["menu enfant avec nuggets, poisson pané, pâtes, pizza, frites"], "explication": "Les plats enfants classiques sont souvent panés, à base de pâtes ou frits dans une huile commune. Sans mention, compter le menu enfant comme non adapté et chercher sur la carte adulte un plat simple en demi-portion." },
+      { "id": "enfants.plats-simples", "termes": ["viande ou poisson grillé nature", "riz", "purée maison", "légumes", "pommes de terre vapeur"], "explication": "Plats simples, souvent adaptables pour un enfant : à confirmer (sauce, bouillon, purée en flocons)." },
+      { "id": "enfants.desserts", "termes": ["glace en cornet", "crêpe", "gâteau maison", "biscuit décoratif"], "explication": "Pièges fréquents pour les enfants : cornet, biscuit planté dans la glace, crêpe de froment, toppings. Demander une glace en coupe sans biscuit." },
+      { "id": "enfants.prudence", "termes": ["enfant cœliaque"], "explication": "Un enfant signale moins bien ce qu'il ressent et n'a pas le réflexe de vérifier son assiette : rester au verdict le plus prudent et prévenir le serveur à l'arrivée." }
+    ],
+    "fondement": { "pratique": true }
+  },
+  "questions": [
+    { "id": "question.info-ecrite", "question": "Avez-vous l'information écrite sur les allergènes de vos plats ?", "pourquoi": "Obligatoire en France sur place ; montre si l'équipe suit les allergènes.", "assertions": ["etiquetage.allergenes.restauration-ecrit"] },
+    { "id": "question.friteuse", "question": "Les frites et les fritures sans gluten passent-elles dans une friteuse à part ?", "pourquoi": "Une huile commune avec des produits panés contamine les frites." },
+    { "id": "question.preparation", "question": "Les plats sans gluten sont-ils préparés sur un plan de travail et avec des ustensiles à part ? Les pâtes sans gluten cuisent-elles dans une eau propre ?", "pourquoi": "Contamination par les surfaces, les ustensiles et l'eau de cuisson." },
+    { "id": "question.farine", "question": "Utilisez-vous de la farine de blé en cuisine pendant le service (pâte, crêpes, pizza, sauces liées) ?", "pourquoi": "La farine en suspension et les billigs ou fours partagés contaminent." },
+    { "id": "question.formation", "question": "Votre équipe est-elle formée au sans gluten (par exemple par l'AFDIAG) ? Qui dois-je prévenir en arrivant ?", "pourquoi": "Savoir si la demande sera transmise en cuisine." },
+    { "id": "question.enfants", "question": "Le menu enfant peut-il être préparé sans gluten, avec les mêmes précautions ? Et le dessert ?", "pourquoi": "Le menu enfant est souvent le point faible, à demander seulement si des enfants viennent." }
+  ]
+}

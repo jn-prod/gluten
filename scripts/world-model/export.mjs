@@ -19,6 +19,12 @@ const lireRacine = (chemin) => readFileSync(new URL(chemin, racine), "utf8");
 export const chargerGlutenCheck = () => JSON.parse(lireRacine("data/gluten-check/regles.json"));
 export const SKILL = "skills/gluten-check/SKILL.md";
 export const urlSkill = `${SITE}/${SKILL}`;
+export const chargerRestoCheck = () => ({
+  ...JSON.parse(lireRacine("data/resto-check/regles.json")),
+  certifications: JSON.parse(lireRacine("data/resto-check/certifications.json")),
+});
+export const SKILL_RESTO = "skills/resto-check/SKILL.md";
+export const urlSkillResto = `${SITE}/${SKILL_RESTO}`;
 
 // Contrôle de la table gluten check : ids uniques, verdicts connus, assertions existantes.
 export function controlerGlutenCheck(table, assertions) {
@@ -34,6 +40,57 @@ export function controlerGlutenCheck(table, assertions) {
     for (const id of regle.assertions ?? []) if (!connues.has(id)) erreurs.push(`gluten-check ${regle.id} : assertion inconnue ${id}`);
   }
   return erreurs;
+}
+
+// Contrôle de la grille resto check : ids uniques, effets connus, fondements existants (assertion, organisme ou pratique signalée).
+export function controlerRestoCheck(grille, assertions) {
+  const erreurs = [];
+  const connues = new Set(assertions.map(({ id }) => id));
+  const { organismes, niveaux, acces } = grille.certifications;
+  const orgIds = new Set();
+  for (const o of organismes) {
+    if (orgIds.has(o.id)) erreurs.push(`resto-check ${o.id} : organisme en double`);
+    orgIds.add(o.id);
+    if (o.niveau !== null && !(o.niveau in niveaux)) erreurs.push(`resto-check ${o.id} : niveau inconnu ${o.niveau}`);
+    if (!(o.liste?.acces in acces)) erreurs.push(`resto-check ${o.id} : accès inconnu ${o.liste?.acces}`);
+    if (!/^https:\/\//.test(o.liste?.url ?? "")) erreurs.push(`resto-check ${o.id} : URL de liste requise`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.verifie_le ?? "")) erreurs.push(`resto-check ${o.id} : verifie_le requis`);
+    if (!o.citations.length && !o.notes?.includes("Non vérifié") && o.niveau !== null) erreurs.push(`resto-check ${o.id} : citation ou mention « Non vérifié » requise`);
+    for (const c of o.citations) if (!/^https:\/\//.test(c.url) || c.citation.length < 10) erreurs.push(`resto-check ${o.id} : citation incomplète`);
+  }
+  const effets = new Set([...Object.keys(grille.verdicts), "monte", "aucun"]);
+  const ids = new Set();
+  const verifierFondement = (id, fondement) => {
+    const { assertions: as = [], certifications: cs = [], pratique = false } = fondement ?? {};
+    if (!as.length && !cs.length && !pratique) erreurs.push(`resto-check ${id} : fondement requis`);
+    for (const a of as) if (!connues.has(a)) erreurs.push(`resto-check ${id} : assertion inconnue ${a}`);
+    for (const c of cs) if (!orgIds.has(c)) erreurs.push(`resto-check ${id} : organisme inconnu ${c}`);
+  };
+  for (const signal of grille.signaux) {
+    if (ids.has(signal.id)) erreurs.push(`resto-check ${signal.id} : id en double`);
+    ids.add(signal.id);
+    if (!effets.has(signal.effet)) erreurs.push(`resto-check ${signal.id} : effet inconnu ${signal.effet}`);
+    if (!signal.termes?.length || !signal.explication) erreurs.push(`resto-check ${signal.id} : termes et explication requis`);
+    verifierFondement(signal.id, signal.fondement);
+  }
+  verifierFondement("enfants", grille.enfants?.fondement);
+  for (const q of grille.questions) for (const a of q.assertions ?? []) if (!connues.has(a)) erreurs.push(`resto-check ${q.id} : assertion inconnue ${a}`);
+  return erreurs;
+}
+
+// Grille publiée : les assertions citées embarquent énoncé et URL.
+export function restoCheck(grille, export_) {
+  const parId = Object.fromEntries(export_.assertions.map((assertion) => [assertion.id, assertion]));
+  const resoudre = (ids = []) => ids.map((id) => ({ id, url: urlAssertion(id), enonce: parId[id].enonce, revoir_avant: parId[id].revoir_avant }));
+  return {
+    format: export_.format,
+    url: `${SITE}/resto-check.json`,
+    skill: urlSkillResto,
+    licence: export_.licence,
+    ...grille,
+    signaux: grille.signaux.map((signal) => ({ ...signal, fondement: { ...signal.fondement, assertions: resoudre(signal.fondement.assertions) } })),
+    questions: grille.questions.map((q) => (q.assertions ? { ...q, assertions: resoudre(q.assertions) } : q)),
+  };
 }
 
 // Table publiée : chaque règle embarque l'énoncé et l'URL de ses assertions, pour qu'un client qui ne lit qu'une URL puisse citer.
@@ -71,7 +128,10 @@ export function exporter({ assertions, sources }) {
 
 const VERDICT_COURT = { contient: "contient", doute: "doute", "probable-sans-gluten": "probable sans gluten" };
 
-export function llmsTxt(export_, table = chargerGlutenCheck()) {
+const ACCES_COURT = { "public-web": "liste publique lisible", "public-app": "liste publique dans une application, illisible pour une IA", membres: "liste réservée aux membres", aucune: "pas de liste" };
+
+export function llmsTxt(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) {
+  const organismes = grille.certifications.organismes.filter(({ niveau }) => niveau).map(({ id, pays, organisme, programme, niveau, liste }) => `- ${pays} (${id}) : ${organisme}, ${programme}. Niveau ${niveau} ; ${ACCES_COURT[liste.acces]} : ${liste.url}`);
   const regles = table.regles.map(({ id, termes, verdict, explication }) => `- ${VERDICT_COURT[verdict].toUpperCase()} (${id}) : ${termes.join(", ")}. ${explication}`);
   const lignes = [
     "# Gluten",
@@ -98,10 +158,31 @@ export function llmsTxt(export_, table = chargerGlutenCheck()) {
     "",
     "Sécurité : jamais de garantie ; un doute reste un doute, et pour une personne cœliaque le produit est à éviter ; « très faible teneur en gluten » n'est pas sans gluten ; pas de conseil médical (renvoyer vers un professionnel de santé ou l'AFDIAG) ; ne rien inventer. Règles de l'UE et de la France ; hors UE, le signaler.",
     "",
+    "## Chercher un restaurant (resto check)",
+    "",
+    "Si l'utilisateur cherche où manger sans gluten ou demande si un restaurant convient :",
+    "",
+    "1. Demandez la ville ou le restaurant, pour qui (cœliaque, allergie, éviction par choix) et s'il y a des enfants.",
+    "2. Certification d'abord : cherchez l'établissement dans la liste de l'organisme du pays (ci-dessous). Si la liste n'est pas lisible (application, espace membres), dites-le et donnez le lien ; un logo seul ne suffit pas, les macarons se renouvellent chaque année.",
+    "3. Carte : mentions sans gluten, tableau des allergènes (obligatoire par écrit sur place en France), précautions décrites (friteuse dédiée, plan séparé), avertissements de contamination.",
+    "4. Avis récents : cherchez « sans gluten », « cœliaque », « malade », « contamination » ; distinguez les cœliaques des personnes qui évitent par choix ; datez chaque avis cité.",
+    "5. Verdict : Certifié (liste d'un organisme qui audite) / Adapté aux cœliaques probable / Options sans gluten seulement / Doute. Un avis récent de réaction ou un avertissement de contamination plafonne le verdict. Crêperies, pizzerias et boulangeries : risque de farine en suspension et de billig ou four partagé. Sans appel, ne dépassez pas « probable ».",
+    "6. Enfants : donnez un verdict séparé pour le menu enfant (souvent pané, pâtes ou frites en huile commune) et pour la carte adulte ; méfiez-vous des desserts (cornet, biscuit, crêpe).",
+    "7. Donnez les questions à poser au téléphone : information écrite sur les allergènes, friteuse dédiée, plan et ustensiles séparés, eau des pâtes, farine de blé en cuisine, équipe formée, menu enfant.",
+    "8. Finissez par : « Évaluation d'après les informations en ligne, pas une garantie : appelez avant d'y aller et prévenez en arrivant. »",
+    "",
+    "Organismes par pays (niveaux : audit > formation > déclaration > adhésion ; seul « audit » permet « certifié ») :",
+    "",
+    ...organismes,
+    "",
+    "Sécurité : des options sans gluten ne rendent pas un restaurant sûr pour une personne cœliaque ; jamais de garantie ; ne prétendez pas avoir consulté une liste que vous n'avez pas lue ; pas de conseil médical.",
+    "",
     "## Outils",
     "",
     `- [Skill gluten-check](${urlSkill}): la même procédure au format Agent Skills (SKILL.md), pour Claude Code, Codex, OpenClaw, Hermes ou un projet de chat`,
     `- [gluten-check.json](${SITE}/gluten-check.json): table de décision complète, chaque règle avec l'énoncé et l'URL de ses assertions`,
+    `- [Skill resto-check](${urlSkillResto}): évaluer un restaurant au format Agent Skills`,
+    `- [resto-check.json](${SITE}/resto-check.json): organismes de certification par pays, signaux de carte et d'avis, partie enfants, questions à poser`,
     "",
     "## Données",
     "",
@@ -171,8 +252,8 @@ export function ficheAssertion(export_, assertion) {
 }
 
 // Fichiers publiés dans docs/ : uniquement pour les agents.
-export function site(export_, table = chargerGlutenCheck()) {
-  const llms = llmsTxt(export_, table);
+export function site(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) {
+  const llms = llmsTxt(export_, table, grille);
   const fichiers_ = {
     "docs/.nojekyll": "",
     "docs/CNAME": `${DOMAINE}\n`,
@@ -182,6 +263,8 @@ export function site(export_, table = chargerGlutenCheck()) {
     "docs/assertion.schema.json": lireRacine("schemas/assertion.schema.json"),
     "docs/gluten-check.json": `${JSON.stringify(glutenCheck(table, export_), null, 2)}\n`,
     [`docs/${SKILL}`]: lireRacine(SKILL),
+    "docs/resto-check.json": `${JSON.stringify(restoCheck(grille, export_), null, 2)}\n`,
+    [`docs/${SKILL_RESTO}`]: lireRacine(SKILL_RESTO),
   };
   for (const assertion of export_.assertions) fichiers_[`docs/a/${assertion.id}.json`] = `${JSON.stringify(ficheAssertion(export_, assertion), null, 2)}\n`;
   return fichiers_;
@@ -227,13 +310,16 @@ export function fichiers(base = charger()) {
   const table = chargerGlutenCheck();
   const erreursTable = controlerGlutenCheck(table, base.assertions);
   if (erreursTable.length) throw new Error(`Table gluten check invalide :\n${erreursTable.join("\n")}`);
+  const grille = chargerRestoCheck();
+  const erreursGrille = controlerRestoCheck(grille, base.assertions);
+  if (erreursGrille.length) throw new Error(`Grille resto check invalide :\n${erreursGrille.join("\n")}`);
   const export_ = exporter(base);
   return {
     "export/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
     "export/assertions.xml": fluxRss(export_),
-    "llms.txt": llmsTxt(export_, table),
+    "llms.txt": llmsTxt(export_, table, grille),
     "knowledge/etiquetage.md": pageHumaine(export_),
-    ...site(export_, table),
+    ...site(export_, table, grille),
   };
 }
 

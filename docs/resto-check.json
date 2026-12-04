@@ -1,0 +1,671 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/resto-check.json",
+  "skill": "https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "description": "Grille pour évaluer un restaurant pour une personne qui mange sans gluten, à partir de la certification, de la carte, des avis et d'un appel. Chaque signal dit sur quoi il se fonde : une assertion du world model, un organisme de certifications.json, ou une pratique de prudence (non sourcée, signalée comme telle). Information générale, pas un conseil médical : le verdict n'est jamais une garantie.",
+  "verdicts": {
+    "certifie": "Certifié : l'établissement figure aujourd'hui dans la liste d'un organisme qui audite ses pratiques.",
+    "adapte-coeliaque-probable": "Adapté aux cœliaques probable : formation reconnue ou précautions contre la contamination décrites, et avis concordants. À confirmer par téléphone.",
+    "options-seulement": "Options sans gluten seulement : des plats sans gluten existent, mais rien ne montre que la contamination en cuisine est maîtrisée. Pas adapté à une personne cœliaque sans confirmation.",
+    "doute": "Doute ou inconnu : informations absentes, contradictoires, anciennes, ou avis de réactions."
+  },
+  "ordre": "Chercher d'abord la certification dans la liste de l'organisme du pays, puis lire la carte, puis les avis. Le verdict part du meilleur niveau prouvé, puis descend au premier signal négatif : un avis de réaction récent ou une mention « contamination possible » plafonne le verdict, quelle que soit la carte. Un logo vu sans l'établissement dans la liste officielle reste un doute. Sans appel au restaurant, ne jamais dépasser « adapte-coeliaque-probable ».",
+  "signaux": [
+    {
+      "id": "certification.liste-audit",
+      "type": "certification",
+      "termes": [
+        "établissement présent dans la liste officielle d'un organisme de niveau « audit »"
+      ],
+      "effet": "certifie",
+      "explication": "Seuls les organismes qui auditent les pratiques donnent ce niveau. Vérifier la liste de l'année en cours, pas un ancien autocollant.",
+      "fondement": {
+        "certifications": [
+          "uk-coeliac-uk-gf-accreditation",
+          "es-face-restauracion",
+          "de-dzg-gepruft",
+          "nl-ncv-zorgeloos-glutenvrij",
+          "pt-apc-gluten-free",
+          "us-gig-gffs",
+          "ca-gffp"
+        ],
+        "assertions": []
+      }
+    },
+    {
+      "id": "certification.liste-formation",
+      "type": "certification",
+      "termes": [
+        "réseau Gluton de l'AFDIAG",
+        "macaron AFDIAG de l'année",
+        "AFC (AIC)",
+        "Eating Out Pledge"
+      ],
+      "effet": "adapte-coeliaque-probable",
+      "explication": "Personnel formé aux risques de contamination, sans audit sur place annoncé : un bon signe, pas une certification.",
+      "fondement": {
+        "certifications": [
+          "fr-afdiag-gluton",
+          "it-aic-afc",
+          "ie-coeliac-society-pledge"
+        ],
+        "assertions": []
+      }
+    },
+    {
+      "id": "certification.adhesion",
+      "type": "certification",
+      "termes": [
+        "membre gastronomie d'une association",
+        "recommandé par des membres"
+      ],
+      "effet": "options-seulement",
+      "explication": "Une adhésion ou une recommandation n'est pas un contrôle : à juger sur la carte, les avis et l'appel.",
+      "fondement": {
+        "certifications": [
+          "ch-ig-zoeliakie",
+          "at-oaz"
+        ],
+        "assertions": []
+      }
+    },
+    {
+      "id": "certification.logo-non-verifie",
+      "type": "certification",
+      "termes": [
+        "logo ou autocollant vu en photo, établissement absent de la liste ou liste illisible"
+      ],
+      "effet": "doute",
+      "explication": "Les macarons et distinctifs se renouvellent chaque année : un logo ancien ne prouve plus rien. Le dire et demander au restaurant.",
+      "fondement": {
+        "certifications": [
+          "fr-afdiag-gluton",
+          "es-face-restauracion"
+        ],
+        "assertions": []
+      }
+    },
+    {
+      "id": "carte.info-allergenes-ecrite",
+      "type": "carte",
+      "termes": [
+        "tableau des allergènes",
+        "liste des allergènes par plat",
+        "information allergènes disponible sur demande"
+      ],
+      "effet": "aucun",
+      "explication": "En France, l'information sur les allergènes est obligatoire et doit être disponible par écrit sur place. Sa présence est normale ; son absence en ligne ne prouve rien, mais elle est à demander.",
+      "fondement": {
+        "assertions": [
+          {
+            "id": "etiquetage.allergenes.restauration-ecrit",
+            "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.restauration-ecrit.json",
+            "enonce": "Là où des repas sont servis sur place, l'information sur les allergènes est portée à la connaissance du consommateur par écrit, de façon lisible et visible, soit directement, soit en indiquant comment la consulter librement.",
+            "revoir_avant": "2027-12-04"
+          },
+          {
+            "id": "etiquetage.allergenes.non-preemballe",
+            "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.non-preemballe.json",
+            "enonce": "Pour les denrées vendues non préemballées, emballées à la demande ou préemballées pour vente immédiate, l'information sur les allergènes reste obligatoire.",
+            "revoir_avant": "2027-12-04"
+          },
+          {
+            "id": "etiquetage.allergenes.decret-2015",
+            "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.decret-2015.json",
+            "enonce": "En France, le décret n° 2015-447 fixe les modalités d'information sur les allergènes des denrées non préemballées ; il est entré en vigueur le 1er juillet 2015.",
+            "revoir_avant": "2027-12-04"
+          }
+        ]
+      }
+    },
+    {
+      "id": "carte.plats-sans-gluten",
+      "type": "carte",
+      "termes": [
+        "SG",
+        "sans gluten",
+        "GF",
+        "gluten free",
+        "pictogramme sans gluten"
+      ],
+      "effet": "options-seulement",
+      "explication": "Des plats sans gluten à la carte disent ce qui est servi, pas comment c'est préparé.",
+      "fondement": {
+        "assertions": [
+          {
+            "id": "etiquetage.allergenes.restauration-ecrit",
+            "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.restauration-ecrit.json",
+            "enonce": "Là où des repas sont servis sur place, l'information sur les allergènes est portée à la connaissance du consommateur par écrit, de façon lisible et visible, soit directement, soit en indiquant comment la consulter librement.",
+            "revoir_avant": "2027-12-04"
+          },
+          {
+            "id": "etiquetage.sans-gluten.seuil",
+            "url": "https://gluten.nicolasjouanno.com/a/etiquetage.sans-gluten.seuil.json",
+            "enonce": "La mention « sans gluten » n'est autorisée que si l'aliment vendu au consommateur final contient au plus 20 mg/kg de gluten.",
+            "revoir_avant": "2027-12-04"
+          }
+        ]
+      }
+    },
+    {
+      "id": "carte.cuisine-dediee",
+      "type": "carte",
+      "termes": [
+        "100 % sans gluten",
+        "cuisine sans gluten",
+        "établissement sans gluten",
+        "aucune farine de blé en cuisine"
+      ],
+      "effet": "adapte-coeliaque-probable",
+      "explication": "Une cuisine entièrement sans gluten supprime la plupart des risques de contamination. Vérifier que c'est toujours vrai (desserts, pain livré, bière).",
+      "fondement": {
+        "pratique": true,
+        "assertions": []
+      }
+    },
+    {
+      "id": "carte.precautions-decrites",
+      "type": "carte",
+      "termes": [
+        "friteuse dédiée",
+        "plan de travail séparé",
+        "ustensiles dédiés",
+        "eau de cuisson séparée",
+        "préparé à part",
+        "personnel formé"
+      ],
+      "effet": "adapte-coeliaque-probable",
+      "explication": "Des précautions contre la contamination, décrites par le restaurant, font passer des options à un accueil possible pour une personne cœliaque, à confirmer par téléphone.",
+      "fondement": {
+        "pratique": true,
+        "assertions": []
+      }
+    },
+    {
+      "id": "carte.contamination-possible",
+      "type": "carte",
+      "termes": [
+        "traces possibles",
+        "nous ne pouvons garantir l'absence de gluten",
+        "cuisine non dédiée",
+        "peut contenir du gluten",
+        "friteuse commune"
+      ],
+      "effet": "options-seulement",
+      "explication": "Le restaurant prévient lui-même que la contamination n'est pas maîtrisée : options pour une éviction légère, pas pour une personne cœliaque.",
+      "fondement": {
+        "pratique": true,
+        "assertions": []
+      }
+    },
+    {
+      "id": "carte.risque-farine",
+      "type": "carte",
+      "termes": [
+        "crêperie",
+        "pizzeria",
+        "boulangerie",
+        "pâtes fraîches maison",
+        "fritures panées"
+      ],
+      "effet": "doute",
+      "explication": "Farine de blé en suspension, billig ou four partagés, huile de friture commune : les plats sans gluten de ces cuisines sont à haut risque sans espace séparé. Exemple : une galette de sarrasin peut contenir de la farine de blé et cuire sur le même billig que les crêpes de froment.",
+      "fondement": {
+        "assertions": [
+          {
+            "id": "etiquetage.allergenes.cereales-gluten",
+            "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.cereales-gluten.json",
+            "enonce": "Les céréales contenant du gluten sont le point 1 de la liste des allergènes du règlement INCO : blé (dont épeautre et blé de Khorasan), seigle, orge, avoine, leurs souches hybridées et les produits à base de ces céréales.",
+            "revoir_avant": "2028-12-03"
+          }
+        ],
+        "pratique": true
+      }
+    },
+    {
+      "id": "avis.coeliaque-positif",
+      "type": "avis",
+      "termes": [
+        "cœliaque",
+        "coeliaque",
+        "celiac",
+        "pas de réaction",
+        "le serveur connaissait",
+        "ils ont pris les précautions",
+        "friteuse à part"
+      ],
+      "effet": "monte",
+      "explication": "Un avis récent d'une personne cœliaque qui décrit les précautions vaut beaucoup plus qu'un « bonnes options sans gluten ». Monter d'un niveau au plus, jamais jusqu'à « certifie ».",
+      "fondement": {
+        "pratique": true,
+        "assertions": []
+      }
+    },
+    {
+      "id": "avis.reaction",
+      "type": "avis",
+      "termes": [
+        "malade",
+        "réaction",
+        "contaminé",
+        "glutené",
+        "glutened",
+        "symptômes après",
+        "pas pris au sérieux"
+      ],
+      "effet": "doute",
+      "explication": "Un avis récent de réaction ou de demande ignorée plafonne le verdict à « doute », quelle que soit la carte. Citer l'avis et sa date.",
+      "fondement": {
+        "pratique": true,
+        "assertions": []
+      }
+    },
+    {
+      "id": "avis.preference",
+      "type": "avis",
+      "termes": [
+        "sans gluten par choix",
+        "j'évite le gluten",
+        "option healthy"
+      ],
+      "effet": "aucun",
+      "explication": "Un avis de personne qui évite le gluten par préférence ne dit rien de la contamination.",
+      "fondement": {
+        "pratique": true,
+        "assertions": []
+      }
+    },
+    {
+      "id": "avis.ancien",
+      "type": "avis",
+      "termes": [
+        "avis de plus de 18 mois",
+        "changement de propriétaire",
+        "nouveau chef",
+        "nouvelle carte"
+      ],
+      "effet": "doute",
+      "explication": "Carte, équipe et pratiques changent : un avis ancien ou d'avant un changement d'équipe pèse peu.",
+      "fondement": {
+        "pratique": true,
+        "assertions": []
+      }
+    }
+  ],
+  "enfants": {
+    "description": "Quand l'utilisateur mentionne des enfants, évaluer séparément le menu enfant et la carte adulte : un restaurant peut avoir des plats sans gluten pour adultes et aucun menu enfant adapté.",
+    "signaux": [
+      {
+        "id": "enfants.menu-enfant-sans-gluten",
+        "termes": [
+          "menu enfant sans gluten",
+          "menu enfant adaptable"
+        ],
+        "explication": "Le menu enfant est indiqué sans gluten ou adaptable : le dire, avec les mêmes réserves de contamination que pour les adultes."
+      },
+      {
+        "id": "enfants.menu-enfant-absent",
+        "termes": [
+          "menu enfant avec nuggets, poisson pané, pâtes, pizza, frites"
+        ],
+        "explication": "Les plats enfants classiques sont souvent panés, à base de pâtes ou frits dans une huile commune. Sans mention, compter le menu enfant comme non adapté et chercher sur la carte adulte un plat simple en demi-portion."
+      },
+      {
+        "id": "enfants.plats-simples",
+        "termes": [
+          "viande ou poisson grillé nature",
+          "riz",
+          "purée maison",
+          "légumes",
+          "pommes de terre vapeur"
+        ],
+        "explication": "Plats simples, souvent adaptables pour un enfant : à confirmer (sauce, bouillon, purée en flocons)."
+      },
+      {
+        "id": "enfants.desserts",
+        "termes": [
+          "glace en cornet",
+          "crêpe",
+          "gâteau maison",
+          "biscuit décoratif"
+        ],
+        "explication": "Pièges fréquents pour les enfants : cornet, biscuit planté dans la glace, crêpe de froment, toppings. Demander une glace en coupe sans biscuit."
+      },
+      {
+        "id": "enfants.prudence",
+        "termes": [
+          "enfant cœliaque"
+        ],
+        "explication": "Un enfant signale moins bien ce qu'il ressent et n'a pas le réflexe de vérifier son assiette : rester au verdict le plus prudent et prévenir le serveur à l'arrivée."
+      }
+    ],
+    "fondement": {
+      "pratique": true
+    }
+  },
+  "questions": [
+    {
+      "id": "question.info-ecrite",
+      "question": "Avez-vous l'information écrite sur les allergènes de vos plats ?",
+      "pourquoi": "Obligatoire en France sur place ; montre si l'équipe suit les allergènes.",
+      "assertions": [
+        {
+          "id": "etiquetage.allergenes.restauration-ecrit",
+          "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.restauration-ecrit.json",
+          "enonce": "Là où des repas sont servis sur place, l'information sur les allergènes est portée à la connaissance du consommateur par écrit, de façon lisible et visible, soit directement, soit en indiquant comment la consulter librement.",
+          "revoir_avant": "2027-12-04"
+        }
+      ]
+    },
+    {
+      "id": "question.friteuse",
+      "question": "Les frites et les fritures sans gluten passent-elles dans une friteuse à part ?",
+      "pourquoi": "Une huile commune avec des produits panés contamine les frites."
+    },
+    {
+      "id": "question.preparation",
+      "question": "Les plats sans gluten sont-ils préparés sur un plan de travail et avec des ustensiles à part ? Les pâtes sans gluten cuisent-elles dans une eau propre ?",
+      "pourquoi": "Contamination par les surfaces, les ustensiles et l'eau de cuisson."
+    },
+    {
+      "id": "question.farine",
+      "question": "Utilisez-vous de la farine de blé en cuisine pendant le service (pâte, crêpes, pizza, sauces liées) ?",
+      "pourquoi": "La farine en suspension et les billigs ou fours partagés contaminent."
+    },
+    {
+      "id": "question.formation",
+      "question": "Votre équipe est-elle formée au sans gluten (par exemple par l'AFDIAG) ? Qui dois-je prévenir en arrivant ?",
+      "pourquoi": "Savoir si la demande sera transmise en cuisine."
+    },
+    {
+      "id": "question.enfants",
+      "question": "Le menu enfant peut-il être préparé sans gluten, avec les mêmes précautions ? Et le dessert ?",
+      "pourquoi": "Le menu enfant est souvent le point faible, à demander seulement si des enfants viennent."
+    }
+  ],
+  "certifications": {
+    "description": "Organismes qui forment, auditent ou référencent des restaurants pour le sans-gluten, par pays. Pour chaque organisme : le niveau de garantie, le signe visible en salle et si la liste est publique et lisible par une IA. Chaque citation est recopiée de la page indiquée, lue à la date verifie_le. Les champs notes signalent ce qui n'a pas été vérifié mot à mot.",
+    "niveaux": {
+      "audit": "Visite ou audit externe régulier des pratiques (et parfois analyses) : le niveau le plus fort.",
+      "formation": "Personnel formé par l'association, sans audit sur place annoncé.",
+      "declaration": "Formation en ligne et engagement signé par l'établissement.",
+      "adhesion": "Adhésion ou recommandation par l'association ou ses membres, sans contrôle annoncé."
+    },
+    "acces": {
+      "public-web": "Liste publique sur une page web : une IA qui lit les URL peut la consulter.",
+      "public-app": "Liste publique et gratuite, mais seulement dans une application ou une carte en JavaScript : une IA ne peut en général pas la lire.",
+      "membres": "Liste réservée aux membres de l'association.",
+      "aucune": "Pas de liste trouvée."
+    },
+    "organismes": [
+      {
+        "id": "fr-afdiag-gluton",
+        "pays": "FR",
+        "organisme": "AFDIAG (Association française des intolérants au gluten)",
+        "programme": "Formation et référencement restaurant, réseau « Gluton »",
+        "niveau": "formation",
+        "signe": "Macaron « sans gluten » de l'AFDIAG sur la devanture et le menu, renouvelé chaque année",
+        "liste": {
+          "acces": "public-app",
+          "url": "https://gluton.afdiag.fr/",
+          "page": "https://afdiag.fr/au-quotidien/annuaire-des-restaurants-labelises/"
+        },
+        "citations": [
+          {
+            "url": "https://afdiag.fr/espace-professionnel/formation-et-referencement-restaurant/description-de-la-formation-restaurant/",
+            "citation": "l’AFDIAG propose une formation théorique sur la maîtrise des risques de contamination pour préparer des plats sans gluten en toute sécurité."
+          },
+          {
+            "url": "https://afdiag.fr/espace-professionnel/formation-et-referencement-restaurant/description-de-la-formation-restaurant/",
+            "citation": "Ils pourront apposer sur leur devanture et leur menu le macaron fourni par l’AFDIAG (à renouveler annuellement) afin d’être facilement reconnus."
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "Formation théorique d'environ deux heures, en distanciel, avec attestation ; aucun audit sur place n'est annoncé. L'application Gluton est gratuite (web et mobile), mais c'est une application Flutter sans API publique : une IA ne peut pas l'interroger. Un macaron d'une année passée peut ne plus être valable."
+      },
+      {
+        "id": "uk-coeliac-uk-gf-accreditation",
+        "pays": "UK",
+        "organisme": "Coeliac UK",
+        "programme": "Gluten Free Accreditation",
+        "niveau": "audit",
+        "signe": "Symbole GF de Coeliac UK sur les sites, menus et vitrines",
+        "liste": {
+          "acces": "public-web",
+          "url": "https://www.coeliac.org.uk/venues/",
+          "page": "https://www.coeliac.org.uk/gluten-free-accredited-venues/"
+        },
+        "citations": [
+          {
+            "url": "https://www.coeliac.org.uk/gluten-free-accredited-venues/",
+            "citation": "when you see our unique GF Trademark, you know the venue meets the requirements of our strict Gluten Free Standard."
+          },
+          {
+            "url": "https://www.coeliac.org.uk/gluten-free-accredited-venues/",
+            "citation": "Look out for Coeliac UK’s GF symbol on websites, menus and in the windows of accredited venues."
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "Les fiches établissement sont publiques sur coeliac.org.uk/venues (plus de 300 pages). L'application « Live Well Gluten Free » est réservée aux membres. L'audit annuel est décrit par Coeliac UK (page partenaire d'audit Food Alert), non recopié mot à mot ici. Hors UE : le Royaume-Uni applique sa propre version du règlement."
+      },
+      {
+        "id": "it-aic-afc",
+        "pays": "IT",
+        "organisme": "AIC (Associazione Italiana Celiachia)",
+        "programme": "Alimentazione Fuori Casa (AFC)",
+        "niveau": "formation",
+        "signe": "Vitrophanie AFC de l'année en cours sur la porte",
+        "liste": {
+          "acces": "membres",
+          "url": "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/"
+        },
+        "citations": [
+          {
+            "url": "https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/",
+            "citation": "La lista dei locali aderenti al programma Alimentazione Fuori Casa senza glutine dell’AIC è riservata ai soci AIC."
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "Les touristes peuvent acheter une version temporaire de l'application AIC Mobile (« Welcome », 15 jours). Niveau « formation » par prudence : le détail des contrôles AFC n'a pas été lu."
+      },
+      {
+        "id": "es-face-restauracion",
+        "pays": "ES",
+        "organisme": "FACE (Federación de Asociaciones de Celíacos de España)",
+        "programme": "Proyecto FACE Restauración Sin Gluten / Gluten Free",
+        "niveau": "audit",
+        "signe": "Distinctif FACE de l'année en cours sur la porte",
+        "liste": {
+          "acces": "membres",
+          "url": "https://celiacos.org/que-hacemos/app-facemovil/"
+        },
+        "citations": [
+          {
+            "url": "https://celiacos.org/como-identificar-establecimientos-sin-gluten-asesoradas-por-face/",
+            "citation": "Además, realizamos controles analíticos de manera aleatoria y periódica para verificar que la oferta sin gluten ofrecida es segura."
+          },
+          {
+            "url": "https://celiacos.org/que-hacemos/app-facemovil/",
+            "citation": "CELIGUIA es exclusiva para socios y socias de asociaciones integradas en FACE."
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "La page « Cómo identificar establecimientos » cite publiquement les chaînes conseillées par FACE ; la liste complète géolocalisée est dans l'application réservée aux membres. Le distinctif se renouvelle chaque année."
+      },
+      {
+        "id": "de-dzg-gepruft",
+        "pays": "DE",
+        "organisme": "DZG (Deutsche Zöliakie-Gesellschaft)",
+        "programme": "Glutenfrei außer Haus, « DZG geprüft »",
+        "niveau": "audit",
+        "signe": "Sceau « DZG geprüft » avec l'année",
+        "liste": {
+          "acces": "membres",
+          "url": "https://dzg-online.de/glutenfrei-ausser-haus/die-suche-oeffentlich"
+        },
+        "citations": [
+          {
+            "url": "https://dzg-online.de/aktuelles/2-weitere-dzg-gepruefte-restaurants",
+            "citation": "Beide Restaurants sind nun offiziell DZG-geprüft und damit verlässliche Adressen für Menschen mit Zöliakie."
+          },
+          {
+            "url": "https://dzg-online.de/glutenfrei-ausser-haus/die-suche-oeffentlich",
+            "citation": "Um diesen Inhalt lesen zu können, müssen Sie Mitglied der Deutschen Zöliakie-Gesellschaft e.V. sein"
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "Le contrôle est une visite de l'équipe DZG ; les critères détaillés n'ont pas été lus. Quelques listes par ville sont publiées en PDF (par exemple Stuttgart, Lübeck)."
+      },
+      {
+        "id": "nl-ncv-zorgeloos-glutenvrij",
+        "pays": "NL",
+        "organisme": "NCV (Nederlandse Coeliakie Vereniging)",
+        "programme": "Keurmerk Zorgeloos Glutenvrij (Horeca Alliantie Glutenvrij)",
+        "niveau": "audit",
+        "signe": "Autocollant de porte « Zorgeloos Glutenvrij »",
+        "liste": {
+          "acces": "public-web",
+          "url": "https://www.glutenvrij.nl/overzicht-glutenvrije-restaurants"
+        },
+        "citations": [
+          {
+            "url": "https://www.glutenvrij.nl/buiten-de-deur/uit-eten/het-zorgeloos-glutenvrij-keurmerk",
+            "citation": "Restaurants met dit keurmerk zijn gecontroleerd door de NCV en worden geaudit op hun processen."
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "Ancien nom : « Lekker Glutenvrij »."
+      },
+      {
+        "id": "ch-ig-zoeliakie",
+        "pays": "CH",
+        "organisme": "IG Zöliakie der Deutschen Schweiz",
+        "programme": "Gastronomieliste (Gastro-Mitglieder)",
+        "niveau": "adhesion",
+        "signe": "Mention « membre gastronomie de l'IG Zöliakie »",
+        "liste": {
+          "acces": "membres",
+          "url": "https://www.zoeliakie.ch/de/glutenfreie-ernaehrung/auswärts-essen.html"
+        },
+        "citations": [
+          {
+            "url": "https://www.zoeliakie.ch/de/glutenfreie-ernaehrung/auswärts-essen.html",
+            "citation": "finden Sie Restaurants und Hotels, die auf der offiziellen Gastronomieliste der IG Zöliakie sind."
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "Liste dans l'espace membres. Le partenaire Guide Celiac (guideceliac.ch) publie d'autres adresses. Adhésion et formation proposée (vidéo d'environ 30 minutes), pas de contrôle annoncé."
+      },
+      {
+        "id": "at-oaz",
+        "pays": "AT",
+        "organisme": "ÖAZ (Österreichische Arbeitsgemeinschaft Zöliakie)",
+        "programme": "Gastronomie-Datenbank",
+        "niveau": "adhesion",
+        "signe": null,
+        "liste": {
+          "acces": "membres",
+          "url": "https://www.zoeliakie.or.at/glutenfrei-leben/urlaub-gastronomie"
+        },
+        "citations": [
+          {
+            "url": "https://zoeliakie.or.at/ueber-uns/mitgliedschaft",
+            "citation": "Auch eine Gastronomie-Datenbank bieten wir unseren Mitgliedern exklusiv online an."
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "Base d'établissements avec offre sans gluten, pas une certification."
+      },
+      {
+        "id": "pt-apc-gluten-free",
+        "pays": "PT",
+        "organisme": "APC (Associação Portuguesa de Celíacos), avec Biotrab",
+        "programme": "Projeto Gluten Free (certification d'établissements)",
+        "niveau": "audit",
+        "signe": "Certificat APC",
+        "liste": {
+          "acces": "public-web",
+          "url": "https://www.celiacos.org.pt/pontos-de-venda-e-estabelecimentos-certificados-apc-biotrab/"
+        },
+        "citations": [
+          {
+            "url": "https://www.celiacos.org.pt/pontos-de-venda-e-estabelecimentos-certificados-apc-biotrab/",
+            "citation": "Escolha a sua região, ou a que pretende visitar, e fique a conhecer quais os"
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "Liste publique par région. Niveau « audit » d'après la page de certification de l'APC, non recopiée ici. La carte communautaire Gluten Free Map (glutenfreemap.github.io) n'est pas un organisme certificateur."
+      },
+      {
+        "id": "ie-coeliac-society-pledge",
+        "pays": "IE",
+        "organisme": "Coeliac Society of Ireland",
+        "programme": "Gluten Free Eating Out Pledge",
+        "niveau": "declaration",
+        "signe": "Certificat et autocollant « Eating Out Pledge »",
+        "liste": {
+          "acces": "public-web",
+          "url": "https://coeliac.ie/eating-out-programme"
+        },
+        "citations": [],
+        "verifie_le": "2026-12-04",
+        "notes": "Non vérifié mot à mot (page non lisible par l'outil le 2026-12-04). D'après l'extrait de recherche : formation en ligne plus déclaration signée par l'établissement, liste publiée sur le site."
+      },
+      {
+        "id": "us-gig-gffs",
+        "pays": "US",
+        "organisme": "GIG (Gluten Intolerance Group)",
+        "programme": "Gluten-Free Food Service (GFFS), « Validated Gluten Free Safe Spots »",
+        "niveau": "audit",
+        "signe": "Logo « Validated Gluten-Free Safe Spot »",
+        "liste": {
+          "acces": "public-app",
+          "url": "https://gffs.org/safe-spots/"
+        },
+        "citations": [
+          {
+            "url": "https://gffs.org/gluten-intolerance-group-rebrands-gffs-gluten-free-restaurant-and-foodservice-safety-program-as-validated-gluten-free-safe-spots",
+            "citation": "GFFS, which audits and validates restaurants and food businesses that serve gluten-free food"
+          }
+        ],
+        "verifie_le": "2026-12-04",
+        "notes": "Carte publique en JavaScript, masquée sans cookies fonctionnels. Le seuil américain de la FDA est aussi de 20 ppm, mais ce n'est pas le droit de l'UE."
+      },
+      {
+        "id": "ca-gffp",
+        "pays": "CA",
+        "organisme": "Gluten-Free Food Program (GFFP), soutenu par Celiac Canada",
+        "programme": "GF-Verified (cuisine mixte) et GF-Dedicated (100 % sans gluten)",
+        "niveau": "audit",
+        "signe": "Logo GF-Verified ou GF-Dedicated",
+        "liste": {
+          "acces": "public-web",
+          "url": "https://celiac.ca/living-gluten-free/gf-verified/"
+        },
+        "citations": [],
+        "verifie_le": "2026-12-04",
+        "notes": "Non vérifié mot à mot (contenu de la page non lisible par l'outil le 2026-12-04). D'après les extraits de recherche : standards, formation et audits par tiers."
+      },
+      {
+        "id": "be-sbc",
+        "pays": "BE",
+        "organisme": "Société belge de la cœliaquie (SBC) et Vlaamse Coeliakie Vereniging (VCV)",
+        "programme": null,
+        "niveau": null,
+        "signe": null,
+        "liste": {
+          "acces": "aucune",
+          "url": "https://www.sbcasbl.be"
+        },
+        "citations": [],
+        "verifie_le": "2026-12-04",
+        "notes": "Aucun label restaurant ni liste publique trouvés le 2026-12-04 côté SBC. Côté VCV, non vérifié."
+      }
+    ],
+    "international": {
+      "organisme": "AOECS (Association of European Coeliac Societies)",
+      "notes": "L'épi barré (Crossed Grain) de l'AOECS certifie des produits, pas des restaurants. Chaque association nationale gère son propre programme restaurant, avec des niveaux de garantie très différents."
+    }
+  }
+}

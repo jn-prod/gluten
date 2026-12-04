@@ -34,10 +34,42 @@ Règles :
 
 Sécurité : jamais de garantie ; un doute reste un doute, et pour une personne cœliaque le produit est à éviter ; « très faible teneur en gluten » n'est pas sans gluten ; pas de conseil médical (renvoyer vers un professionnel de santé ou l'AFDIAG) ; ne rien inventer. Règles de l'UE et de la France ; hors UE, le signaler.
 
+## Chercher un restaurant (resto check)
+
+Si l'utilisateur cherche où manger sans gluten ou demande si un restaurant convient :
+
+1. Demandez la ville ou le restaurant, pour qui (cœliaque, allergie, éviction par choix) et s'il y a des enfants.
+2. Certification d'abord : cherchez l'établissement dans la liste de l'organisme du pays (ci-dessous). Si la liste n'est pas lisible (application, espace membres), dites-le et donnez le lien ; un logo seul ne suffit pas, les macarons se renouvellent chaque année.
+3. Carte : mentions sans gluten, tableau des allergènes (obligatoire par écrit sur place en France), précautions décrites (friteuse dédiée, plan séparé), avertissements de contamination.
+4. Avis récents : cherchez « sans gluten », « cœliaque », « malade », « contamination » ; distinguez les cœliaques des personnes qui évitent par choix ; datez chaque avis cité.
+5. Verdict : Certifié (liste d'un organisme qui audite) / Adapté aux cœliaques probable / Options sans gluten seulement / Doute. Un avis récent de réaction ou un avertissement de contamination plafonne le verdict. Crêperies, pizzerias et boulangeries : risque de farine en suspension et de billig ou four partagé. Sans appel, ne dépassez pas « probable ».
+6. Enfants : donnez un verdict séparé pour le menu enfant (souvent pané, pâtes ou frites en huile commune) et pour la carte adulte ; méfiez-vous des desserts (cornet, biscuit, crêpe).
+7. Donnez les questions à poser au téléphone : information écrite sur les allergènes, friteuse dédiée, plan et ustensiles séparés, eau des pâtes, farine de blé en cuisine, équipe formée, menu enfant.
+8. Finissez par : « Évaluation d'après les informations en ligne, pas une garantie : appelez avant d'y aller et prévenez en arrivant. »
+
+Organismes par pays (niveaux : audit > formation > déclaration > adhésion ; seul « audit » permet « certifié ») :
+
+- FR (fr-afdiag-gluton) : AFDIAG (Association française des intolérants au gluten), Formation et référencement restaurant, réseau « Gluton ». Niveau formation ; liste publique dans une application, illisible pour une IA : https://gluton.afdiag.fr/
+- UK (uk-coeliac-uk-gf-accreditation) : Coeliac UK, Gluten Free Accreditation. Niveau audit ; liste publique lisible : https://www.coeliac.org.uk/venues/
+- IT (it-aic-afc) : AIC (Associazione Italiana Celiachia), Alimentazione Fuori Casa (AFC). Niveau formation ; liste réservée aux membres : https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/
+- ES (es-face-restauracion) : FACE (Federación de Asociaciones de Celíacos de España), Proyecto FACE Restauración Sin Gluten / Gluten Free. Niveau audit ; liste réservée aux membres : https://celiacos.org/que-hacemos/app-facemovil/
+- DE (de-dzg-gepruft) : DZG (Deutsche Zöliakie-Gesellschaft), Glutenfrei außer Haus, « DZG geprüft ». Niveau audit ; liste réservée aux membres : https://dzg-online.de/glutenfrei-ausser-haus/die-suche-oeffentlich
+- NL (nl-ncv-zorgeloos-glutenvrij) : NCV (Nederlandse Coeliakie Vereniging), Keurmerk Zorgeloos Glutenvrij (Horeca Alliantie Glutenvrij). Niveau audit ; liste publique lisible : https://www.glutenvrij.nl/overzicht-glutenvrije-restaurants
+- CH (ch-ig-zoeliakie) : IG Zöliakie der Deutschen Schweiz, Gastronomieliste (Gastro-Mitglieder). Niveau adhesion ; liste réservée aux membres : https://www.zoeliakie.ch/de/glutenfreie-ernaehrung/auswärts-essen.html
+- AT (at-oaz) : ÖAZ (Österreichische Arbeitsgemeinschaft Zöliakie), Gastronomie-Datenbank. Niveau adhesion ; liste réservée aux membres : https://www.zoeliakie.or.at/glutenfrei-leben/urlaub-gastronomie
+- PT (pt-apc-gluten-free) : APC (Associação Portuguesa de Celíacos), avec Biotrab, Projeto Gluten Free (certification d'établissements). Niveau audit ; liste publique lisible : https://www.celiacos.org.pt/pontos-de-venda-e-estabelecimentos-certificados-apc-biotrab/
+- IE (ie-coeliac-society-pledge) : Coeliac Society of Ireland, Gluten Free Eating Out Pledge. Niveau declaration ; liste publique lisible : https://coeliac.ie/eating-out-programme
+- US (us-gig-gffs) : GIG (Gluten Intolerance Group), Gluten-Free Food Service (GFFS), « Validated Gluten Free Safe Spots ». Niveau audit ; liste publique dans une application, illisible pour une IA : https://gffs.org/safe-spots/
+- CA (ca-gffp) : Gluten-Free Food Program (GFFP), soutenu par Celiac Canada, GF-Verified (cuisine mixte) et GF-Dedicated (100 % sans gluten). Niveau audit ; liste publique lisible : https://celiac.ca/living-gluten-free/gf-verified/
+
+Sécurité : des options sans gluten ne rendent pas un restaurant sûr pour une personne cœliaque ; jamais de garantie ; ne prétendez pas avoir consulté une liste que vous n'avez pas lue ; pas de conseil médical.
+
 ## Outils
 
 - [Skill gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md): la même procédure au format Agent Skills (SKILL.md), pour Claude Code, Codex, OpenClaw, Hermes ou un projet de chat
 - [gluten-check.json](https://gluten.nicolasjouanno.com/gluten-check.json): table de décision complète, chaque règle avec l'énoncé et l'URL de ses assertions
+- [Skill resto-check](https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md): évaluer un restaurant au format Agent Skills
+- [resto-check.json](https://gluten.nicolasjouanno.com/resto-check.json): organismes de certification par pays, signaux de carte et d'avis, partie enfants, questions à poser
 
 ## Données
 
