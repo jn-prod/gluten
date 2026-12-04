@@ -15,6 +15,7 @@ Utiliser cette compétence pour les demandes liées au sans-gluten, à la maladi
 2. Lire `WORLD_MODEL.md`.
 3. Pour un fait d'étiquetage, citer l'assertion de `export/world-model.json` (id, citation, source, URL publique https://gluten.nicolasjouanno.com/a/<id>.json) et vérifier sa date `revoir_avant` ; consulter ensuite uniquement les documents utiles dans `knowledge/`.
 3b. Pour vérifier un produit (« est-ce sans gluten ? »), suivre `skills/gluten-check/SKILL.md`.
+3c. Pour évaluer un restaurant ou chercher où manger sans gluten, suivre `skills/resto-check/SKILL.md`.
 4. Choisir le playbook adapté dans `actions/`.
 5. Vérifier dates, méthodes et limites des fichiers dans `data/`.
 6. Pour les faits actuels, rechercher une source primaire et noter son URL, son organisme, sa date de publication et la date de consultation.

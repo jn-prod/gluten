@@ -52,6 +52,8 @@ Le dossier [docs/](docs/) est publié tel quel par GitHub Pages (branche `main`,
 - https://gluten.nicolasjouanno.com/assertion.schema.json — le schéma
 - https://gluten.nicolasjouanno.com/gluten-check.json — la table de décision du gluten check
 - https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md — le skill gluten check
+- https://gluten.nicolasjouanno.com/resto-check.json — la grille du resto check (organismes par pays, signaux, enfants, questions)
+- https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md — le skill resto check
 
 ### Gluten check : vérifier un produit depuis n'importe quelle IA
 
@@ -59,6 +61,14 @@ Donner l'URL https://gluten.nicolasjouanno.com à une IA (ChatGPT, Claude, Gemin
 
 - Règles : [data/gluten-check/regles.json](data/gluten-check/regles.json), chacune liée aux assertions qui la fondent (contrôlé par `npm test`).
 - Skill : [skills/gluten-check/SKILL.md](skills/gluten-check/SKILL.md), format Agent Skills, à installer tel quel dans un agent.
+
+### Resto check : évaluer un restaurant depuis n'importe quelle IA
+
+Même principe pour les restaurants : l'IA cherche d'abord l'établissement dans la liste de l'organisme de certification du pays, puis lit la carte et les avis récents, et rend un verdict (Certifié / Adapté aux cœliaques probable / Options sans gluten seulement / Doute), séparé pour les enfants et les adultes, avec les questions à poser au téléphone. Des options sans gluten ne rendent pas un restaurant sûr pour une personne cœliaque.
+
+- Organismes : [data/resto-check/certifications.json](data/resto-check/certifications.json), par pays : niveau (audit, formation, déclaration, adhésion), signe en salle, liste publique, en application ou réservée aux membres, et citations recopiées des pages des organismes.
+- Grille : [data/resto-check/regles.json](data/resto-check/regles.json), chaque signal fondé sur une assertion, un organisme ou une pratique de prudence signalée comme telle (contrôlé par `npm test`).
+- Skill : [skills/resto-check/SKILL.md](skills/resto-check/SKILL.md).
 
 `docs/` est entièrement généré par `npm run export` (fichiers orphelins supprimés) ; ne pas le modifier à la main.
 
