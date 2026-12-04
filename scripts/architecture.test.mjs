@@ -23,6 +23,15 @@ test("le dépôt est autonome : aucune référence à un agent personnel", () =>
   }
 });
 
+test("le contexte est impersonnel : ni auteur, ni canal éditorial dans le contenu", () => {
+  for (const chemin of fichiers()) {
+    if (!/^(knowledge|skills|data)\//.test(chemin) && !["AGENTS.md", "WORLD_MODEL.md", "CONTRIBUTING.md"].includes(chemin)) continue;
+    if (!/\.(md|json|yml|yaml)$/.test(chemin)) continue;
+    const texte = lire(chemin).replace(/gluten\.nicolasjouanno\.com/g, "").replace(/Gluten — Nicolas Jouanno/g, "");
+    assert.doesNotMatch(texte, /\bNicolas\b|substack/i, chemin);
+  }
+});
+
 test("le dépôt est une référence : ni persona, ni playbooks éditoriaux, ni configuration propre à un agent", () => {
   for (const chemin of ["agent", "actions", "hermes", "HERMES.md", ".hermes"]) assert.ok(!existe(chemin), chemin);
 });

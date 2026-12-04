@@ -26,29 +26,29 @@
 ## Méthode du relevé
 
 Relevé du 2026-11-14, cinq passes par recherche web, chaque fait gardé avec sa source et
-recoupé quand les sources divergent ; à refaire au-delà de trois mois (skill `strategy`).
+recoupé quand les sources divergent ; à refaire au-delà de trois mois.
 
 - Passe 1, acteurs : remboursement CPAM et plafonds ; plaidoyer AFDIAG et ALD ; questions
   écrites (Assemblée) ; étiquetage UE 828/2014, DGCCRF, PAI ; marché français ; recherche
   Inserm et Imagine ; traitements en essai ; surcoût en Europe ; HAS et diagnostic sans biopsie.
-- Passe 2, chaîne complète (correction de Nicolas) : industrie et qualité nutritionnelle ;
+- Passe 2, chaîne complète : industrie et qualité nutritionnelle ;
   filière sarrasin (FranceAgriMer) ; avoine et contamination ; microbiote ; naturopathie,
   Miviludes, sans gluten sans diagnostic.
 - Passe 3, civilisation du blé : domestication et diffusion ; hostie (Vatican 2017) ;
   étymologie et expressions ; guerre des farines, prix du pain en 1978 ; baguette à l'UNESCO ;
   consommation (CRÉDOC) ; récolte 2025.
 
-- Passe 4, restauration (demande de Nicolas, méthode de relevé) : obligation d'information
+- Passe 4, restauration (méthode de relevé) : obligation d'information
   allergènes ; contrôles DGCCRF ; formation hygiène ; contamination des plats servis ;
   partenaires et formation AFDIAG ; restauration collective hors école (EGAlim) ; refus et
   suppléments.
-- Passe 5, comparaison européenne (demande de Nicolas) : Italie (décret de 2018, loi
+- Passe 5, comparaison européenne : Italie (décret de 2018, loi
   123/2005, rapport au Parlement 2024, programme AIC) ; Angleterre (NHS 2018, arrêts locaux,
   FSA 2025, Natasha's Law) ; Espagne (aides, FACE, loi 17/2011) ; Allemagne (impôt, aide
   sociale, DZG, DGE).
-- Passe 6, X et décideurs (Grok interrogé par Nicolas, 2026-11-15) : comptes politiques et
+- Passe 6, X et décideurs (Grok interrogé le 2026-11-15) : comptes politiques et
   journalistes ; vérification des affirmations ; questions écrites de la 17ᵉ législature.
-- Relevés par une IA tierce, posés par Nicolas : ce qu'elle dit vaut comme indice, seuls les
+- Relevés par une IA tierce : ce qu'elle dit vaut comme indice, seuls les
   liens vérifiés entrent comme faits.
   - Grok, sur X (2026-11-15). Question 1 : « la thématique sans gluten est-elle active sur
     X ? ». Réponse : active, niche et stable, pas en tendance ; recettes, vécu de cœliaques,
@@ -123,17 +123,17 @@ recoupé quand les sources divergent ; à refaire au-delà de trois mois (skill 
     étrangers ; écartés comme registre peur santé : Barilla et le cancer, le glyphosate, le
     « +13 % de diabète » attribué à Roy De Vita. La vérification trouve la décision ouverte :
     l'initiative européenne 16653.
-- Passe 8, traces en rayon (demande de Nicolas, 2026-11-16) : comptage dans l'API de
+- Passe 8, traces en rayon (2026-11-16) : comptage dans l'API de
   recherche d'Open Food Facts (`search.openfoodfacts.org`, facette `countries_tags`, filtres
   `states_tags:"en:ingredients-completed"`, `categories_tags`, `allergens_tags:"en:gluten"`,
   `traces_tags:"en:gluten"`, `labels_tags:"en:no-gluten"`) ; marge d'erreur de la facette de
   quelques dizaines de produits ; l'API v2 a répondu 503 après quelques requêtes. Réserves :
   données participatives, traces sous-saisies, catégories saisies par les contributeurs.
-- Passe 9, restauration en France et en Europe (question de Nicolas, 2026-11-16) :
+- Passe 9, restauration en France et en Europe (2026-11-16) :
   propositions de loi de la 17ᵉ législature, enquêtes DGCCRF, Commission européenne ; trouve
   la PPL n° 3231, que les passes du 2026-11-14 n'avaient pas cherchée (questions écrites
   seulement) et qui contredit « pas de loi » et la lecture « sujet endormi ».
-- Passe 9 bis, origine et consolidation des textes (questions de Nicolas, 2026-11-16) :
+- Passe 9 bis, origine et consolidation des textes (2026-11-16) :
   PPL n° 3231 et son dossier, groupe de la députée (Datan), presse locale (rien trouvé),
   décision du Défenseur des droits 2023-227 (PDF lu) ; fiche de l'initiative 16653 (API),
   FAO, invitation du groupe de travail du Codex, pages d'AOECS (2024 à 2026), d'EFA et de la
@@ -143,46 +143,46 @@ recoupé quand les sources divergent ; à refaire au-delà de trois mois (skill 
   vend un service de conformité). Écartés : l'analyse du cabinet Kohen (article généré par une
   IA, offre de consultation payante) ; la page de la FSA, en 404. Non lus : le texte du Codex
   et le position paper d'AOECS (PDF illisibles).
-- Passe 9 quater, influence de la filière céréalière (question de Nicolas, 2026-11-16) :
+- Passe 9 quater, influence de la filière céréalière (2026-11-16) :
   open data du répertoire HATVP téléchargé et parcouru (actions mentionnant gluten, cœliaque,
   allergène, peut contenir) ; pages de Starch Europe, de l'AOECS, de FoodDrinkEurope, de
   l'AFDIAG ; presse. Non interrogés : registre de transparence de l'UE, LobbyFacts, archives
   de Passion Céréales (Wayback hors ligne), comptes de l'AFDIAG, commentaires écrits des
   observateurs industriels au Codex.
-- Passe 9 quinquies, freins possibles hors filière blé (question de Nicolas, 2026-11-16) :
+- Passe 9 quinquies, freins possibles hors filière blé (2026-11-16) :
   répertoire HATVP filtré sur allergènes, gluten, PAI, panier-repas, régimes, denrées non
   préemballées, affichage en restauration ; communiqué du GHR (2024), PPL n° 2705, réponse de
   HOTREC (PDF, texte extrait) ; presse sur la révision du règlement 1169/2011. Non trouvé :
   position de l'UMIH, du GHR ou de HOTREC sur les allergènes plat par plat, position de la
   restauration collective sur la PPL n° 3231 (trop récente).
-- Passe 9 septies, rappels (question de Nicolas, 2026-11-16) : API de data.economie.gouv.fr,
+- Passe 9 septies, rappels (2026-11-16) : API de data.economie.gouv.fr,
   jeu rappelconso-v2-gtin-espaces, catégorie alimentation, risque « substances allergisantes
   non déclarées » ou motif qui cite un allergène, allergène lu dans le motif seul (le nom du
   produit et la description du risque donnaient des faux positifs, « blé » attrapait
   « possible »). Yuka : aucune API publique trouvée, base fermée depuis 2018, en partie
   alimentée par Open Food Facts, donc pas un recoupement indépendant.
-- Passe 9 octies, traces par marque (question de Nicolas, 2026-11-16) : facette des marques
+- Passe 9 octies, traces par marque (2026-11-16) : facette des marques
   de search-a-licious, dix par dix en excluant les précédentes (la page des marques d'Open Food
   Facts répondait 503), 60 marques ; puis, par rayon (catégories en:chocolates, en:soups,
   en:meals, en:ice-creams, en:breakfast-cereals, en:biscuits-and-cakes, en:prepared-meats,
   en:sauces), les dix marques les plus nombreuses parmi les produits sans gluten dans la
   recette, gardées à partir de 30 produits. Catégorie en:biscuits : aucune marque au seuil.
-- Passe 9 sexies, moyens et plaidoyer de l'AFDIAG (question de Nicolas, 2026-11-16) : open
+- Passe 9 sexies, moyens et plaidoyer de l'AFDIAG (2026-11-16) : open
   data des annonces d'associations du Journal officiel (SIREN et nom), annuaire des
   entreprises, pages « qui sommes-nous », « statuts » et Gluton, rapport d'activités 2023
   (texte extrait du PDF ; l'hôte media.afdiag.fr ne résout pas, copie lue sur afdiag.fr).
   Non trouvé : budget, part des redevances du logo, de la publicité et des formations, comptes
   rendus d'AG (annoncés sur le site, non publiés), rapports après 2023, nombre de restaurants
   de Gluton, partenaires privés (page vide).
-- Passe 9 ter, associations de consommateurs (question de Nicolas, 2026-11-16) :
+- Passe 9 ter, associations de consommateurs (2026-11-16) :
   UFC-Que Choisir, 60 Millions, foodwatch, CLCV, Familles Rurales, BEUC ; pages de Que Choisir
   lues (2005, payante au-delà du chapeau ; 2016 ; 2025), EFA 2025 ; écart non tranché sur
   l'enseigne dernière en 2016 (Géant Casino selon Que Choisir, Auchan selon Allodocteurs).
-- Passe 7, autres régimes (question de Nicolas, 2026-11-15) : remboursement de la
+- Passe 7, autres régimes (2026-11-15) : remboursement de la
   phénylcétonurie (HAS, circulaire Ameli, questions du sénateur Philippe Paul et réponse) ;
   menu végétarien (ministère de l'Agriculture, Banque des Territoires, Reporterre,
   amendement CE963) ; allergies (PAI, guide de 2007). Diabète non cherché.
-- Passe 5 bis, prix en rayon (question de Nicolas sur Mercadona, 2026-11-15) : FACUA 2025,
+- Passe 5 bis, prix en rayon (2026-11-15) : FACUA 2025,
   surface et prix de Mercadona ; panier AIC et Federconsumatori ; 60 Millions de
   consommateurs ; recherche allemande sans résultat.
 
@@ -215,7 +215,7 @@ recoupé quand les sources divergent ; à refaire au-delà de trois mois (skill 
   fourchette retenue ; aide MUFACE de 400 € (blog) écartée ; Allemagne, absence de
   remboursement par les caisses déduite d'une absence de source, pas d'un texte ; AIC Lombardie,
   « plus de 450 » établissements écarté, contredit par les 4 500 nationaux.
-- Prix : « mêmes prix chez Mercadona » (Nicolas) vérifié en partie, vrai pour les produits
+- Prix : « mêmes prix chez Mercadona » (hypothèse) vérifié en partie, vrai pour les produits
   courants étiquetés, faux pour les pâtes de substitution (FACUA) ; Italie, +73 % (CRC et
   Assoutenti) et paniers AIC sans date ni composition vérifiées, avec réserve ; France,
   chiffres de presse de 2018, avec réserve ; Mercasa 2017 écarté, trop ancien.
@@ -223,7 +223,7 @@ recoupé quand les sources divergent ; à refaire au-delà de trois mois (skill 
   de journalistes ; la citation de Christopher Weissberg relayée par LCP (2026-10) non
   retrouvée, écartée ; Le Parisien sur le cadmium connu par une reprise, le test de
   60 Millions par plusieurs médias.
-- Passe 9 nonies, prise de parole des marques (question de Nicolas, 2026-11-17, après des
+- Passe 9 nonies, prise de parole des marques (2026-11-17, après des
   réponses de Grok et de Meta AI) : répertoire HATVP déjà téléchargé, filtré sur les
   distributeurs, les grandes marques et les spécialistes du sans gluten (gluten, allergies,
   maladie cœliaque dans l'objet des actions) ; listes des adhérents de Nutex sur le site
@@ -233,27 +233,25 @@ recoupé quand les sources divergent ; à refaire au-delà de trois mois (skill 
   AI), contredit par la description du carrousel qu'elle en donne ; Céliane, Magimix,
   Supplements Made Simple, Carrefour Espagne et les boulangeries parisiennes (Meta AI), non
   vérifiés et hors des décideurs.
-- Passe 9 decies, formation obligatoire à l'hygiène (demande de Nicolas, 2026-11-17) :
+- Passe 9 decies, formation obligatoire à l'hygiène (2026-11-17) :
   Légifrance refuse les robots ou rend une page vide ; arrêtés lus en copie PDF de
   services de l'État (DRAAF Normandie, préfecture des Pyrénées-Orientales), texte extrait
   avec pdfjs ; décret 2025-922 (copie DRAAF Normandie) et décision du Conseil d'État du
-  2025-07-01 (ArianeWeb) lus ; version consolidée de Légifrance téléchargée par Nicolas
-  dans son Drive, lue.
-- Passe 9 undecies, base LPP et bûche de Noël (demande de Nicolas, 2026-11-18) : fichier
+  2025-07-01 (ArianeWeb) lus ; version consolidée de Légifrance
+  lue.
+- Passe 9 undecies, base LPP et bûche de Noël (2026-11-18) : fichier
   complet de la LPP (LPPTOT, version 910) téléchargé depuis le site de codage de l'Assurance
   maladie, enregistrements à largeur fixe lus par script (libellé, tarif, date d'effet) ;
   recherches « bûche sans gluten remboursée » : aucune source, ni presse, ni forum ameli, ni
   AFDIAG. La marque abrégée « LPM » de la base n'est pas identifiée.
-- Passe 9 duodecies, dépenses remboursées (question de Nicolas, 2026-11-18) : Open LPP de
+- Passe 9 duodecies, dépenses remboursées (2026-11-18) : Open LPP de
   l'Assurance maladie (data.gouv.fr), fichiers par code de 2019 à 2025 (NBC, REM, BSE, QTE),
   lignes « ALIMENT SANS GLUTEN » sommées par année et par type ; aucun niveau agrégé propre
   au sans gluten dans les sous-chapitres, donc pas de bénéficiaires sans doublon.
-- Passe 9 terdecies, comparaison aux dépenses de la Sécurité sociale (demande de Nicolas,
-  2026-11-18) : Ondam et déficit 2025 lus sur l'avis du Sénat (agent web-fetch) et sur
+- Passe 9 terdecies, comparaison aux dépenses de la Sécurité sociale (2026-11-18) : Ondam et déficit 2025 lus sur l'avis du Sénat (agent web-fetch) et sur
   vie-publique.fr (navigateur sans tête, la page exige JavaScript) ; rapport de la Cour des
   comptes cité, pas lu.
-- Passe 9 quaterdecies, qui mange sans gluten et table perdue (demande de Nicolas,
-  2026-11-18) : article NutriNet-Santé relu (agent web-fetch), tableau 2 des motifs extrait
+- Passe 9 quaterdecies, qui mange sans gluten et table perdue (2026-11-18) : article NutriNet-Santé relu (agent web-fetch), tableau 2 des motifs extrait
   du PDF avec pdfjs ; recherche « veto vote » : sondage Coeliac UK de 2023 sur les réseaux
   sociaux (96 %, non représentatif) et enquête FSA (93 %) cités par la recherche, pages en
   404, non retenus ; méta-analyse Gut 2025 sur la sensibilité au gluten auto-déclarée (10,3 %
@@ -261,33 +259,6 @@ recoupé quand les sources divergent ; à refaire au-delà de trois mois (skill 
 - Non trouvés : épi barré et AOECS, leader de l'industrie, obligations des cantines, filière
   française d'avoine sans gluten, travaux INRAE sur les blés, origine sourcée de chaque
   expression.
-
-
-## Questionnaire (Nicolas)
-
-Réponses du 2026-11-14.
-
-| Question | Réponse de Nicolas |
-| --- | --- |
-| Lecteur | le décideur du sujet : élu, association, soignant, journaliste, celui qui fait bouger remboursement, école, étiquetage |
-| Ce qu'il retient de toi | un parent qui tient une veille sourcée du sans gluten et plaide sur les faits |
-| Sujets | politique et aides (remboursement, Parlement, PAI, étiquetage) ; filière et industrie (sarrasin, avoine, qualité, prix) ; civilisation du blé (religion, langue, histoire) ; exclus : médical et recherche portés en propre, recettes, lieux où manger |
-| Foyer | parent, jamais l'enfant : « parent d'un enfant qui vit sans gluten » comme un fait ; ni âge, ni prénom, ni école, ni scène, ni diagnostic détaillé (cadre éditorial ci-dessus) |
-| Ton | le fait daté et sourcé, et le plaidoyer argumenté quand le sujet l'appelle, comme [la galette des rois](https://bynicolasjd.substack.com/p/galette-sans-gluten-ce-que-rembourse-26-01-15) (Substack, 2026-01-15), qui répond à la polémique sur ce que rembourse la Sécurité sociale |
-| Après lecture | il te contacte : association, élu ou journaliste écrit pour un témoignage, un échange, une collaboration |
-| Ce que les agents apportent | données publiques : veille sourcée, observatoire du surcoût (panier sans gluten face à son équivalent, en France), RappelConso pour une seule alerte, un produit vendu sans gluten rappelé pour du gluten (pas d'indicateur suivi : une douzaine de rappels gluten par an, des erreurs signalées et non la contamination réelle, rien qui fasse bouger un décideur ; 2026-11-16), suivi des textes (Parlement, ministères, HAS, EUR-Lex, budget de la Sécurité sociale), carte des acteurs tenue à jour ; production et relation : brouillons de posts datés et sourcés, dossier sourcé par sujet à donner au décideur qui contacte, récit de l'agent comme preuve pour l'employabilité ; exclu : outil de démarche public |
-| Position (2026-11-16) | manger dans tous les restaurants, pas dans un réseau labellisé ou une application qui en référence quelques-uns : chaque restaurateur, en professionnel, fait ce qu'il faut sans se cacher derrière des prétextes ; l'information sur les allergènes est obligatoire depuis 2015, il faut la faire appliquer et contrôler, puis ajouter la formation aux allergènes |
-| Canaux | X, nj.com |
-| Revenu | aucun attendu ; une possibilité si une opportunité se présente, à saisir sur un signal « lecteurs », jamais cherchée |
-
-
-## Problèmes
-
-Un problème n'entre qu'avec sa source (Nicolas ou lecteurs).
-
-| Problème | Source |
-| --- | --- |
-| Industriels et restaurateurs n'offrent pas un accès simple et financièrement accessible au sans gluten | Nicolas |
 
 
 ## Contexte historique
@@ -307,10 +278,8 @@ religion, la langue, la politique et l'économie. S'en passer, c'est sortir du p
 | Consommation | 100 à 110 g de pain par jour et par personne (CRÉDOC 2016) ; chaque génération en mange un peu moins que la précédente (CRÉDOC, Observatoire du pain) |
 | Économie | blé tendre : 33,3 Mt récoltées en France en 2025 (Agreste), 128 Mt dans l'UE ; 8 Mt d'exportations attendues en 2025-2026 (Argus) |
 
-Lecture (hypothèse à valider) : la langue donne le sujet. Le compagnon partage le pain, celui qui
-ne peut pas le manger reste à côté de la table, à la messe, à la cantine, au repas de famille.
-Une matière à jeux de mots qui n'a pas besoin du foyer : ce que la civilisation du blé fait à
-ceux qui ne le digèrent pas. Expressions candidates, Nicolas choisit : « long comme un jour sans
-pain », « ça ne mange pas de pain », « pain bénit », « copain ». Non vérifiés : l'argot « blé »
-pour l'argent, l'origine exacte de chaque expression (à lire dans le TLFi ou le Robert
-historique avant usage).
+Lecture (hypothèse à valider) : la langue dit la place du pain. Le compagnon partage le pain ;
+celui qui ne peut pas le manger reste à côté de la table, à la messe, à la cantine, au repas
+de famille. Expressions courantes : « long comme un jour sans pain », « ça ne mange pas de
+pain », « pain bénit », « copain ». Non vérifiés : l'argot « blé » pour l'argent, l'origine
+exacte de chaque expression (à lire dans le TLFi ou le Robert historique avant usage).
