@@ -6,6 +6,7 @@
     "test": "node --test scripts/analytics/*.test.mjs scripts/world-model/*.test.mjs scripts/architecture.test.mjs",
     "observatoire": "node scripts/analytics/observatoire.mjs",
     "allergenes": "node scripts/analytics/observatoire-allergenes.mjs",
-    "fraicheur": "node scripts/world-model/verifier-fraicheur.mjs"
+    "fraicheur": "node scripts/world-model/verifier-fraicheur.mjs",
+    "export": "node scripts/world-model/export.mjs"
   }
 }

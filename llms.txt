@@ -1,0 +1,21 @@
+# Gluten
+
+> World model du sans-gluten en France pour les agents IA : faits atomiques sourcés, datés et testés, avec leur date de revue. Pas un conseil médical.
+
+Domaines couverts : etiquetage. 30 assertions, dernière vérification le 2026-12-04. Ne présentez pas une assertion comme actuelle après sa date revoir_avant sans relire sa source.
+
+## Données
+
+- [world-model.json](https://raw.githubusercontent.com/jn-prod/gluten/main/export/world-model.json): toutes les assertions, sources résolues (titre, URL, localisation, citation exacte), format 1.0
+- [Schéma des assertions](https://raw.githubusercontent.com/jn-prod/gluten/main/schemas/assertion.schema.json): JSON Schema des champs
+- [Registre des sources](https://raw.githubusercontent.com/jn-prod/gluten/main/data/world-model/sources.json): sources citées par les assertions
+
+## Méthode
+
+- [WORLD_MODEL.md](https://raw.githubusercontent.com/jn-prod/gluten/main/WORLD_MODEL.md): acteurs, relations, périmètre et règles de preuve
+- [Garde-fous](https://raw.githubusercontent.com/jn-prod/gluten/main/agent/safety.md): santé, fiabilité, vie privée, actions externes
+
+## Optional
+
+- [Réglementation, notes et lectures](https://raw.githubusercontent.com/jn-prod/gluten/main/knowledge/regulation.md): analyses et hypothèses, non converties en assertions
+- [Bibliographie](https://raw.githubusercontent.com/jn-prod/gluten/main/knowledge/sources.md): veille documentaire, non vérifiée assertion par assertion

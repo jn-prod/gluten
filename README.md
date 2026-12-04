@@ -33,6 +33,13 @@ Observer ne vaut pas validation éditoriale ; produire ne vaut pas publier ; tou
 6. Produire un résultat traçable dans un espace de travail hors du dépôt.
 7. Demander une validation humaine avant toute modification des connaissances ou diffusion externe.
 
+## Export pour les agents
+
+- [export/world-model.json](export/world-model.json) — toutes les assertions, triées par id, sources résolues et date de revue (`revoir_avant`). Format versionné (`format`), champs décrits par [schemas/assertion.schema.json](schemas/assertion.schema.json). Les ids sont stables : un agent peut citer `etiquetage.sans-gluten.seuil`.
+- [llms.txt](llms.txt) — index pour les agents qui découvrent le dépôt ; ce n'est pas une API.
+
+Les deux fichiers sont générés par `npm run export` et `npm test` échoue s'ils ne sont pas à jour. Pas de serveur MCP tant qu'un agent n'a pas besoin de requêtes : un fichier JSON statique se lit partout.
+
 ## Déploiement Hermes
 
 Le dépôt est préparé pour [Hermes Agent](https://hermes-agent.nousresearch.com/docs/). La procédure et les limites de sécurité sont documentées dans [hermes/README.md](hermes/README.md).
