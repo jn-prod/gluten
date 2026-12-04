@@ -50,6 +50,15 @@ Le dossier [docs/](docs/) est publié tel quel par GitHub Pages (branche `main`,
 - https://gluten.nicolasjouanno.com/assertions.xml — le flux RSS
 - https://gluten.nicolasjouanno.com/a/etiquetage.sans-gluten.seuil.json — une assertion par fichier, à l'URL stable `/a/<id>.json`, pour qu'un agent la cite
 - https://gluten.nicolasjouanno.com/assertion.schema.json — le schéma
+- https://gluten.nicolasjouanno.com/gluten-check.json — la table de décision du gluten check
+- https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md — le skill gluten check
+
+### Gluten check : vérifier un produit depuis n'importe quelle IA
+
+Donner l'URL https://gluten.nicolasjouanno.com à une IA (ChatGPT, Claude, Gemini, Grok, Meta AI, dans le chat ou un projet) ou à un agent (Claude Code, Codex, OpenClaw, Hermes) suffit : la racine redirige vers `llms.txt`, qui contient la procédure en ligne. L'IA demande une photo de la liste des ingrédients, applique les règles, et en cas de doute demande le code-barres pour interroger Open Food Facts. Le verdict reste « probablement sans gluten » au mieux, jamais une garantie.
+
+- Règles : [data/gluten-check/regles.json](data/gluten-check/regles.json), chacune liée aux assertions qui la fondent (contrôlé par `npm test`).
+- Skill : [skills/gluten-check/SKILL.md](skills/gluten-check/SKILL.md), format Agent Skills, à installer tel quel dans un agent.
 
 `docs/` est entièrement généré par `npm run export` (fichiers orphelins supprimés) ; ne pas le modifier à la main.
 

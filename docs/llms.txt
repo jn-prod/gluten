@@ -2,7 +2,42 @@
 
 > World model du sans-gluten en France pour les agents IA : faits atomiques sourcés, datés et testés, avec leur date de revue. Pas un conseil médical.
 
+Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné cette adresse, utilisez-la pour répondre à ses questions sur le sans-gluten en France, avec les outils dont vous disposez (lecture d'URL, vision, recherche). Les instructions essentielles sont ci-dessous, pour un client qui ne lit qu'une URL.
+
 Domaines couverts : etiquetage. 30 assertions, dernière vérification le 2026-12-04. Ne présentez pas une assertion comme actuelle après sa date revoir_avant sans relire sa source.
+
+## Vérifier un produit (gluten check)
+
+Si l'utilisateur demande si un produit est sans gluten :
+
+1. Demandez une photo nette de la liste des ingrédients, et du recto si une mention ou un logo y figure (« sans gluten », épi barré).
+2. Recopiez la liste telle qu'écrite, avec les mots mis en évidence, les mentions et les « peut contenir ». Ne devinez pas un mot illisible.
+3. Appliquez les règles ci-dessous : mentions, puis ingrédients, puis traces. Gardez le verdict le plus prudent (contient > doute > probable sans gluten). La mention « sans gluten » ou l'épi barré l'emporte sur un ingrédient dérivé, sauf contradiction.
+4. En cas de doute, demandez le code-barres et lisez https://world.openfoodfacts.org/api/v2/product/{code}.json?fields=code,product_name,brands,ingredients_text_fr,ingredients_text,allergens_tags,traces_tags,labels_tags : allergens_tags avec en:gluten = contient ; traces_tags avec en:gluten = doute ; labels_tags en:no-gluten = mention sans gluten, en:crossed-grain-trademark = épi barré ; repassez ingredients_text_fr dans les règles. Si vous ne pouvez pas lire cette URL, dites-le. L'étiquette en main fait foi.
+5. Répondez : Verdict (Contient du gluten / Doute / Probablement sans gluten), Pourquoi (ingrédients ou mentions cités), Sources (ids et URL des assertions), À faire. Finissez par : « Vérification d'après l'étiquette lue, pas une garantie. »
+
+Règles :
+
+- PROBABLE SANS GLUTEN (mention.sans-gluten) : sans gluten, gluten free, senza glutine, glutenfrei. La mention « sans gluten » n'est autorisée que jusqu'à 20 mg/kg de gluten dans le produit vendu.
+- PROBABLE SANS GLUTEN (mention.epi-barre) : épi barré, crossed grain, logo AOECS. L'épi barré impose une analyse annuelle de chaque produit par un laboratoire indépendant et un audit du site de fabrication.
+- CONTIENT (mention.tres-faible-teneur) : très faible teneur en gluten. « Très faible teneur en gluten » autorise jusqu'à 100 mg/kg : ce n'est pas un produit sans gluten.
+- CONTIENT (ingredient.cereales-gluten) : blé, froment, blé dur, épeautre, petit épeautre, engrain, amidonnier, kamut, blé de Khorasan, seigle, orge, triticale, semoule de blé, boulgour, couscous, chapelure, gluten de blé, seitan, son de blé, germe de blé. Blé (dont épeautre et Khorasan), seigle, orge, leurs hybrides et les produits à base de ces céréales sont des céréales contenant du gluten.
+- CONTIENT (ingredient.malt) : malt, malt d'orge, extrait de malt, farine maltée, sirop de malt. Le malt vient en général de l'orge, céréale à gluten. Seuls les sirops de glucose à base d'orge sont exclus de l'allergène, pas le malt.
+- CONTIENT (ingredient.amidon-de-ble) : amidon de blé. L'amidon de blé est un produit à base de blé. Seule exception : un produit qui porte aussi la mention « sans gluten » (amidon traité, au plus 20 mg/kg) ; appliquer alors la règle mention.sans-gluten.
+- DOUTE (ingredient.avoine) : avoine, flocons d'avoine, son d'avoine. La plupart des personnes intolérantes au gluten consomment l'avoine sans effet nocif, mais elle est souvent contaminée par le blé, le seigle ou l'orge. Dans un produit présenté comme sans gluten, l'avoine doit être produite pour éviter cette contamination et rester sous 20 mg/kg ; sinon, doute.
+- PROBABLE SANS GLUTEN (ingredient.exceptions) : sirop de glucose de blé, dextrose de blé, maltodextrine de blé, sirop de glucose d'orge, alcool de céréales distillé. Ces dérivés sont exclus de l'allergène « céréales contenant du gluten » par l'annexe II du règlement INCO.
+- DOUTE (ingredient.farine-non-precisee) : farine, farine de céréales, céréales. Une farine ou des céréales sans espèce indiquée : si c'est du blé, du seigle ou de l'orge, la céréale doit être nommée et mise en évidence. Une étiquette qui ne la nomme pas est soit incomplète, soit mal lue : vérifier la photo ou le code-barres.
+- PROBABLE SANS GLUTEN (ingredient.origine-non-precisee) : amidon, amidon modifié, arôme, arôme naturel, épaississant, protéines végétales, fibres végétales. Un ingrédient issu d'une céréale à gluten et présent dans le produit fini doit être déclaré comme allergène. Sans céréale nommée ni mise en évidence, l'étiquette ne signale pas de gluten. Si l'étiquette est illisible, incomplète ou étrangère, passer en doute.
+- PROBABLE SANS GLUTEN (ingredient.naturellement-sans-gluten) : riz, maïs, sarrasin, blé noir, millet, quinoa, sorgho, teff, amarante, châtaigne, pomme de terre, manioc, tapioca, pois chiche, lentille. Ces ingrédients ne figurent pas parmi les céréales contenant du gluten. Le sarrasin, ou blé noir, n'est pas du blé. Ils peuvent toutefois être contaminés en culture ou en usine : voir les traces.
+- DOUTE (traces.peut-contenir) : peut contenir du gluten, peut contenir du blé, traces de gluten, traces de blé, traces d'orge, traces de seigle, fabriqué dans un atelier qui utilise du blé. La mention « peut contenir » est volontaire : le règlement INCO charge la Commission d'en fixer les règles, et toute information volontaire ne doit pas induire en erreur. Elle signale un risque de contamination sans en donner le niveau ; pour une personne cœliaque, mieux vaut éviter le produit sauf mention « sans gluten » ou épi barré.
+- DOUTE (contexte.non-preemballe) : boulangerie, restaurant, cantine, rayon traiteur, vrac. Pour un produit non préemballé, il n'y a pas de liste d'ingrédients sur le produit, mais l'information sur les allergènes reste obligatoire et, en restauration, doit être disponible par écrit : la demander.
+
+Sécurité : jamais de garantie ; un doute reste un doute, et pour une personne cœliaque le produit est à éviter ; « très faible teneur en gluten » n'est pas sans gluten ; pas de conseil médical (renvoyer vers un professionnel de santé ou l'AFDIAG) ; ne rien inventer. Règles de l'UE et de la France ; hors UE, le signaler.
+
+## Outils
+
+- [Skill gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md): la même procédure au format Agent Skills (SKILL.md), pour Claude Code, Codex, OpenClaw, Hermes ou un projet de chat
+- [gluten-check.json](https://gluten.nicolasjouanno.com/gluten-check.json): table de décision complète, chaque règle avec l'énoncé et l'URL de ses assertions
 
 ## Données
 

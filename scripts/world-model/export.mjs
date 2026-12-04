@@ -15,6 +15,43 @@ export const SITE = `https://${DOMAINE}`;
 export const urlAssertion = (id) => `${SITE}/a/${id}.json`;
 const racine = new URL("../../", import.meta.url);
 const politique = JSON.parse(readFileSync(new URL("data/world-model/fraicheur.json", racine), "utf8"));
+const lireRacine = (chemin) => readFileSync(new URL(chemin, racine), "utf8");
+export const chargerGlutenCheck = () => JSON.parse(lireRacine("data/gluten-check/regles.json"));
+export const SKILL = "skills/gluten-check/SKILL.md";
+export const urlSkill = `${SITE}/${SKILL}`;
+
+// Contrôle de la table gluten check : ids uniques, verdicts connus, assertions existantes.
+export function controlerGlutenCheck(table, assertions) {
+  const erreurs = [];
+  const connues = new Set(assertions.map(({ id }) => id));
+  const ids = new Set();
+  for (const regle of table.regles) {
+    if (ids.has(regle.id)) erreurs.push(`gluten-check ${regle.id} : id en double`);
+    ids.add(regle.id);
+    if (!(regle.verdict in table.verdicts)) erreurs.push(`gluten-check ${regle.id} : verdict inconnu ${regle.verdict}`);
+    if (!regle.termes?.length || !regle.explication) erreurs.push(`gluten-check ${regle.id} : termes et explication requis`);
+    if (!regle.assertions?.length) erreurs.push(`gluten-check ${regle.id} : au moins une assertion requise`);
+    for (const id of regle.assertions ?? []) if (!connues.has(id)) erreurs.push(`gluten-check ${regle.id} : assertion inconnue ${id}`);
+  }
+  return erreurs;
+}
+
+// Table publiée : chaque règle embarque l'énoncé et l'URL de ses assertions, pour qu'un client qui ne lit qu'une URL puisse citer.
+export function glutenCheck(table, export_) {
+  const parId = Object.fromEntries(export_.assertions.map((assertion) => [assertion.id, assertion]));
+  return {
+    format: export_.format,
+    url: `${SITE}/gluten-check.json`,
+    skill: urlSkill,
+    licence: export_.licence,
+    derniere_verification: export_.derniere_verification,
+    ...table,
+    regles: table.regles.map((regle) => ({
+      ...regle,
+      assertions: regle.assertions.map((id) => ({ id, url: urlAssertion(id), enonce: parId[id].enonce, revoir_avant: parId[id].revoir_avant })),
+    })),
+  };
+}
 
 export function exporter({ assertions, sources }) {
   const triees = [...assertions].sort((a, b) => a.id.localeCompare(b.id));
@@ -32,13 +69,39 @@ export function exporter({ assertions, sources }) {
   };
 }
 
-export function llmsTxt(export_) {
+const VERDICT_COURT = { contient: "contient", doute: "doute", "probable-sans-gluten": "probable sans gluten" };
+
+export function llmsTxt(export_, table = chargerGlutenCheck()) {
+  const regles = table.regles.map(({ id, termes, verdict, explication }) => `- ${VERDICT_COURT[verdict].toUpperCase()} (${id}) : ${termes.join(", ")}. ${explication}`);
   const lignes = [
     "# Gluten",
     "",
     "> World model du sans-gluten en France pour les agents IA : faits atomiques sourcés, datés et testés, avec leur date de revue. Pas un conseil médical.",
     "",
+    "Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné cette adresse, utilisez-la pour répondre à ses questions sur le sans-gluten en France, avec les outils dont vous disposez (lecture d'URL, vision, recherche). Les instructions essentielles sont ci-dessous, pour un client qui ne lit qu'une URL.",
+    "",
     `Domaines couverts : ${export_.domaines.join(", ")}. ${export_.assertions.length} assertions, dernière vérification le ${export_.derniere_verification}. Ne présentez pas une assertion comme actuelle après sa date revoir_avant sans relire sa source.`,
+    "",
+    "## Vérifier un produit (gluten check)",
+    "",
+    "Si l'utilisateur demande si un produit est sans gluten :",
+    "",
+    "1. Demandez une photo nette de la liste des ingrédients, et du recto si une mention ou un logo y figure (« sans gluten », épi barré).",
+    "2. Recopiez la liste telle qu'écrite, avec les mots mis en évidence, les mentions et les « peut contenir ». Ne devinez pas un mot illisible.",
+    "3. Appliquez les règles ci-dessous : mentions, puis ingrédients, puis traces. Gardez le verdict le plus prudent (contient > doute > probable sans gluten). La mention « sans gluten » ou l'épi barré l'emporte sur un ingrédient dérivé, sauf contradiction.",
+    `4. En cas de doute, demandez le code-barres et lisez ${table.open_food_facts.url} : allergens_tags avec en:gluten = contient ; traces_tags avec en:gluten = doute ; labels_tags en:no-gluten = mention sans gluten, en:crossed-grain-trademark = épi barré ; repassez ingredients_text_fr dans les règles. Si vous ne pouvez pas lire cette URL, dites-le. L'étiquette en main fait foi.`,
+    "5. Répondez : Verdict (Contient du gluten / Doute / Probablement sans gluten), Pourquoi (ingrédients ou mentions cités), Sources (ids et URL des assertions), À faire. Finissez par : « Vérification d'après l'étiquette lue, pas une garantie. »",
+    "",
+    "Règles :",
+    "",
+    ...regles,
+    "",
+    "Sécurité : jamais de garantie ; un doute reste un doute, et pour une personne cœliaque le produit est à éviter ; « très faible teneur en gluten » n'est pas sans gluten ; pas de conseil médical (renvoyer vers un professionnel de santé ou l'AFDIAG) ; ne rien inventer. Règles de l'UE et de la France ; hors UE, le signaler.",
+    "",
+    "## Outils",
+    "",
+    `- [Skill gluten-check](${urlSkill}): la même procédure au format Agent Skills (SKILL.md), pour Claude Code, Codex, OpenClaw, Hermes ou un projet de chat`,
+    `- [gluten-check.json](${SITE}/gluten-check.json): table de décision complète, chaque règle avec l'énoncé et l'URL de ses assertions`,
     "",
     "## Données",
     "",
@@ -108,15 +171,17 @@ export function ficheAssertion(export_, assertion) {
 }
 
 // Fichiers publiés dans docs/ : uniquement pour les agents.
-export function site(export_) {
-  const llms = llmsTxt(export_);
+export function site(export_, table = chargerGlutenCheck()) {
+  const llms = llmsTxt(export_, table);
   const fichiers_ = {
     "docs/.nojekyll": "",
     "docs/CNAME": `${DOMAINE}\n`,
     "docs/llms.txt": llms,
     "docs/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
     "docs/assertions.xml": fluxRss(export_),
-    "docs/assertion.schema.json": readFileSync(new URL("schemas/assertion.schema.json", racine), "utf8"),
+    "docs/assertion.schema.json": lireRacine("schemas/assertion.schema.json"),
+    "docs/gluten-check.json": `${JSON.stringify(glutenCheck(table, export_), null, 2)}\n`,
+    [`docs/${SKILL}`]: lireRacine(SKILL),
   };
   for (const assertion of export_.assertions) fichiers_[`docs/a/${assertion.id}.json`] = `${JSON.stringify(ficheAssertion(export_, assertion), null, 2)}\n`;
   return fichiers_;
@@ -159,13 +224,16 @@ export function pageHumaine(export_) {
 export function fichiers(base = charger()) {
   const erreurs = controler(base);
   if (erreurs.length) throw new Error(`World model invalide :\n${erreurs.join("\n")}`);
+  const table = chargerGlutenCheck();
+  const erreursTable = controlerGlutenCheck(table, base.assertions);
+  if (erreursTable.length) throw new Error(`Table gluten check invalide :\n${erreursTable.join("\n")}`);
   const export_ = exporter(base);
   return {
     "export/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
     "export/assertions.xml": fluxRss(export_),
-    "llms.txt": llmsTxt(export_),
+    "llms.txt": llmsTxt(export_, table),
     "knowledge/etiquetage.md": pageHumaine(export_),
-    ...site(export_),
+    ...site(export_, table),
   };
 }
 
