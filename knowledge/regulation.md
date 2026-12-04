@@ -33,7 +33,7 @@ de gluten (2,9 %), 974 un gluten dans les allergènes : erreurs de saisie ou ami
 de blé sans gluten, à ne pas lire comme des fraudes.
 
 Les 14 allergènes réglementaires, même base (323 823 produits ; état mensuel dans
-`_data/allergenes.json`, workflow « Observatoire du surcoût ») :
+`data/allergenes.json`, workflow « Observatoire du surcoût ») :
 
 | Allergène | Dans la recette | En traces seulement | Total |
 | --- | --- | --- | --- |

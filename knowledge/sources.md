@@ -1,27 +1,11 @@
 # Sources et provenance
 
-## Sources du référentiel alimentaire
+Deux niveaux, à ne pas confondre :
 
-# Sources citées par les explications du quiz « Gluten ou pas gluten ? ».
-# Chaque question de _data/gluten_quiz.yml référence une clé de ce fichier.
+- **Registre des sources** — [data/world-model/sources.json](../data/world-model/sources.json) : une entrée par source citée par une assertion du world model ou par une entrée de [data/foods.yml](../data/foods.yml), avec titre, éditeur, nature (primaire ou secondaire) et URL. Chaque assertion y renvoie par sa clé, avec la localisation et la citation exacte. `npm test` vérifie que chaque clé citée existe et que chaque entrée est citée.
+- **Bibliographie** — ci-dessous : la veille documentaire, lue mais pas vérifiée assertion par assertion. Une source de la bibliographie n'entre au registre qu'avec l'assertion qu'elle prouve.
 
-ue-1169:
-  label: "Règlement (UE) n° 1169/2011, annexes II et VII"
-  url: "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011R1169"
-ue-828:
-  label: "Règlement d’exécution (UE) n° 828/2014"
-  url: "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32014R0828"
-afdiag-regime:
-  label: "AFDIAG — Conseils pour suivre un régime sans gluten"
-  url: "https://afdiag.fr/au-quotidien/conseils-pour-suivre-un-regime-sans-gluten/"
-contamination-cereales:
-  label: "Thompson et al., Journal of the American Dietetic Association, 2010"
-  url: "https://doi.org/10.1016/j.jada.2010.03.031"
-
-
-## Veille documentaire historique
-
-## Sources
+## Bibliographie
 
 [AFDIAG, remboursement](https://afdiag.fr/au-quotidien/remboursement-des-produits-sans-gluten/),
 [QE 11273](https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE11273),
@@ -58,7 +42,7 @@ contamination-cereales:
 [Agreste, moisson 2025](https://www.reussir.fr/ladepeche/moissons-2025-agreste-revise-la-hausse-la-production-francaise-de-mais-mais-la-baisse-celles-du-ble),
 [Argus, blé 2025](https://www.terre-net.fr/moisson/article/885722/argus-media-estime-la-recolte-francaise-de-ble-tendre-a-33-4-mt),
 [DGCCRF, allergènes non préemballés](https://www.economie.gouv.fr/node/35354),
-[DGCCRF, plats livrés 2025](https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes-et-les-controles/gare-aux-tromperies-sur-les-plats-livres),
+[DGCCRF, plats livrés (2025-08-08)](https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes-et-les-controles/gare-aux-tromperies-sur-les-plats-livres),
 [Formation hygiène, préfecture du Rhône](https://www.rhone.gouv.fr/index.php/contenu/telechargement/41373/229684/file/Formation%20Hygi%C3%A8ne%20Avril%202020.pdf),
 [Columbia, plats sans gluten 2019](https://www.publichealth.columbia.edu/news/study-measures-gluten-gluten-free-labeled-restaurant-food),
 [AFDIAG, guide cuisine collective](https://media.afdiag.fr/filer_public/3d/60/3d60b023-ce1c-47b7-8997-2b39470d1133/guide_pratique_de_la_cuisine_collective_sans_gluten_1.pdf),
@@ -90,7 +74,6 @@ contamination-cereales:
 [Italie, supermarché ou pharmacie](https://ilfattoalimentare.it/celiachia-costa-meno-supermercato-rispetto-farmacie-20-euro-differenza.html),
 [Italie, +73 %](https://lentepubblica.it/cittadini-e-imprese/celiachia-prezzi-folli-il-cibo-senza-glutine-pesa-sulle-famiglie-e-alimenta-un-mercato-da-250-milioni-di-euro/),
 [Italie, Federconsumatori](https://www.quotidiano.net/economia/celiachia-in-calo-i-prezzi-nella-gdo-per-i-265mila-malati-in-italia-a324e7cd),
-[60 Millions de consommateurs (Allodocteurs)](https://www.allodocteurs.fr/alimentation-regimes-regime-sans-gluten-produits-sans-gluten-pourquoi-faut-il-sen-mefier-25130.html),
 [QE 17834](https://questions.assemblee-nationale.fr/q17/17-17834QE.htm),
 [QE 11273, texte](https://questions.assemblee-nationale.fr/q17/17-11273QE.htm),
 [60 Millions, cadmium (Paris Match)](https://www.parismatch.be/lifestyle/food/2026/08/28/pres-de-90-des-paquets-de-pates-testes-par-60-millions-de-consommateurs-contiennent-du-cadmium-voici-ceux-qui-sen-sortent-le-mieux-3USS7ZLK3JGPRNDKWXA37KHUKY/),
@@ -120,7 +103,6 @@ contamination-cereales:
 [Codex, mention « may contain » (Farming News, d'après la FAO)](https://farming.co.uk/news/fao-global-food-safety-standards-body-codex-adopts-new-guidance-on-may-contain-allergen-labels),
 [Consultation PAL (FoodTimes, 2026-02-21)](https://www.foodtimes.eu/consumers-and-health/eu-public-consultation-pal/),
 [PPL n° 3231 (Pascale Got, 2026-10-06)](https://www.assemblee-nationale.fr/dyn/docs/PIONANR5L17B3231.raw),
-[DGCCRF, plats livrés (2025-08-08)](https://www.economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes-et-les-controles/gare-aux-tromperies-sur-les-plats-livres),
 [EFSA et doses de référence (FoodTimes)](https://www.foodtimes.eu/food-safety/efsa-review-codex-reference-doses-pal-2026/),
 [Dossier législatif PPL 3231](https://www.assemblee-nationale.fr/dyn/17/dossiers/favoriser_inclusion_personnes_soumises_restrictions_alimentaires_17e),
 [Pascale Got (Datan)](https://datan.fr/deputes/gironde-33/depute_pascale-got),
@@ -165,12 +147,10 @@ contamination-cereales:
 [Conseil d'État, n° 493547 (2025-07-01)](https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2025-07-01/493547),
 [Décret 2025-922 (copie DRAAF Normandie, PDF)](https://draaf.normandie.agriculture.gouv.fr/IMG/pdf/20251017-decret2025-922-du-6sept2025-hygalim.pdf),
 [DRIAAF Île-de-France, organismes autorisés (2026-02-01, PDF)](https://driaaf.ile-de-france.agriculture.gouv.fr/IMG/pdf/arrete_idf-2026-02-01-00001_au_25.02_2026.pdf),
-[RCF, la galette sans gluten vraiment remboursée ?](https://www.rcf.fr/articles/actualite/securite-sociale-la-galette-sans-gluten-vraiment-remboursee-comme-laffirme),
 [Economie Matin, une fausse polémique (2026-01-16)](https://www.economiematin.fr/?p=210702),
 [UMIH, L'Essentiel, septembre 2023 (PDF)](https://www.umih.fr/assets/files/site/medias/l-essentiel-nous-chrd/2023-septembre-L-Essentiel-9.pdf),
 [Alliance 7, adhérents de Nutex (PDF)](https://www.alliance7.com/wp-content/uploads/2019/09/Syndicat-NUTEX-2.pdf),
 [Alliance 7, secteur Nutex (PDF)](https://www.alliance7.com/wp-content/uploads/2019/09/Secteur-NUTEX-DEF.pdf),
-[AFDIAG, newsletter de juillet 2025 (PDF)](https://media.afdiag.fr/filer_public/c5/6a/c56af86d-fa20-4341-8687-90036342d43c/newsletter_juillet_2025.pdf),
 [Food Manufacturing, Goldfish sans gluten](https://www.foodmanufacturing.com/consumer-trends/news/22972447/campbells-announces-glutenfree-goldfish),
 [WCPO, Goldfish en novembre 2026](https://www.wcpo.com/life/food-and-drink/goldfish-announces-new-gluten-free-option-coming-in-november),
 [Assurance maladie, base LPP en téléchargement](http://www.codage.ext.cnamts.fr/codif/tips//telecharge/index_tele.php?p_site=AMELI),

@@ -1,8 +1,8 @@
-# Questions du quiz « Gluten ou pas gluten ? ».
+# Référentiel pédagogique « Gluten ou pas gluten ? » (anciennes questions du quiz).
 # answer : gluten (contient du blé, de l’orge, du seigle ou un hybride dans sa forme courante),
 #          sans-gluten (naturellement sans gluten dans sa forme courante),
 #          ca-depend (la recette, la filière ou l’étiquette tranche).
-# source : clé de _data/gluten_quiz_sources.yml.
+# source : clé du registre data/world-model/sources.json.
 
 - text: "Pain"
   emoji: "🍞"

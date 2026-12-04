@@ -33,5 +33,17 @@
     "editeur": "DGCCRF, ministère de l'Économie",
     "nature": "primaire",
     "url": "https://www.economie.gouv.fr/node/35354"
+  },
+  "afdiag-regime": {
+    "titre": "AFDIAG — Conseils pour suivre un régime sans gluten",
+    "editeur": "Association française des intolérants au gluten (AFDIAG)",
+    "nature": "primaire",
+    "url": "https://afdiag.fr/au-quotidien/conseils-pour-suivre-un-regime-sans-gluten/"
+  },
+  "contamination-cereales": {
+    "titre": "Thompson et al., Gluten contamination of grains, seeds, and flours in the United States, Journal of the American Dietetic Association, 2010",
+    "editeur": "Journal of the American Dietetic Association",
+    "nature": "primaire",
+    "url": "https://doi.org/10.1016/j.jada.2010.03.031"
   }
 }
