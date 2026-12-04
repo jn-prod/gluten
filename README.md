@@ -24,7 +24,6 @@ Observer ne vaut pas validation éditoriale ; produire ne vaut pas publier ; tou
 - [HERMES.md](HERMES.md) — instructions de projet chargées par Hermes.
 - [scripts/analytics/](scripts/analytics/) — collecte, calculs et tests.
 - [.github/workflows/observatoire.yml](.github/workflows/observatoire.yml) — tests et actualisation mensuelle.
-- [.github/workflows/world-model.yml](.github/workflows/world-model.yml) — assertions à revérifier et sources injoignables, chaque mois et à chaque PR qui touche au world model.
 
 ## Utilisation par un agent
 
@@ -69,3 +68,8 @@ Les relevés Open Prices et Open Food Facts sont actualisés chaque mois par Git
 - Ne jamais transformer une donnée descriptive en conseil médical.
 - Préserver les pipelines de connaissance ; supprimer uniquement les composants de présentation.
 - Aucune publication, prise de contact ou modification de référence sans validation humaine.
+
+## Licences
+
+- Code (`scripts/`) : [MIT](LICENSE).
+- Données et contenus (assertions, export, schémas, `knowledge/`, `llms.txt`) : [CC BY 4.0](LICENSE-DATA), en citant « Gluten — Nicolas Jouanno ». Les relevés Open Food Facts et Open Prices restent sous ODbL, les citations sous les conditions de leurs auteurs.

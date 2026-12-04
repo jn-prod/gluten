@@ -52,5 +52,21 @@
     "editeur": "Journal of the American Dietetic Association",
     "nature": "primaire",
     "url": "https://doi.org/10.1016/j.jada.2010.03.031"
+  },
+  "code-conso-r412": {
+    "titre": "Code de la consommation, partie réglementaire, livre IV, articles R. 412-11 à R. 412-16 (denrées non préemballées)",
+    "court": "Code de la consommation",
+    "editeur": "Légifrance",
+    "nature": "primaire",
+    "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069565/LEGISCTA000032807842/",
+    "version": "version consolidée en vigueur, consultée le 2026-12-04"
+  },
+  "dgccrf-enquete-sans-gluten-2020": {
+    "titre": "Enquête sur les produits sans gluten",
+    "court": "DGCCRF, enquête sans gluten",
+    "editeur": "DGCCRF, ministère de l'Économie",
+    "nature": "primaire",
+    "url": "https://economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes-et-les-controles/enquete-sur-les-produits-sans-gluten",
+    "publie_le": "2020-07-28"
   }
 }

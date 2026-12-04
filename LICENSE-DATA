@@ -1,0 +1,18 @@
+Données et contenus du world model Gluten
+Copyright (c) 2026 Nicolas Jouanno
+
+Les données et contenus de ce dépôt (data/world-model/, export/, schemas/, llms.txt,
+knowledge/, actions/, WORLD_MODEL.md) sont mis à disposition sous licence
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/legalcode.fr
+
+Attribution : « Gluten, world model du sans-gluten en France — Nicolas Jouanno,
+https://github.com/jn-prod/gluten ».
+
+Exceptions :
+- Les citations de textes officiels et de sources tierces restent soumises aux
+  conditions de leurs auteurs ; elles sont reproduites à titre de citation.
+- data/observatoire.json et data/allergenes.json sont dérivés d'Open Food Facts et
+  d'Open Prices et restent sous Open Database License (ODbL).
+
+Le code (scripts/) est sous licence MIT : voir LICENSE.

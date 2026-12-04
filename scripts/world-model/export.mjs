@@ -16,7 +16,7 @@ export function exporter({ assertions, sources }) {
   return {
     format: VERSION_FORMAT,
     description: "World model du sans-gluten en France : assertions atomiques, sourcées et datées. Champs documentés dans schemas/assertion.schema.json.",
-    licence: "Voir le dépôt https://github.com/jn-prod/gluten",
+    licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
     domaines: [...new Set(triees.map(({ domaine }) => domaine))],
     derniere_verification: triees.map(({ verifie_le }) => verifie_le).sort().at(-1),
     assertions: triees.map((assertion) => ({
