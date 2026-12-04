@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { exporter, fichiers } from "./export.mjs";
+import { exporter, fichiers, fluxRss } from "./export.mjs";
 import { charger } from "./world-model.mjs";
 
 const base = charger();
@@ -25,4 +25,16 @@ test("llms.txt suit le format llmstxt.org : titre, résumé, sections de liens",
   const llms = lire("llms.txt");
   assert.match(llms, /^# Gluten\n\n> /);
   assert.match(llms, /\n## Données\n\n- \[world-model\.json\]\(https:\/\//);
+});
+
+test("le flux RSS a un élément par assertion, des guid uniques et des dates RFC 822", () => {
+  const export_ = exporter(base);
+  const rss = fluxRss(export_);
+  assert.match(rss, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"/);
+  const guids = [...rss.matchAll(/<guid isPermaLink="false">([^<]+)<\/guid>/g)].map(([, guid]) => guid);
+  assert.equal(guids.length, export_.assertions.length);
+  assert.equal(new Set(guids).size, guids.length);
+  for (const [, date] of rss.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)) assert.match(date, /^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} 00:00:00 \+0000$/);
+  assert.doesNotMatch(rss.replace(/&(amp|lt|gt|quot);/g, ""), /&/);
+  assert.match(lire("llms.txt"), /export\/assertions\.xml/);
 });
