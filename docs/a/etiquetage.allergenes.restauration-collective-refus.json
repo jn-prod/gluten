@@ -1,0 +1,42 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.restauration-collective-refus.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.allergenes.restauration-collective-refus",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "En restauration collective, l'information n'est pas exigée au moment du repas si un dispositif permet au consommateur de refuser à l'avance un allergène ; le fournisseur garde la preuve de ce refus trois ans.",
+  "juridiction": "FR",
+  "statut": "en_vigueur",
+  "valide_du": "2015-07-01",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "code-conso-r412",
+      "localisation": "Article R. 412-15",
+      "citation": "n'est pas requise lors de la fourniture du repas lorsque, dans le cadre de la restauration collective, un dispositif permet à un consommateur d'indiquer, avant toute consommation, qu'il refuse de consommer",
+      "titre": "Code de la consommation, partie réglementaire, livre IV, articles R. 412-11 à R. 412-16 (denrées non préemballées)",
+      "court": "Code de la consommation",
+      "editeur": "Légifrance",
+      "nature": "primaire",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069565/LEGISCTA000032807842/",
+      "version": "version consolidée en vigueur, consultée le 2026-12-04"
+    },
+    {
+      "source": "code-conso-r412",
+      "localisation": "Article R. 412-15",
+      "citation": "Pendant un délai de trois ans après la fourniture du dernier repas, le fournisseur des repas conserve le document attestant du refus manifesté par le consommateur.",
+      "titre": "Code de la consommation, partie réglementaire, livre IV, articles R. 412-11 à R. 412-16 (denrées non préemballées)",
+      "court": "Code de la consommation",
+      "editeur": "Légifrance",
+      "nature": "primaire",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069565/LEGISCTA000032807842/",
+      "version": "version consolidée en vigueur, consultée le 2026-12-04"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.allergenes.restauration-ecrit"
+  ],
+  "revoir_avant": "2027-12-04"
+}

@@ -1,0 +1,69 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.exceptions-gluten.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.allergenes.exceptions-gluten",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "Le point « céréales contenant du gluten » de l'annexe II exclut les sirops de glucose à base de blé (dextrose compris), les maltodextrines à base de blé, les sirops de glucose à base d'orge et les céréales utilisées pour fabriquer des distillats alcooliques.",
+  "juridiction": "UE",
+  "statut": "en_vigueur",
+  "valide_du": "2014-12-13",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-1169",
+      "localisation": "Annexe II, point 1, a)",
+      "citation": "sirops de glucose à base de blé, y compris le dextrose",
+      "titre": "Règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires (INCO)",
+      "court": "Règlement (UE) 1169/2011",
+      "editeur": "Parlement européen et Conseil de l'Union européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20250401",
+      "version": "version consolidée du 2025-04-01",
+      "publie_le": "2011-11-22"
+    },
+    {
+      "source": "ue-1169",
+      "localisation": "Annexe II, point 1, b)",
+      "citation": "maltodextrines à base de blé",
+      "titre": "Règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires (INCO)",
+      "court": "Règlement (UE) 1169/2011",
+      "editeur": "Parlement européen et Conseil de l'Union européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20250401",
+      "version": "version consolidée du 2025-04-01",
+      "publie_le": "2011-11-22"
+    },
+    {
+      "source": "ue-1169",
+      "localisation": "Annexe II, point 1, c)",
+      "citation": "sirops de glucose à base d’orge;",
+      "titre": "Règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires (INCO)",
+      "court": "Règlement (UE) 1169/2011",
+      "editeur": "Parlement européen et Conseil de l'Union européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20250401",
+      "version": "version consolidée du 2025-04-01",
+      "publie_le": "2011-11-22"
+    },
+    {
+      "source": "ue-1169",
+      "localisation": "Annexe II, point 1, d)",
+      "citation": "céréales utilisées pour la fabrication de distillats alcooliques",
+      "titre": "Règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires (INCO)",
+      "court": "Règlement (UE) 1169/2011",
+      "editeur": "Parlement européen et Conseil de l'Union européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20250401",
+      "version": "version consolidée du 2025-04-01",
+      "publie_le": "2011-11-22"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.allergenes.cereales-gluten"
+  ],
+  "notes": "L'exception porte aussi sur les produits dérivés, dans la mesure où leur transformation n'est pas susceptible d'élever le niveau d'allergénicité (note 17 de l'annexe II).",
+  "revoir_avant": "2027-12-04"
+}

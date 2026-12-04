@@ -1,0 +1,42 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.ue-828.origine.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.ue-828.origine",
+  "domaine": "etiquetage",
+  "type": "constat",
+  "enonce": "Le règlement 828/2014 maintient des conditions fondées sur le règlement (CE) n° 41/2009, abrogé par le règlement (UE) n° 609/2013 à compter du 20 juillet 2016.",
+  "juridiction": "UE",
+  "statut": "constat",
+  "valide_du": "2014-07-30",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-828",
+      "localisation": "Considérant 4",
+      "citation": "abroge le règlement (CE) no 41/2009 à compter du 20 juillet 2016.",
+      "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+      "court": "Règlement (UE) 828/2014",
+      "editeur": "Commission européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+      "publie_le": "2014-07-31"
+    },
+    {
+      "source": "ue-828",
+      "localisation": "Considérant 4",
+      "citation": "Il est donc nécessaire de maintenir dans l'Union des conditions uniformes, qui devraient se fonder sur le règlement (CE) no 41/2009",
+      "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+      "court": "Règlement (UE) 828/2014",
+      "editeur": "Commission européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+      "publie_le": "2014-07-31"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.ue-828.application"
+  ],
+  "revoir_avant": "2028-12-03"
+}

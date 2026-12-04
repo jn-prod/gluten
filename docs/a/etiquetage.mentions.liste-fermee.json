@@ -1,0 +1,32 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.mentions.liste-fermee.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.mentions.liste-fermee",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "Pour signaler l'absence ou la présence réduite de gluten, seules les mentions de l'annexe du règlement 828/2014 sont permises, dans les conditions qu'elle fixe.",
+  "juridiction": "UE",
+  "statut": "en_vigueur",
+  "valide_du": "2016-07-20",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-828",
+      "localisation": "Article 3, paragraphe 1",
+      "citation": "ces informations sont uniquement les mentions figurant en annexe et elles sont utilisées conformément aux conditions définies dans l'annexe.",
+      "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+      "court": "Règlement (UE) 828/2014",
+      "editeur": "Commission européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+      "publie_le": "2014-07-31"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.sans-gluten.seuil",
+    "etiquetage.tres-faible-teneur.seuil"
+  ],
+  "revoir_avant": "2027-12-04"
+}

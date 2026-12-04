@@ -38,8 +38,20 @@ Observer ne vaut pas validation éditoriale ; produire ne vaut pas publier ; tou
 ## Export pour les agents
 
 - [export/world-model.json](export/world-model.json) — toutes les assertions, triées par id, sources résolues et date de revue (`revoir_avant`). Format versionné (`format`), champs décrits par [schemas/assertion.schema.json](schemas/assertion.schema.json). Les ids sont stables : un agent peut citer `etiquetage.sans-gluten.seuil`.
-- [export/assertions.xml](export/assertions.xml) — flux RSS 2.0 des assertions : un élément par assertion et par vérification (`guid` = `id@verifie_le`), pour suivre les ajouts et les revérifications dans un lecteur RSS ou un agent. URL : https://raw.githubusercontent.com/jn-prod/gluten/main/export/assertions.xml
+- [export/assertions.xml](export/assertions.xml) — flux RSS 2.0 des assertions : un élément par assertion et par vérification (`guid` = `id@verifie_le`), pour suivre les ajouts et les revérifications dans un lecteur RSS ou un agent. URL : https://gluten.nicolasjouanno.com/assertions.xml
 - [llms.txt](llms.txt) — index pour les agents qui découvrent le dépôt ; ce n'est pas une API.
+
+### Sur le web, pour les agents
+
+Le dossier [docs/](docs/) est publié tel quel par GitHub Pages (branche `main`, dossier `/docs`, sans build ni workflow) sur https://gluten.nicolasjouanno.com. Il ne contient aucun HTML : le site s'adresse aux agents IA, les humains lisent le dépôt.
+
+- https://gluten.nicolasjouanno.com/llms.txt — index (même contenu que [llms.txt](llms.txt))
+- https://gluten.nicolasjouanno.com/world-model.json — l'export complet
+- https://gluten.nicolasjouanno.com/assertions.xml — le flux RSS
+- https://gluten.nicolasjouanno.com/a/etiquetage.sans-gluten.seuil.json — une assertion par fichier, à l'URL stable `/a/<id>.json`, pour qu'un agent la cite
+- https://gluten.nicolasjouanno.com/assertion.schema.json — le schéma
+
+`docs/` est entièrement généré par `npm run export` (fichiers orphelins supprimés) ; ne pas le modifier à la main.
 
 Ces fichiers sont générés par `npm run export` et `npm test` échoue s'ils ne sont pas à jour. Pas de serveur MCP tant qu'un agent n'a pas besoin de requêtes : un fichier JSON statique se lit partout.
 
@@ -59,7 +71,7 @@ Voir [hermes/alfred-integration.md](hermes/alfred-integration.md) pour la fronti
 
 ## Données et maintenance
 
-Les relevés Open Prices et Open Food Facts sont actualisés chaque mois par GitHub Actions. Les scripts et le world model sont testés avec `npm test` ; `npm run fraicheur` liste les assertions à revérifier, `npm run liens` les sources qui ne répondent plus, `npm run export` régénère l'export, le flux RSS, `llms.txt` et la page lisible. Node.js est versionné dans `.nvmrc`. Les données conservent leur date de génération, période, source et méthode. Les données contributives sont sous ODbL et ne constituent pas des statistiques exhaustives de la population.
+Les relevés Open Prices et Open Food Facts sont actualisés chaque mois par GitHub Actions. Les scripts et le world model sont testés avec `npm test` ; `npm run fraicheur` liste les assertions à revérifier, `npm run liens` les sources qui ne répondent plus, `npm run export` régénère l'export, le flux RSS, `llms.txt`, la page lisible et le site `docs/`. Node.js est versionné dans `.nvmrc`. Les données conservent leur date de génération, période, source et méthode. Les données contributives sont sous ODbL et ne constituent pas des statistiques exhaustives de la population.
 
 ## Principes
 

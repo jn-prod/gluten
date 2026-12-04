@@ -1,0 +1,31 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.controle-dgccrf-2015.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.allergenes.controle-dgccrf-2015",
+  "domaine": "etiquetage",
+  "type": "constat",
+  "enonce": "En 2015, l'enquête de la DGCCRF sur l'application du règlement INCO a relevé un taux important de non-conformités dans l'indication des allergènes des produits non préemballés.",
+  "juridiction": "FR",
+  "statut": "constat",
+  "valide_du": null,
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "dgccrf-controle-inco-2015",
+      "localisation": "Introduction",
+      "citation": "Ces contrôles ont mis en évidence un taux important de non-conformités en ce qui concerne l’indication de la présence d’allergènes dans les produits non préemballés.",
+      "titre": "Étiquetage des denrées alimentaires : contrôle de l'application du règlement « INCO »",
+      "court": "DGCCRF, contrôle INCO 2015",
+      "editeur": "DGCCRF, ministère de l'Économie",
+      "nature": "primaire",
+      "url": "https://www.economie.gouv.fr/node/35354"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.allergenes.non-preemballe"
+  ],
+  "notes": "Année d'enquête seulement ; la date exacte n'est pas donnée. Aucun taux chiffré dans la source.",
+  "revoir_avant": "2028-12-03"
+}

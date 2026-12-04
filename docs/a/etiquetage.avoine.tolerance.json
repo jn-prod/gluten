@@ -1,0 +1,40 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.avoine.tolerance.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.avoine.tolerance",
+  "domaine": "etiquetage",
+  "type": "constat",
+  "enonce": "Selon le législateur européen, la plupart des personnes intolérantes au gluten peuvent consommer de l'avoine sans effet nocif ; l'une des principales préoccupations est sa contamination par le blé, le seigle ou l'orge.",
+  "juridiction": "UE",
+  "statut": "constat",
+  "valide_du": "2014-07-30",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-828",
+      "localisation": "Considérant 7",
+      "citation": "La plupart des personnes qui souffrent d'une intolérance au gluten peuvent inclure l'avoine dans leur régime alimentaire sans effets nocifs sur leur santé.",
+      "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+      "court": "Règlement (UE) 828/2014",
+      "editeur": "Commission européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+      "publie_le": "2014-07-31"
+    },
+    {
+      "source": "ue-828",
+      "localisation": "Considérant 7",
+      "citation": "L'une des principales préoccupations est toutefois la contamination éventuelle de l'avoine par du blé, du seigle ou de l'orge lors de la récolte, du transport, de l'entreposage ou du traitement.",
+      "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+      "court": "Règlement (UE) 828/2014",
+      "editeur": "Commission européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+      "publie_le": "2014-07-31"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "notes": "Considérant d'un règlement : motivation du texte, pas une obligation ni une recommandation médicale individuelle.",
+  "revoir_avant": "2028-12-03"
+}

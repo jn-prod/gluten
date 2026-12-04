@@ -1,0 +1,37 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.avoine.condition.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.avoine.condition",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "L'avoine d'un aliment présenté comme sans gluten ou à très faible teneur en gluten doit être produite de façon à éviter la contamination par le blé, le seigle ou l'orge, et sa teneur en gluten ne peut dépasser 20 mg/kg.",
+  "juridiction": "UE",
+  "statut": "en_vigueur",
+  "valide_du": "2016-07-20",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-828",
+      "localisation": "Annexe, partie B",
+      "citation": "L'avoine contenue dans les denrées alimentaires présentées comme sans gluten ou comme possédant une très faible teneur en gluten doit avoir été spécialement produite, préparée et/ou traitée de façon à éviter une contamination par du blé, du seigle, de l'orge ou leurs variétés croisées, et sa teneur en gluten ne peut dépasser 20 mg/kg.",
+      "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+      "court": "Règlement (UE) 828/2014",
+      "editeur": "Commission européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+      "publie_le": "2014-07-31"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "valeur": {
+    "nombre": 20,
+    "unite": "mg/kg",
+    "comparaison": "<="
+  },
+  "liens": [
+    "etiquetage.sans-gluten.seuil",
+    "etiquetage.avoine.tolerance"
+  ],
+  "revoir_avant": "2027-12-04"
+}
