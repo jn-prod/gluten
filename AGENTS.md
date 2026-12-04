@@ -1,53 +1,42 @@
-# Gluten — instructions pour les agents
+# Instructions pour les agents
 
-Ce dépôt est un **contexte de référence** sur le sans-gluten en France et dans l'UE, fait pour être lu par une IA. Ce n'est ni une application, ni un service, ni un média : des faits sourcés, des données chiffrées et des procédures, sous licence ouverte. Ce fichier est la seule source d'instructions pour les agents ; `CLAUDE.md` et `.gemini/settings.json` y renvoient.
+Ce dépôt est une base de référence sur le sans-gluten en France et dans l'UE, pas une application. Les contenus sont en français ; les faits doivent être sourcés. Ce fichier est la référence commune aux agents.
 
-## Ce que contient le dépôt
+## Sources à consulter
 
-- `data/world-model/assertions.json` : les faits atomiques, un par assertion, avec id stable, juridiction, statut, dates de validité, `verifie_le` et sources avec citation exacte. Schéma : `schemas/assertion.schema.json`. Sources : `data/world-model/sources.json`. Délais de revue : `data/world-model/fraicheur.json`.
-- `data/observatoire.json` et `data/allergenes.json` : l'observatoire. Il répond aux questions « combien » et d'inclusion : surcoût médian au kilo du sans gluten (Open Prices) et part des produits vendus en France qui contiennent du gluten ou en portent la trace (Open Food Facts). Chaque fichier porte sa date de génération, sa période, sa méthode et son échantillon. Licence ODbL.
-- `data/gluten-check/` et `data/resto-check/` : les règles des procédures produit et restaurant.
-- `skills/` : les procédures au format Agent Skills (`gluten-reference`, `gluten-check`, `resto-check`). C'est la source ; les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
-- `WORLD_MODEL.md` : acteurs, relations, périmètre et règles de preuve.
-- `knowledge/` : notes de lecture et hypothèses, pas encore converties en assertions.
-- `export/`, `llms.txt`, `docs/` : fichiers générés pour la lecture par les machines ; `docs/` est publié sur https://gluten.nicolasjouanno.com.
+- **Faits** : `data/world-model/assertions.json` (schéma : `schemas/assertion.schema.json`, sources : `data/world-model/sources.json`, échéances : `data/world-model/fraicheur.json`).
+- **Chiffres** : `data/observatoire.json` et `data/allergenes.json` ; toujours préciser période, échantillon et méthode.
+- **Procédures** : `skills/gluten-reference/`, `skills/gluten-check/`, `skills/resto-check/`. Les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
+- **Contexte** : `WORLD_MODEL.md` et `knowledge/` (notes et hypothèses, pas des faits établis).
+- `export/`, `llms.txt` et `docs/` sont générés.
 
-## Répondre à une question
+Ne charge que les fichiers utiles.
 
-Suivre `skills/gluten-reference/SKILL.md`. En bref :
+## Répondre
 
-1. Partir des assertions (`export/world-model.json`) et citer leur id.
-2. Pour un chiffre, partir de l'observatoire et donner période, échantillon et méthode.
-3. Utiliser `knowledge/` pour le contexte, en le présentant comme une lecture.
-4. Produit : `skills/gluten-check/SKILL.md`. Restaurant : `skills/resto-check/SKILL.md`.
+- Question générale : suivre `skills/gluten-reference/SKILL.md`, partir des assertions et citer leurs identifiants.
+- Chiffre : utiliser l'observatoire et expliciter sa méthode, sa période et son échantillon.
+- Produit : suivre `skills/gluten-check/SKILL.md`.
+- Restaurant : suivre `skills/resto-check/SKILL.md`.
 
-Ne pas charger tout le dépôt dans le contexte : lire les fichiers utiles.
+## Fiabilité et sécurité
 
-## Règles de preuve
-
-- Toute affirmation remonte à une source primaire datée ; ne jamais inventer une source, une citation, un chiffre ou une date.
+- Toute affirmation factuelle doit remonter à une source primaire datée. Ne jamais inventer source, citation, chiffre ou date.
 - Distinguer fait, donnée, calcul, interprétation, hypothèse et inconnue.
-- Une assertion dont la date `revoir_avant` est passée n'est pas présentée comme actuelle sans relecture de sa source.
-- Un projet de texte n'est pas du droit en vigueur ; une corrélation n'est pas une cause.
+- Ne pas présenter comme actuelle une assertion dont `revoir_avant` est dépassé sans vérifier sa source.
+- Distinguer maladie cœliaque, allergie au blé, sensibilité non cœliaque et éviction volontaire. Pas de diagnostic ni de prescription : orienter vers un professionnel de santé.
+- Minimiser les données personnelles et de santé ; ne pas exposer de mineurs.
+- Ne prêter aucune intention ni formuler d'accusation sans preuve publique.
+- Ne jamais garantir qu'un produit ou restaurant est « sans gluten » : qualifier le niveau de confiance et ses raisons.
 
-## Sécurité
+## Modifier et valider
 
-- Pas de diagnostic, de prescription ni de conseil médical individualisé ; orienter vers un professionnel de santé ou l'association du pays.
-- Distinguer maladie cœliaque, allergie au blé, sensibilité non cœliaque et éviction par choix.
-- Pas de données personnelles ou de santé inutiles ; ne pas exposer de mineurs.
-- Pas d'accusation ni d'intention prêtée à un acteur sans preuve publique.
-- Jamais de garantie « sans gluten » : au mieux « probablement », avec les raisons.
-
-## Modifier le dépôt
-
-Voir `CONTRIBUTING.md`. Après toute modification :
+Voir `CONTRIBUTING.md`. Après toute modification, exécuter :
 
 ```bash
-npm run export   # régénère export/, llms.txt, knowledge/etiquetage.md, docs/ et les copies de skills
-npm test         # schéma, ids, sources, fraîcheur des fichiers générés, architecture
+npm run export
+npm test
 npm run fraicheur
 ```
 
-- Ne pas modifier à la main les fichiers générés (`export/`, `llms.txt`, `docs/`, `knowledge/etiquetage.md`, `.agents/skills/`, `.claude/skills/`).
-- Ne pas remplacer un résultat des scripts de `scripts/analytics/` par une estimation : les relevés de l'observatoire sont faits par GitHub Actions.
-- Code et noms de fichiers en anglais ou en français selon l'existant ; contenus en français ; aucune dépendance.
+Ne pas éditer manuellement les fichiers générés : `export/`, `llms.txt`, `docs/`, `knowledge/etiquetage.md`, `.agents/skills/` et `.claude/skills/`. Les relevés de l'observatoire sont produits par GitHub Actions : ne pas remplacer leurs résultats par des estimations. N'ajouter aucune dépendance.
