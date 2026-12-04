@@ -1,0 +1,47 @@
+# Contribuer à Gluten
+
+Gluten est un contexte de référence : chaque contribution doit pouvoir être vérifiée par quelqu'un d'autre, sans vous croire sur parole. Les propositions passent par une pull request.
+
+## Ajouter une assertion
+
+1. **Trouver la source primaire** : texte officiel (EUR-Lex, Légifrance), administration, autorité sanitaire, organisme qui certifie, publication originale. Un article de presse ou une IA ne sont pas des sources primaires, mais peuvent mener à une.
+2. **Ajouter la source** dans `data/world-model/sources.json` si elle n'y est pas : une clé courte (`ue-828`), titre, éditeur, nature, URL exacte (version consolidée si elle existe) et version ou date.
+3. **Écrire l'assertion** dans `data/world-model/assertions.json`, en suivant `schemas/assertion.schema.json` :
+   - `id` stable, `domaine.sujet.precision`, en minuscules ; ne jamais le changer une fois publié.
+   - `domaine` (le schéma liste les domaines ouverts), `type` (`regle`, `definition`, `procedure`, `statistique`, `constat`), `juridiction` (`UE`, `FR`…), `statut`.
+   - `enonce` : une seule idée, en français, fidèle à la source. C'est une reformulation : elle ne doit rien ajouter.
+   - `sources` : la clé de la source, la `localisation` (article, annexe, page) et la `citation` **recopiée mot pour mot**.
+   - `valide_du` / `valide_jusqu` : dates d'application connues, sinon `null`. Ne pas deviner.
+   - `verifie_le` : le jour où vous avez relu la citation dans la source.
+   - `valeur` pour un nombre (seuil, montant), `liens` vers d'autres assertions, `notes` pour une nuance ou une divergence entre sources.
+4. **Régénérer et tester** :
+
+   ```bash
+   npm run export
+   npm test
+   npm run fraicheur
+   ```
+
+5. **Ouvrir la pull request** en indiquant, pour chaque assertion, l'URL de la source et la localisation de la citation.
+
+Un domaine nouveau (remboursement, diagnostic, cantine…) s'ouvre en l'ajoutant à l'énumération `domaine` du schéma, avec au moins quelques assertions tenues. Mieux vaut un domaine petit et à jour qu'un domaine large et périmé.
+
+## Revérifier une assertion
+
+Chaque type d'assertion a un délai de revue (`data/world-model/fraicheur.json`). Quand `npm run fraicheur` la signale, relire la source : si la citation est toujours là, mettre `verifie_le` à jour ; sinon, corriger l'énoncé et la citation, ou passer le `statut` à `abroge` avec `valide_jusqu`.
+
+## Les procédures et l'observatoire
+
+- **Règles des procédures** (`data/gluten-check/`, `data/resto-check/`) : chaque règle s'appuie sur des assertions ou un organisme cité ; une règle de simple prudence est marquée comme telle. Les tests le vérifient.
+- **Skills** : modifier uniquement `skills/` ; `npm run export` copie les fichiers dans `.agents/skills/`, `.claude/skills/` et `docs/`.
+- **Observatoire** (`data/observatoire.json`, `data/allergenes.json`) : produit par les scripts de `scripts/analytics/` et GitHub Actions. Proposer un changement de méthode dans le script et ses tests, jamais une valeur modifiée à la main.
+
+## Ce qui n'a pas sa place ici
+
+- Recettes, recommandations de produits ou d'adresses, articles, prises de position : construisez-les en dehors du dépôt, en citant ses ids.
+- Données personnelles ou de santé, témoignages identifiants, informations sur des mineurs.
+- Toute affirmation sans source primaire.
+
+## Licence
+
+En contribuant, vous acceptez que votre contribution soit publiée sous MIT pour le code et sous CC BY 4.0 pour les données et contenus (voir `LICENSE` et `LICENSE-DATA`).

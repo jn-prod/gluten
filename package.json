@@ -1,7 +1,7 @@
 {
   "name": "gluten",
   "private": true,
-  "description": "World model et agent de sensibilisation sur le sans-gluten en France",
+  "description": "Contexte de référence ouvert sur le sans-gluten en France, pour les IA : assertions sourcées, observatoire et procédures",
   "scripts": {
     "test": "node --test scripts/analytics/*.test.mjs scripts/world-model/*.test.mjs scripts/architecture.test.mjs",
     "observatoire": "node scripts/analytics/observatoire.mjs",

@@ -2,11 +2,11 @@
 
 ## Finalité
 
-Comprendre le système français du sans-gluten afin d'observer ses évolutions, d'informer le public et de préparer des actions de sensibilisation et d'influence fondées sur des faits vérifiables.
+Donner aux IA un contexte de référence sur le système français du sans-gluten : des faits vérifiables, des chiffres reproductibles et leurs limites, pour répondre aux questions des personnes concernées et nourrir la réflexion publique et politique. Pas d'outil, pas de service, pas de contenu éditorial : un protocole et des références, que chacun peut lire, citer, forker et enrichir.
 
 ## Périmètre
 
-Le sans-gluten est le sujet principal ; la maladie cœliaque est un cas central mais non exclusif. Le domaine comprend contraintes alimentaires, diagnostic et suivi, offre industrielle, information des consommateurs, restauration et collectivités, aides financières, associations, institutions et débats publics. Les recettes et recommandations de lieux où manger ne sont pas le cœur du projet.
+Le sans-gluten est le sujet principal ; la maladie cœliaque est un cas central mais non exclusif. Le domaine comprend contraintes alimentaires, diagnostic et suivi, offre industrielle, information des consommateurs, restauration et collectivités, aides financières, associations, institutions et débats publics. Les recettes ne sont pas dans le périmètre ; les lieux où manger ne sont traités que par une procédure d'évaluation (`skills/resto-check`), jamais par des recommandations.
 
 ## Acteurs et relations
 
@@ -21,13 +21,13 @@ Le sans-gluten est le sujet principal ; la maladie cœliaque est un cas central 
 
 Les règles influencent formulation et étiquetage ; l'offre et les prix déterminent l'accessibilité pratique ; les dispositifs de remboursement modifient le coût supporté ; associations et personnes concernées alimentent le débat ; les décisions politiques peuvent faire évoluer règles et aides.
 
-## Trois fonctions opérationnelles
+## Ce que le contexte permet de répondre
 
-1. **Observatoire** — surveiller données, textes, décisions, prises de parole et pratiques ; détecter les changements ; qualifier leur portée et leurs limites.
-2. **Média spécialisé** — expliquer les faits, contextualiser les chiffres, rendre visibles les conséquences concrètes et corriger les idées fausses sans simplifier abusivement.
-3. **Influence** — identifier décideurs, mécanismes et fenêtres d'action ; préparer propositions, argumentaires et interpellations vérifiables.
+1. **Les règles** — ce que dit le droit (étiquetage, allergènes, restauration), dans quelle juridiction, depuis quand : les assertions de `data/world-model/`.
+2. **Combien, et pour qui** — le surcoût des produits sans gluten et la part des produits concernés en rayon : l'observatoire (`data/observatoire.json`, `data/allergenes.json`), relevé chaque mois, avec période, échantillon et méthode. Ce sont les chiffres de l'inclusion, utiles au débat public.
+3. **Que faire, ici et maintenant** — vérifier un produit ou un restaurant : les procédures de `skills/`, fondées sur les assertions.
 
-L'observatoire alimente le média et l'influence. Le média rend les enjeux compréhensibles. L'influence transforme les constats étayés en demandes précises. Aucun de ces flux ne dispense d'une validation éditoriale et factuelle.
+Le contexte décrit et cite ; il ne publie pas, ne milite pas et ne décide pas. Ce que d'autres en font (article, plaidoyer, application) se construit en dehors du dépôt, en citant ses ids.
 
 ## Modèle de connaissance
 

@@ -1,28 +1,45 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
+import { DOSSIERS_SKILLS, SKILLS } from "./world-model/export.mjs";
 
-const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const racine = new URL("../", import.meta.url);
+const lire = (chemin) => readFileSync(new URL(chemin, racine), "utf8");
+const existe = (chemin) => existsSync(new URL(chemin, racine));
 
-test("Hermes uses the native project skill directory", () => {
-  assert.ok(existsSync(new URL("../.hermes/skills/gluten/SKILL.md", import.meta.url)));
-  assert.match(read(".hermes/skills/gluten/SKILL.md"), /^---\nname: gluten\n/m);
-  assert.ok(!existsSync(new URL("../hermes/skills/gluten/SKILL.md", import.meta.url)));
-  assert.ok(!existsSync(new URL("../scripts/hermes/install-skill.sh", import.meta.url)));
+// Fichiers texte du dépôt, hors .git et node_modules.
+function fichiers(dossier = "") {
+  return readdirSync(new URL(dossier || ".", racine)).flatMap((nom) => {
+    if (nom === ".git" || nom === "node_modules") return [];
+    const chemin = `${dossier}${nom}`;
+    return statSync(new URL(chemin, racine)).isDirectory() ? fichiers(`${chemin}/`) : [chemin];
+  });
+}
+
+test("le dépôt est autonome : aucune référence à un agent personnel", () => {
+  for (const chemin of fichiers()) {
+    if (!/\.(md|mjs|json|txt|xml|yml|yaml)$/.test(chemin) || chemin === "scripts/architecture.test.mjs") continue;
+    assert.doesNotMatch(lire(chemin), /alfred/i, chemin);
+  }
 });
 
-test("Alfred integration is opt-in and does not import personal context", () => {
-  const integration = read("hermes/alfred-integration.md");
-  assert.match(integration, /répertoire d'export dédié/);
-  assert.match(integration, /Ne pas configurer directement `~\/alfred\/skills`/);
-  assert.match(integration, /AGENTS\.md/);
-  assert.match(integration, /Ne pas importer dans Gluten ni charger globalement/);
-  assert.match(integration, /permissions du système de fichiers/);
+test("le dépôt est une référence : ni persona, ni playbooks éditoriaux, ni configuration propre à un agent", () => {
+  for (const chemin of ["agent", "actions", "hermes", "HERMES.md", ".hermes"]) assert.ok(!existe(chemin), chemin);
 });
 
-test("project instructions preserve a single source of truth", () => {
-  const instructions = read("HERMES.md");
-  assert.match(instructions, /\.hermes\/skills\/gluten/);
-  assert.match(instructions, /Alfred/);
-  assert.match(instructions, /lecture seule/);
+test("AGENTS.md est la seule source d'instructions", () => {
+  const agents = lire("AGENTS.md");
+  for (const chemin of SKILLS) assert.ok(agents.includes(chemin), chemin);
+  assert.match(agents, /## Sécurité/);
+  assert.equal(lire("CLAUDE.md").trim(), "@AGENTS.md");
+  assert.ok(JSON.parse(lire(".gemini/settings.json")).context.fileName.includes("AGENTS.md"));
+  assert.ok(existe("CONTRIBUTING.md"));
+});
+
+test("les skills sont copiés tels quels là où les agents les cherchent", () => {
+  for (const chemin of SKILLS) {
+    const source = lire(chemin);
+    assert.match(source, new RegExp(`^---\\nname: ${chemin.split("/")[1]}\\n`), chemin);
+    for (const dossier of DOSSIERS_SKILLS) assert.equal(lire(chemin.replace(/^skills/, dossier)), source, `${dossier} ${chemin}`);
+  }
 });

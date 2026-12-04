@@ -52,7 +52,7 @@ Relevé le 2026-11-14.
 | Médecins créateurs, janvier 2026 | ceux qui ont été crus pendant la polémique de la galette | selon Meta AI (relayé par Nicolas le 2026-11-15, non vérifié) : quatre médecins sur Instagram (Pauline Guillouche, Julien Scanzi, Alexandre Mensier, Jérémy Guy, de 160 000 à 520 000 abonnés) démentent Wauquiez entre le 14 et le 25 janvier, remerciés par leurs abonnés, avec des prix d'anecdote (« 2 à 3 fois », « jusqu'à 5 fois ») et la comparaison avec Crohn et l'insuline, remboursés à 100 % ; une patiente créatrice qui dit la même chose est attaquée ; aucune créatrice de recettes ne prend position ; vidéos à voir par Nicolas avant d'en faire un fait |
 | X, en 2026 | conversation publique | sujet de communauté et de consommation (recettes, produits, contamination), sans élu ni journaliste qui le porte ; les deux questions écrites de 2025 et 2026 n'y apparaissent pas (Grok, relayé par Nicolas le 2026-11-15, avec réserve) ; la PPL n° 3231 non plus : aucun post d'élu, de journaliste, d'association ou de restaurateur depuis octobre 2026 (Grok, relayé par Nicolas le 2026-11-17, avec réserve ; sa réponse omet l'article 3 sur les restaurants) ; galette de janvier 2026 : buzz modéré de 10 à 15 jours (surtout du 13 au 20 janvier), polarisé entre « scandale » et rectifications, posts les plus repris ceux qui corrigent ou raillent, puis retombée rapide (Grok, relayé par Nicolas le 2026-11-17, avec réserve ; il reprend « 3,81 € remboursés ») ; presse : test cadmium de 60 Millions de consommateurs (2026-08), pâtes sans gluten globalement épargnées, repris par Le Parisien |
 
-Lecture (hypothèse à valider par Nicolas) : cinq tensions publiques se dessinent. Le remboursement, peu
+Lecture (hypothèse à valider) : cinq tensions publiques se dessinent. Le remboursement, peu
 élevé, lourd à demander, et contesté au Parlement, alors que le surcoût est mesuré. Le
 diagnostic sans biopsie qui avance, alors que le remboursement exige une biopsie. L'accueil
 en collectivité, laissé au PAI de chaque établissement. Le sans gluten sans diagnostic, porté
@@ -95,7 +95,7 @@ Prix en rayon, ce qui rend le remboursement nécessaire (relevé le 2026-11-15) 
   galettes de maïs Gerblé 70 % plus chères (60 Millions de consommateurs, presse de 2018).
 - **Allemagne** : aucune comparaison trouvée.
 
-Lecture (hypothèse à valider par Nicolas) : la France est au milieu. Elle rembourse, quand l'Espagne et
+Lecture (hypothèse à valider) : la France est au milieu. Elle rembourse, quand l'Espagne et
 l'Allemagne ne le font pas, mais bien moins que l'Italie, où un enfant de 6 à 9 ans reçoit
 70 € par mois quand un adulte français touche au plus environ 27 €. Sur l'école, l'Italie et l'Espagne ont écrit
 une obligation dans la loi, la France s'en remet au PAI. Sur la restauration, l'Italie mise
@@ -121,7 +121,7 @@ au sans gluten ?
 | Allergies | le PAI à l'école (circulaire de 2003), appliqué par la commune ; guide de l'accueil en restauration collective de 2007, écrit par l'AFDIAG, l'AFPRAL et l'Association des polyallergiques | aucune prise de position de l'AFPRAL trouvée en 2026 |
 | Halal, sans porc | menus de substitution permis, pas obligatoires (jurisprudence de Chalon-sur-Saône) | débat de laïcité ; exemples d'Orgères et de Marignane en 2026 selon Meta AI, non retrouvés |
 
-Lecture (hypothèse à valider par Nicolas) : un régime obtient une voix politique quand il porte une cause
+Lecture (hypothèse à valider) : un régime obtient une voix politique quand il porte une cause
 qui dépasse ceux qui le vivent (le végétarien) ou quand il a le statut de soin (la
 phénylcétonurie). Le sans gluten n'a ni l'un ni l'autre : la mode de bien-être le fait passer
 pour un choix, et son aliment de substitution, prescrit sur diagnostic, est remboursé dans un
