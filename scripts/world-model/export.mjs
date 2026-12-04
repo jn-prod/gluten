@@ -55,6 +55,40 @@ export function llmsTxt(export_) {
   return lignes.join("\n");
 }
 
+const LIBELLES = { regle: "Règles", definition: "Définitions", procedure: "Dispositifs", statistique: "Chiffres", constat: "Constats" };
+
+// Page lisible par un humain, générée depuis les mêmes données que l'export.
+export function pageHumaine(export_) {
+  const lignes = [
+    "# Étiquetage du sans-gluten : ce qui est vérifié",
+    "",
+    "<!-- Fichier généré par npm run export depuis data/world-model/. Ne pas modifier à la main. -->",
+    "",
+    `${export_.assertions.length} faits vérifiés contre leur source, dernière vérification le ${export_.derniere_verification}. Information générale, pas un conseil médical.`,
+    "",
+    "## Méthode",
+    "",
+    "Chaque fait est une assertion de [data/world-model/assertions.json](../data/world-model/assertions.json) : une phrase, sa juridiction, son statut, ses dates de validité et au moins une source du [registre](../data/world-model/sources.json), avec l'endroit exact du texte et la citation recopiée. Un fait n'entre que relu contre sa source primaire. Il se périme selon son type ([délais](../data/world-model/fraicheur.json)) et doit être relu avant sa date de revue. Les analyses et hypothèses restent dans [regulation.md](regulation.md).",
+    "",
+  ];
+  for (const [type, libelle] of Object.entries(LIBELLES)) {
+    const groupe = export_.assertions.filter((assertion) => assertion.type === type);
+    if (!groupe.length) continue;
+    lignes.push(`## ${libelle}`, "");
+    for (const { id, enonce, juridiction, sources, revoir_avant } of groupe) {
+      const refs = sources.map(({ court, url, localisation }) => `[${court}, ${localisation}](${url})`).join(" ; ");
+      lignes.push(`- **${enonce}** ${juridiction}. ${refs}. À revoir avant le ${revoir_avant}. \`${id}\``);
+    }
+    lignes.push("");
+  }
+  const datees = export_.assertions.filter(({ valide_du, statut }) => valide_du && statut !== "constat").sort((a, b) => a.valide_du.localeCompare(b.valide_du) || a.id.localeCompare(b.id));
+  const dates = [...new Set(datees.map(({ valide_du }) => valide_du))];
+  lignes.push("## Historique", "", "Dates d'application des règles ci-dessus. L'historique des vérifications est celui de Git : [historique des assertions](https://github.com/jn-prod/gluten/commits/main/data/world-model/assertions.json).", "");
+  for (const date of dates) lignes.push(`- **${date}** : ${datees.filter((a) => a.valide_du === date).map(({ id }) => `\`${id}\``).join(", ")}`);
+  lignes.push("");
+  return lignes.join("\n");
+}
+
 export function fichiers(base = charger()) {
   const erreurs = controler(base);
   if (erreurs.length) throw new Error(`World model invalide :\n${erreurs.join("\n")}`);
@@ -62,6 +96,7 @@ export function fichiers(base = charger()) {
   return {
     "export/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
     "llms.txt": llmsTxt(export_),
+    "knowledge/etiquetage.md": pageHumaine(export_),
   };
 }
 

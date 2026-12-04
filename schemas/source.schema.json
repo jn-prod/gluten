@@ -7,17 +7,46 @@
   "additionalProperties": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["titre", "editeur", "nature", "url"],
+    "required": [
+      "titre",
+      "court",
+      "editeur",
+      "nature",
+      "url"
+    ],
     "properties": {
-      "titre": { "type": "string", "minLength": 5 },
-      "editeur": { "type": "string", "minLength": 2 },
+      "titre": {
+        "type": "string",
+        "minLength": 5
+      },
+      "court": {
+        "description": "Titre court pour les citations en ligne.",
+        "type": "string",
+        "minLength": 2
+      },
+      "editeur": {
+        "type": "string",
+        "minLength": 2
+      },
       "nature": {
         "description": "primaire : texte officiel ou auteur du dispositif ; secondaire : reprise par un tiers.",
-        "enum": ["primaire", "secondaire"]
+        "enum": [
+          "primaire",
+          "secondaire"
+        ]
       },
-      "url": { "type": "string", "pattern": "^https://" },
-      "version": { "description": "Version consultée, par exemple la version consolidée.", "type": "string" },
-      "publie_le": { "type": "string", "format": "date" }
+      "url": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "version": {
+        "description": "Version consultée, par exemple la version consolidée.",
+        "type": "string"
+      },
+      "publie_le": {
+        "type": "string",
+        "format": "date"
+      }
     }
   }
 }
