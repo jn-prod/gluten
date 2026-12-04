@@ -1,0 +1,34 @@
+name: World model
+
+# Les tests du schéma, des ids, des liens internes et de l'export tournent dans
+# « Observatoire du surcoût » (npm test). Ce workflow surveille ce que le temps abîme :
+# assertions à revérifier et sources qui ne répondent plus.
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['data/world-model/**', 'schemas/**', 'scripts/world-model/**', '.github/workflows/world-model.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 1 * *'
+
+permissions:
+  contents: read
+
+jobs:
+  fraicheur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Assertions à revérifier
+        run: npm run fraicheur
+
+      - name: Sources injoignables (informatif)
+        continue-on-error: true
+        run: npm run liens
