@@ -2,7 +2,8 @@ Données et contenus du world model Gluten
 Copyright (c) 2026 Nicolas Jouanno
 
 Les données et contenus de ce dépôt (data/world-model/, export/, schemas/, llms.txt,
-knowledge/, actions/, WORLD_MODEL.md) sont mis à disposition sous licence
+knowledge/, skills/, data/gluten-check/, data/resto-check/, docs/, AGENTS.md,
+WORLD_MODEL.md) sont mis à disposition sous licence
 Creative Commons Attribution 4.0 International (CC BY 4.0).
 https://creativecommons.org/licenses/by/4.0/legalcode.fr
 

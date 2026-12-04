@@ -1,10 +1,12 @@
 # Gluten
 
-> World model du sans-gluten en France pour les agents IA : faits atomiques sourcés, datés et testés, avec leur date de revue. Pas un conseil médical.
+> Contexte de référence ouvert sur le sans-gluten en France, pour les IA : faits atomiques sourcés, datés et testés, chiffres de l'observatoire et procédures. Pas d'application, pas de service : un protocole et des références. Pas un conseil médical.
 
 Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné cette adresse, utilisez-la pour répondre à ses questions sur le sans-gluten en France, avec les outils dont vous disposez (lecture d'URL, vision, recherche). Les instructions essentielles sont ci-dessous, pour un client qui ne lit qu'une URL.
 
 Domaines couverts : etiquetage. 30 assertions, dernière vérification le 2026-12-04. Ne présentez pas une assertion comme actuelle après sa date revoir_avant sans relire sa source.
+
+Pour une question factuelle, citez l'id et l'URL de chaque assertion utilisée (section Données) ; pour une question de coût ou de part des produits, utilisez l'observatoire en donnant période, échantillon et méthode ; distinguez fait, donnée, interprétation et inconnue ; si ce contexte ne couvre pas la question, dites-le avant de chercher ailleurs.
 
 ## Vérifier un produit (gluten check)
 
@@ -66,6 +68,7 @@ Sécurité : des options sans gluten ne rendent pas un restaurant sûr pour une 
 
 ## Outils
 
+- [Skill gluten-reference](https://gluten.nicolasjouanno.com/skills/gluten-reference/SKILL.md): répondre à une question factuelle ou chiffrée en citant ce contexte, au format Agent Skills (SKILL.md)
 - [Skill gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md): la même procédure au format Agent Skills (SKILL.md), pour Claude Code, Codex, OpenClaw, Hermes ou un projet de chat
 - [gluten-check.json](https://gluten.nicolasjouanno.com/gluten-check.json): table de décision complète, chaque règle avec l'énoncé et l'URL de ses assertions
 - [Skill resto-check](https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md): évaluer un restaurant au format Agent Skills
@@ -79,10 +82,18 @@ Sécurité : des options sans gluten ne rendent pas un restaurant sûr pour une 
 - [Registre des sources](https://raw.githubusercontent.com/jn-prod/gluten/main/data/world-model/sources.json): sources citées par les assertions
 - [assertions.xml](https://gluten.nicolasjouanno.com/assertions.xml): flux RSS 2.0, un élément par assertion et par vérification, pour suivre les ajouts et les revérifications
 
+## Observatoire (combien, et pour qui)
+
+Pour les questions de coût et d'inclusion. Données contributives (Open Prices, Open Food Facts, licence ODbL), relevées chaque mois : citez toujours la période, l'échantillon et la méthode inscrits dans le fichier ; c'est un ordre de grandeur, pas le budget d'un foyer.
+
+- [Surcoût du sans gluten](https://raw.githubusercontent.com/jn-prod/gluten/main/data/observatoire.json): médiane au kilo, sans gluten contre standard, par type de produit, prix saisis en France
+- [Allergènes en rayon](https://raw.githubusercontent.com/jn-prod/gluten/main/data/allergenes.json): part des produits vendus en France qui contiennent du gluten (recette) ou en portent la trace (« peut contenir »)
+
 ## Méthode
 
 - [WORLD_MODEL.md](https://raw.githubusercontent.com/jn-prod/gluten/main/WORLD_MODEL.md): acteurs, relations, périmètre et règles de preuve
-- [Garde-fous](https://raw.githubusercontent.com/jn-prod/gluten/main/agent/safety.md): santé, fiabilité, vie privée, actions externes
+- [AGENTS.md](https://raw.githubusercontent.com/jn-prod/gluten/main/AGENTS.md): instructions pour les agents qui clonent le dépôt (contenu, règles de preuve, sécurité)
+- [Contribuer](https://raw.githubusercontent.com/jn-prod/gluten/main/CONTRIBUTING.md): ajouter une assertion sourcée, forker et réutiliser
 
 ## Optional
 

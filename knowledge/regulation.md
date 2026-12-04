@@ -57,7 +57,7 @@ trois le contient ou peut en contenir. Les fruits à coque, le sésame et l'arac
 plus souvent en traces que dans la recette ; le gluten, comme le lait, est d'abord un
 ingrédient.
 
-Lecture (hypothèse à valider par Nicolas) : près d'un produit sans gluten par sa recette sur dix porte une
+Lecture (hypothèse à valider) : près d'un produit sans gluten par sa recette sur dix porte une
 mention de traces, et jusqu'à quatre chocolats sur dix ; c'est la part des produits que la
 mention de précaution retire au cœliaque sans dire si le risque est réel, ce que le
 règlement européen en préparation doit encadrer. Un plancher, pas une mesure : les traces ne
@@ -95,7 +95,7 @@ des produits sans gluten dans la recette qui portent une mention de traces de gl
 | Charcuterie | 9 % de 12 784 | Marque Repère 27 %, Madrange 19 % | Fleury Michon 0,2 %, Herta 1,6 % |
 | Sauces | 6 % de 9 840 | Marque Repère 19 %, Auchan 17 % | Heinz et Bénédicta 0, Amora 0,5 % |
 
-Lecture (hypothèse à valider par Nicolas) : dans un même rayon, la mention varie du simple au décuple, ce
+Lecture (hypothèse à valider) : dans un même rayon, la mention varie du simple au décuple, ce
 que la recette n'explique pas : c'est un choix d'étiquetage ou d'organisation des lignes de
 chaque fabricant, ce que le règlement européen sur « peut contenir » veut soumettre à une
 évaluation du risque. Les marques de distributeur sont souvent plus prudentes que les marques
@@ -162,7 +162,7 @@ porte la mention ne peut pas se dire sans gluten ; l'avoine n'en demande pas. AO
 que les 4 mg par prise et les 20 mg/kg du « sans gluten » ne se comparent pas. Le texte du
 Codex est volontaire : il ne s'applique qu'une fois repris par les États ou l'UE.
 
-Lecture (hypothèse à valider par Nicolas) : la mobilisation existe, mais à l'international et chez les
+Lecture (hypothèse à valider) : la mobilisation existe, mais à l'international et chez les
 fédérations : AOECS a fait entrer le gluten dans un texte qui l'ignorait, et EFA porte les
 allergiques. Aucun élu français, député ou eurodéputé, n'apparaît, et l'AFDIAG n'est pas
 nommée. La date de 2027 tient mal : l'avis de l'EFSA est attendu en juillet 2028, et la

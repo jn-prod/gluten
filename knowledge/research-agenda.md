@@ -307,7 +307,7 @@ religion, la langue, la politique et l'économie. S'en passer, c'est sortir du p
 | Consommation | 100 à 110 g de pain par jour et par personne (CRÉDOC 2016) ; chaque génération en mange un peu moins que la précédente (CRÉDOC, Observatoire du pain) |
 | Économie | blé tendre : 33,3 Mt récoltées en France en 2025 (Agreste), 128 Mt dans l'UE ; 8 Mt d'exportations attendues en 2025-2026 (Argus) |
 
-Lecture (hypothèse à valider par Nicolas) : la langue donne le sujet. Le compagnon partage le pain, celui qui
+Lecture (hypothèse à valider) : la langue donne le sujet. Le compagnon partage le pain, celui qui
 ne peut pas le manger reste à côté de la table, à la messe, à la cantine, au repas de famille.
 Une matière à jeux de mots qui n'a pas besoin du foyer : ce que la civilisation du blé fait à
 ceux qui ne le digèrent pas. Expressions candidates, Nicolas choisit : « long comme un jour sans

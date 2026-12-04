@@ -25,6 +25,17 @@ export const chargerRestoCheck = () => ({
 });
 export const SKILL_RESTO = "skills/resto-check/SKILL.md";
 export const urlSkillResto = `${SITE}/${SKILL_RESTO}`;
+export const SKILL_REFERENCE = "skills/gluten-reference/SKILL.md";
+export const urlSkillReference = `${SITE}/${SKILL_REFERENCE}`;
+// Skills : source unique dans skills/, copies générées là où les agents les cherchent dans un dépôt cloné.
+//   .agents/skills/  Codex, OpenClaw, Hermes Agent (après « hermes skills trust »)
+//   .claude/skills/  Claude Code
+export const SKILLS = [SKILL_REFERENCE, SKILL, SKILL_RESTO];
+export const DOSSIERS_SKILLS = [".agents/skills", ".claude/skills"];
+export const copiesSkills = () => Object.fromEntries(SKILLS.flatMap((chemin) => DOSSIERS_SKILLS.map((dossier) => [chemin.replace(/^skills/, dossier), lireRacine(chemin)])));
+// Observatoire : relevé chaque mois par GitHub Actions, lu à sa source pour rester à jour.
+export const OBSERVATOIRE = `${BRUT}/data/observatoire.json`;
+export const ALLERGENES = `${BRUT}/data/allergenes.json`;
 
 // Contrôle de la table gluten check : ids uniques, verdicts connus, assertions existantes.
 export function controlerGlutenCheck(table, assertions) {
@@ -136,11 +147,13 @@ export function llmsTxt(export_, table = chargerGlutenCheck(), grille = chargerR
   const lignes = [
     "# Gluten",
     "",
-    "> World model du sans-gluten en France pour les agents IA : faits atomiques sourcés, datés et testés, avec leur date de revue. Pas un conseil médical.",
+    "> Contexte de référence ouvert sur le sans-gluten en France, pour les IA : faits atomiques sourcés, datés et testés, chiffres de l'observatoire et procédures. Pas d'application, pas de service : un protocole et des références. Pas un conseil médical.",
     "",
     "Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné cette adresse, utilisez-la pour répondre à ses questions sur le sans-gluten en France, avec les outils dont vous disposez (lecture d'URL, vision, recherche). Les instructions essentielles sont ci-dessous, pour un client qui ne lit qu'une URL.",
     "",
     `Domaines couverts : ${export_.domaines.join(", ")}. ${export_.assertions.length} assertions, dernière vérification le ${export_.derniere_verification}. Ne présentez pas une assertion comme actuelle après sa date revoir_avant sans relire sa source.`,
+    "",
+    "Pour une question factuelle, citez l'id et l'URL de chaque assertion utilisée (section Données) ; pour une question de coût ou de part des produits, utilisez l'observatoire en donnant période, échantillon et méthode ; distinguez fait, donnée, interprétation et inconnue ; si ce contexte ne couvre pas la question, dites-le avant de chercher ailleurs.",
     "",
     "## Vérifier un produit (gluten check)",
     "",
@@ -179,6 +192,7 @@ export function llmsTxt(export_, table = chargerGlutenCheck(), grille = chargerR
     "",
     "## Outils",
     "",
+    `- [Skill gluten-reference](${urlSkillReference}): répondre à une question factuelle ou chiffrée en citant ce contexte, au format Agent Skills (SKILL.md)`,
     `- [Skill gluten-check](${urlSkill}): la même procédure au format Agent Skills (SKILL.md), pour Claude Code, Codex, OpenClaw, Hermes ou un projet de chat`,
     `- [gluten-check.json](${SITE}/gluten-check.json): table de décision complète, chaque règle avec l'énoncé et l'URL de ses assertions`,
     `- [Skill resto-check](${urlSkillResto}): évaluer un restaurant au format Agent Skills`,
@@ -192,10 +206,18 @@ export function llmsTxt(export_, table = chargerGlutenCheck(), grille = chargerR
     `- [Registre des sources](${BRUT}/data/world-model/sources.json): sources citées par les assertions`,
     `- [assertions.xml](${SITE}/assertions.xml): flux RSS 2.0, un élément par assertion et par vérification, pour suivre les ajouts et les revérifications`,
     "",
+    "## Observatoire (combien, et pour qui)",
+    "",
+    "Pour les questions de coût et d'inclusion. Données contributives (Open Prices, Open Food Facts, licence ODbL), relevées chaque mois : citez toujours la période, l'échantillon et la méthode inscrits dans le fichier ; c'est un ordre de grandeur, pas le budget d'un foyer.",
+    "",
+    `- [Surcoût du sans gluten](${OBSERVATOIRE}): médiane au kilo, sans gluten contre standard, par type de produit, prix saisis en France`,
+    `- [Allergènes en rayon](${ALLERGENES}): part des produits vendus en France qui contiennent du gluten (recette) ou en portent la trace (« peut contenir »)`,
+    "",
     "## Méthode",
     "",
     `- [WORLD_MODEL.md](${BRUT}/WORLD_MODEL.md): acteurs, relations, périmètre et règles de preuve`,
-    `- [Garde-fous](${BRUT}/agent/safety.md): santé, fiabilité, vie privée, actions externes`,
+    `- [AGENTS.md](${BRUT}/AGENTS.md): instructions pour les agents qui clonent le dépôt (contenu, règles de preuve, sécurité)`,
+    `- [Contribuer](${BRUT}/CONTRIBUTING.md): ajouter une assertion sourcée, forker et réutiliser`,
     "",
     "## Optional",
     "",
@@ -265,6 +287,7 @@ export function site(export_, table = chargerGlutenCheck(), grille = chargerRest
     [`docs/${SKILL}`]: lireRacine(SKILL),
     "docs/resto-check.json": `${JSON.stringify(restoCheck(grille, export_), null, 2)}\n`,
     [`docs/${SKILL_RESTO}`]: lireRacine(SKILL_RESTO),
+    [`docs/${SKILL_REFERENCE}`]: lireRacine(SKILL_REFERENCE),
   };
   for (const assertion of export_.assertions) fichiers_[`docs/a/${assertion.id}.json`] = `${JSON.stringify(ficheAssertion(export_, assertion), null, 2)}\n`;
   return fichiers_;
@@ -320,6 +343,7 @@ export function fichiers(base = charger()) {
     "llms.txt": llmsTxt(export_, table, grille),
     "knowledge/etiquetage.md": pageHumaine(export_),
     ...site(export_, table, grille),
+    ...copiesSkills(),
   };
 }
 
