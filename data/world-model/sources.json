@@ -1,0 +1,17 @@
+{
+  "ue-1169": {
+    "titre": "Règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires (INCO)",
+    "editeur": "Parlement européen et Conseil de l'Union européenne",
+    "nature": "primaire",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20250401",
+    "version": "version consolidée du 2025-04-01",
+    "publie_le": "2011-11-22"
+  },
+  "ue-828": {
+    "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+    "editeur": "Commission européenne",
+    "nature": "primaire",
+    "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+    "publie_le": "2014-07-31"
+  }
+}

@@ -38,6 +38,12 @@ L'observatoire alimente le média et l'influence. Le média rend les enjeux comp
 - Une information réglementaire ou sanitaire peut devenir obsolète : sa date de vérification est déterminante.
 - Les relations causales ne sont jamais déduites d'une simple corrélation ou succession chronologique.
 
+## Assertions structurées
+
+Les faits vérifiés vivent dans [data/world-model/assertions.json](data/world-model/assertions.json), un fait par assertion. Chaque assertion porte un id stable (`domaine.sujet.precision`), un type (`regle`, `definition`, `procedure`, `statistique`, `constat`), une juridiction, un statut, ses dates de validité, la date de dernière vérification et au moins une source du registre [data/world-model/sources.json](data/world-model/sources.json) avec la localisation et la citation exacte. Le format est fixé par [schemas/assertion.schema.json](schemas/assertion.schema.json) et contrôlé par `npm test`.
+
+Les documents de `knowledge/` restent le lieu des analyses, lectures et hypothèses. Un fait n'y devient une assertion qu'une fois relu contre sa source primaire.
+
 ## Référentiels
 
 - [Acteurs](knowledge/actors.md) · [Réglementation](knowledge/regulation.md) · [Économie](knowledge/economics.md)

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "etiquetage.sans-gluten.seuil",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "La mention « sans gluten » n'est autorisée que si l'aliment vendu au consommateur final contient au plus 20 mg/kg de gluten.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Annexe, partie A",
+        "citation": "La mention «sans gluten» ne peut être apposée que si l'aliment vendu au consommateur final ne contient pas plus de 20 mg/kg de gluten."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "valeur": {
+      "nombre": 20,
+      "unite": "mg/kg",
+      "comparaison": "<="
+    },
+    "notes": "Le texte dit « pas plus de 20 mg/kg » : 20 mg/kg exactement est conforme. Certaines sources associatives écrivent « moins de 20 mg/kg »."
+  },
+  {
+    "id": "etiquetage.tres-faible-teneur.seuil",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "La mention « très faible teneur en gluten » n'est autorisée que pour un aliment contenant des ingrédients issus de céréales à gluten spécialement traités, et dont la teneur ne dépasse pas 100 mg/kg.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Annexe, partie A",
+        "citation": "possède une teneur en gluten qui ne dépasse pas 100 mg/kg dans l'aliment vendu au consommateur final."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "valeur": {
+      "nombre": 100,
+      "unite": "mg/kg",
+      "comparaison": "<="
+    },
+    "liens": [
+      "etiquetage.sans-gluten.seuil"
+    ]
+  },
+  {
+    "id": "etiquetage.mentions.liste-fermee",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Pour signaler l'absence ou la présence réduite de gluten, seules les mentions de l'annexe du règlement 828/2014 sont permises, dans les conditions qu'elle fixe.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Article 3, paragraphe 1",
+        "citation": "ces informations sont uniquement les mentions figurant en annexe et elles sont utilisées conformément aux conditions définies dans l'annexe."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.sans-gluten.seuil",
+      "etiquetage.tres-faible-teneur.seuil"
+    ]
+  },
+  {
+    "id": "etiquetage.gluten.definition",
+    "domaine": "etiquetage",
+    "type": "definition",
+    "enonce": "Au sens du règlement 828/2014, le gluten est une fraction protéique du blé, du seigle, de l'orge, de l'avoine, de leurs variétés croisées et de leurs dérivés, insoluble dans l'eau et dans une solution de chlorure de sodium à 0,5 M.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Article 2, point a",
+        "citation": "«gluten», une fraction protéique du blé, du seigle, de l'orge, de l'avoine ou de leurs variétés croisées ainsi que des dérivés de ces céréales, auxquels certaines personnes sont intolérantes et qui sont insolubles dans l'eau et dans une solution de chlorure de sodium à 0,5 M;"
+      }
+    ],
+    "verifie_le": "2026-12-04"
+  },
+  {
+    "id": "etiquetage.ue-828.application",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Le règlement d'exécution 828/2014 s'applique depuis le 20 juillet 2016.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Article 5",
+        "citation": "Il s'applique à compter du 20 juillet 2016."
+      }
+    ],
+    "verifie_le": "2026-12-04"
+  }
+]

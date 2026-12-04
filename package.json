@@ -3,7 +3,7 @@
   "private": true,
   "description": "World model et agent de sensibilisation sur le sans-gluten en France",
   "scripts": {
-    "test": "node --test scripts/analytics/*.test.mjs scripts/architecture.test.mjs",
+    "test": "node --test scripts/analytics/*.test.mjs scripts/world-model/*.test.mjs scripts/architecture.test.mjs",
     "observatoire": "node scripts/analytics/observatoire.mjs",
     "allergenes": "node scripts/analytics/observatoire-allergenes.mjs"
   }
