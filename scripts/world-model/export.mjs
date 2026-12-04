@@ -1,4 +1,4 @@
-// Export stable du world model pour les agents : export/world-model.json et llms.txt.
+// Export stable du world model pour les agents : export/world-model.json, export/assertions.xml (RSS) et llms.txt.
 // Sortie déterministe (aucune horloge) : régénérer sans changement de données ne change rien.
 //   node scripts/world-model/export.mjs          écrit les fichiers
 //   node scripts/world-model/export.mjs --check  échoue si les fichiers ne sont pas à jour
@@ -40,6 +40,7 @@ export function llmsTxt(export_) {
     `- [world-model.json](${BRUT}/export/world-model.json): toutes les assertions, sources résolues (titre, URL, localisation, citation exacte), format ${export_.format}`,
     `- [Schéma des assertions](${BRUT}/schemas/assertion.schema.json): JSON Schema des champs`,
     `- [Registre des sources](${BRUT}/data/world-model/sources.json): sources citées par les assertions`,
+    `- [assertions.xml](${BRUT}/export/assertions.xml): flux RSS 2.0, un élément par assertion et par vérification, pour suivre les ajouts et les revérifications`,
     "",
     "## Méthode",
     "",
@@ -52,6 +53,45 @@ export function llmsTxt(export_) {
     `- [Bibliographie](${BRUT}/knowledge/sources.md): veille documentaire, non vérifiée assertion par assertion`,
     "",
   ];
+  return lignes.join("\n");
+}
+
+const DEPOT = "https://github.com/jn-prod/gluten";
+const echapper = (texte) => String(texte).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Date RFC 822 déterministe à partir d'une date AAAA-MM-JJ (minuit UTC).
+const dateRss = (jour) => new Date(`${jour}T00:00:00Z`).toUTCString().replace("GMT", "+0000");
+
+// Flux RSS 2.0 : un élément par assertion et par date de vérification (guid id@verifie_le),
+// pour qu'un lecteur voie passer les ajouts comme les revérifications.
+export function fluxRss(export_) {
+  const items = [...export_.assertions].sort((a, b) => b.verifie_le.localeCompare(a.verifie_le) || a.id.localeCompare(b.id));
+  const lignes = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    "  <channel>",
+    "    <title>Gluten — assertions du world model</title>",
+    `    <link>${DEPOT}</link>`,
+    `    <atom:link href="${BRUT}/export/assertions.xml" rel="self" type="application/rss+xml"/>`,
+    "    <description>Faits sourcés et datés sur le sans-gluten en France, ajoutés ou revérifiés. Information générale, pas un conseil médical.</description>",
+    "    <language>fr-FR</language>",
+    `    <copyright>${echapper(export_.licence)}</copyright>`,
+    `    <lastBuildDate>${dateRss(export_.derniere_verification)}</lastBuildDate>`,
+  ];
+  for (const { id, domaine, type, enonce, juridiction, revoir_avant, verifie_le, sources } of items) {
+    const refs = sources.map(({ court, localisation, citation, url }) => `${court}, ${localisation} : « ${citation} » (${url})`).join("\n");
+    lignes.push(
+      "    <item>",
+      `      <title>${echapper(enonce)}</title>`,
+      `      <link>${echapper(sources[0].url)}</link>`,
+      `      <guid isPermaLink="false">${echapper(`${id}@${verifie_le}`)}</guid>`,
+      `      <pubDate>${dateRss(verifie_le)}</pubDate>`,
+      `      <category>${echapper(domaine)}</category>`,
+      `      <category>${echapper(type)}</category>`,
+      `      <description>${echapper(`${enonce}\n\nJuridiction : ${juridiction}. Vérifié le ${verifie_le}, à revoir avant le ${revoir_avant}. Id : ${id}.\n\n${refs}`)}</description>`,
+      "    </item>",
+    );
+  }
+  lignes.push("  </channel>", "</rss>", "");
   return lignes.join("\n");
 }
 
@@ -95,6 +135,7 @@ export function fichiers(base = charger()) {
   const export_ = exporter(base);
   return {
     "export/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
+    "export/assertions.xml": fluxRss(export_),
     "llms.txt": llmsTxt(export_),
     "knowledge/etiquetage.md": pageHumaine(export_),
   };
