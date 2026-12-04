@@ -2,6 +2,8 @@
 
 Notes documentaires historiques. Vérifier les textes consolidés et décisions les plus récentes avant toute utilisation publique.
 
+Les règles d'étiquetage vérifiées (seuils « sans gluten », avoine, allergènes, information hors préemballé, « épi barré ») sont des assertions sourcées dans [data/world-model/assertions.json](../data/world-model/assertions.json) ; elles priment sur ces notes.
+
 ## Traces de gluten en rayon (marché)
 
 Relevé le 2026-11-16 dans Open Food Facts, produits vendus en France dont les ingrédients
@@ -31,7 +33,7 @@ de gluten (2,9 %), 974 un gluten dans les allergènes : erreurs de saisie ou ami
 de blé sans gluten, à ne pas lire comme des fraudes.
 
 Les 14 allergènes réglementaires, même base (323 823 produits ; état mensuel dans
-`_data/allergenes.json`, workflow « Observatoire du surcoût ») :
+`data/allergenes.json`, workflow « Observatoire du surcoût ») :
 
 | Allergène | Dans la recette | En traces seulement | Total |
 | --- | --- | --- | --- |

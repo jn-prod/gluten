@@ -1,0 +1,715 @@
+[
+  {
+    "id": "etiquetage.sans-gluten.seuil",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "La mention « sans gluten » n'est autorisée que si l'aliment vendu au consommateur final contient au plus 20 mg/kg de gluten.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Annexe, partie A",
+        "citation": "La mention «sans gluten» ne peut être apposée que si l'aliment vendu au consommateur final ne contient pas plus de 20 mg/kg de gluten."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "valeur": {
+      "nombre": 20,
+      "unite": "mg/kg",
+      "comparaison": "<="
+    },
+    "notes": "Le texte dit « pas plus de 20 mg/kg » : 20 mg/kg exactement est conforme. Certaines sources associatives écrivent « moins de 20 mg/kg »."
+  },
+  {
+    "id": "etiquetage.tres-faible-teneur.seuil",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "La mention « très faible teneur en gluten » n'est autorisée que pour un aliment contenant des ingrédients issus de céréales à gluten spécialement traités, et dont la teneur ne dépasse pas 100 mg/kg.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Annexe, partie A",
+        "citation": "possède une teneur en gluten qui ne dépasse pas 100 mg/kg dans l'aliment vendu au consommateur final."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "valeur": {
+      "nombre": 100,
+      "unite": "mg/kg",
+      "comparaison": "<="
+    },
+    "liens": [
+      "etiquetage.sans-gluten.seuil"
+    ]
+  },
+  {
+    "id": "etiquetage.mentions.liste-fermee",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Pour signaler l'absence ou la présence réduite de gluten, seules les mentions de l'annexe du règlement 828/2014 sont permises, dans les conditions qu'elle fixe.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Article 3, paragraphe 1",
+        "citation": "ces informations sont uniquement les mentions figurant en annexe et elles sont utilisées conformément aux conditions définies dans l'annexe."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.sans-gluten.seuil",
+      "etiquetage.tres-faible-teneur.seuil"
+    ]
+  },
+  {
+    "id": "etiquetage.gluten.definition",
+    "domaine": "etiquetage",
+    "type": "definition",
+    "enonce": "Au sens du règlement 828/2014, le gluten est une fraction protéique du blé, du seigle, de l'orge, de l'avoine, de leurs variétés croisées et de leurs dérivés, insoluble dans l'eau et dans une solution de chlorure de sodium à 0,5 M.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Article 2, point a",
+        "citation": "«gluten», une fraction protéique du blé, du seigle, de l'orge, de l'avoine ou de leurs variétés croisées ainsi que des dérivés de ces céréales, auxquels certaines personnes sont intolérantes et qui sont insolubles dans l'eau et dans une solution de chlorure de sodium à 0,5 M;"
+      }
+    ],
+    "verifie_le": "2026-12-04"
+  },
+  {
+    "id": "etiquetage.ue-828.application",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Le règlement d'exécution 828/2014 s'applique depuis le 20 juillet 2016.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Article 5",
+        "citation": "Il s'applique à compter du 20 juillet 2016."
+      }
+    ],
+    "verifie_le": "2026-12-04"
+  },
+  {
+    "id": "etiquetage.mentions.convient-coeliaques",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Les mentions « sans gluten » ou « très faible teneur en gluten » peuvent être accompagnées de « Convient aux personnes souffrant d'une intolérance au gluten » ou « Convient aux personnes atteintes de la maladie cœliaque ».",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Article 3, paragraphe 2",
+        "citation": "peuvent être accompagnées des mentions «Convient aux personnes souffrant d'une intolérance au gluten» ou «Convient aux personnes atteintes de la maladie cœliaque»."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.mentions.liste-fermee"
+    ]
+  },
+  {
+    "id": "etiquetage.mentions.specialement-formule",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "La mention « Spécialement formulé pour les personnes atteintes de la maladie cœliaque » (ou souffrant d'une intolérance au gluten) n'est permise que si l'aliment est produit de façon à réduire la teneur en gluten de ses ingrédients ou à les remplacer par des ingrédients naturellement sans gluten.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Article 3, paragraphe 3",
+        "citation": "si la denrée alimentaire est spécialement produite, préparée et/ou traitée de manière:"
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.mentions.liste-fermee"
+    ]
+  },
+  {
+    "id": "etiquetage.avoine.condition",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "L'avoine d'un aliment présenté comme sans gluten ou à très faible teneur en gluten doit être produite de façon à éviter la contamination par le blé, le seigle ou l'orge, et sa teneur en gluten ne peut dépasser 20 mg/kg.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Annexe, partie B",
+        "citation": "L'avoine contenue dans les denrées alimentaires présentées comme sans gluten ou comme possédant une très faible teneur en gluten doit avoir été spécialement produite, préparée et/ou traitée de façon à éviter une contamination par du blé, du seigle, de l'orge ou leurs variétés croisées, et sa teneur en gluten ne peut dépasser 20 mg/kg."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "valeur": {
+      "nombre": 20,
+      "unite": "mg/kg",
+      "comparaison": "<="
+    },
+    "liens": [
+      "etiquetage.sans-gluten.seuil",
+      "etiquetage.avoine.tolerance"
+    ]
+  },
+  {
+    "id": "etiquetage.avoine.tolerance",
+    "domaine": "etiquetage",
+    "type": "constat",
+    "enonce": "Selon le législateur européen, la plupart des personnes intolérantes au gluten peuvent consommer de l'avoine sans effet nocif ; l'une des principales préoccupations est sa contamination par le blé, le seigle ou l'orge.",
+    "juridiction": "UE",
+    "statut": "constat",
+    "valide_du": "2014-07-30",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Considérant 7",
+        "citation": "La plupart des personnes qui souffrent d'une intolérance au gluten peuvent inclure l'avoine dans leur régime alimentaire sans effets nocifs sur leur santé."
+      },
+      {
+        "source": "ue-828",
+        "localisation": "Considérant 7",
+        "citation": "L'une des principales préoccupations est toutefois la contamination éventuelle de l'avoine par du blé, du seigle ou de l'orge lors de la récolte, du transport, de l'entreposage ou du traitement."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "notes": "Considérant d'un règlement : motivation du texte, pas une obligation ni une recommandation médicale individuelle."
+  },
+  {
+    "id": "etiquetage.preparations-nourrissons.interdiction",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Il est interdit d'indiquer l'absence ou la présence réduite de gluten sur les préparations pour nourrissons et les préparations de suite.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2016-07-20",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Article 4",
+        "citation": "La fourniture d'informations sur l'absence ou la présence réduite de gluten dans les préparations pour nourrissons et les préparations de suite au sens de la directive 2006/141/CE est interdite."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "notes": "Le considérant 11 rattache cette interdiction à celle d'utiliser des ingrédients contenant du gluten dans ces préparations."
+  },
+  {
+    "id": "etiquetage.ue-828.origine",
+    "domaine": "etiquetage",
+    "type": "constat",
+    "enonce": "Le règlement 828/2014 maintient des conditions fondées sur le règlement (CE) n° 41/2009, abrogé par le règlement (UE) n° 609/2013 à compter du 20 juillet 2016.",
+    "juridiction": "UE",
+    "statut": "constat",
+    "valide_du": "2014-07-30",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-828",
+        "localisation": "Considérant 4",
+        "citation": "abroge le règlement (CE) no 41/2009 à compter du 20 juillet 2016."
+      },
+      {
+        "source": "ue-828",
+        "localisation": "Considérant 4",
+        "citation": "Il est donc nécessaire de maintenir dans l'Union des conditions uniformes, qui devraient se fonder sur le règlement (CE) no 41/2009"
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.ue-828.application"
+    ]
+  },
+  {
+    "id": "etiquetage.allergenes.cereales-gluten",
+    "domaine": "etiquetage",
+    "type": "definition",
+    "enonce": "Les céréales contenant du gluten sont le point 1 de la liste des allergènes du règlement INCO : blé (dont épeautre et blé de Khorasan), seigle, orge, avoine, leurs souches hybridées et les produits à base de ces céréales.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Annexe II, point 1",
+        "citation": "Céréales contenant du gluten, à savoir blé (comme épeautre et blé de Khorasan), seigle, orge, avoine ou leurs souches hybridées, et produits à base de ces céréales"
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.exceptions-gluten",
+      "etiquetage.allergenes.liste-14"
+    ]
+  },
+  {
+    "id": "etiquetage.allergenes.exceptions-gluten",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Le point « céréales contenant du gluten » de l'annexe II exclut les sirops de glucose à base de blé (dextrose compris), les maltodextrines à base de blé, les sirops de glucose à base d'orge et les céréales utilisées pour fabriquer des distillats alcooliques.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Annexe II, point 1, a)",
+        "citation": "sirops de glucose à base de blé, y compris le dextrose"
+      },
+      {
+        "source": "ue-1169",
+        "localisation": "Annexe II, point 1, b)",
+        "citation": "maltodextrines à base de blé"
+      },
+      {
+        "source": "ue-1169",
+        "localisation": "Annexe II, point 1, c)",
+        "citation": "sirops de glucose à base d’orge;"
+      },
+      {
+        "source": "ue-1169",
+        "localisation": "Annexe II, point 1, d)",
+        "citation": "céréales utilisées pour la fabrication de distillats alcooliques"
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.cereales-gluten"
+    ],
+    "notes": "L'exception porte aussi sur les produits dérivés, dans la mesure où leur transformation n'est pas susceptible d'élever le niveau d'allergénicité (note 17 de l'annexe II)."
+  },
+  {
+    "id": "etiquetage.allergenes.liste-14",
+    "domaine": "etiquetage",
+    "type": "definition",
+    "enonce": "L'annexe II du règlement INCO énumère 14 substances ou produits provoquant des allergies ou intolérances, dont les céréales contenant du gluten.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Annexe II, points 1 à 14",
+        "citation": "SUBSTANCES OU PRODUITS PROVOQUANT DES ALLERGIES OU INTOLÉRANCES"
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "valeur": {
+      "nombre": 14,
+      "unite": "substances ou produits",
+      "comparaison": "="
+    }
+  },
+  {
+    "id": "etiquetage.allergenes.mention-obligatoire",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Tout ingrédient ou auxiliaire technologique de l'annexe II, ou qui en dérive, utilisé dans la fabrication et encore présent dans le produit fini, même sous une forme modifiée, fait partie des mentions obligatoires.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Article 9, paragraphe 1, point c",
+        "citation": "tout ingrédient ou auxiliaire technologique énuméré à l’annexe II ou dérivé d’une substance ou d’un produit énuméré à l’annexe II provoquant des allergies ou des intolérances, utilisé dans la fabrication ou la préparation d’une denrée alimentaire et encore présent dans le produit fini, même sous une forme modifiée;"
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.liste-14"
+    ]
+  },
+  {
+    "id": "etiquetage.allergenes.mise-en-evidence",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Dans la liste des ingrédients, le nom de l'allergène est mis en évidence par une typographie qui le distingue du reste de la liste (police, style ou couleur de fond).",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Article 21, paragraphe 1, point b",
+        "citation": "le nom de la substance ou du produit énuméré à l’annexe II est mis en évidence par une impression qui le distingue clairement du reste de la liste des ingrédients, par exemple au moyen du corps de caractère, du style de caractère ou de la couleur du fond."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.mention-obligatoire"
+    ]
+  },
+  {
+    "id": "etiquetage.allergenes.contient",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Sans liste des ingrédients, l'allergène est signalé par le mot « contient » suivi de son nom.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Article 21, paragraphe 1",
+        "citation": "En l’absence de liste des ingrédients, l’indication des mentions visées à l’article 9, paragraphe 1, point c), comporte le terme «contient» suivi du nom de la substance ou du produit énuméré à l’annexe II."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.mention-obligatoire"
+    ]
+  },
+  {
+    "id": "etiquetage.allergenes.non-preemballe",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Pour les denrées vendues non préemballées, emballées à la demande ou préemballées pour vente immédiate, l'information sur les allergènes reste obligatoire.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Article 44, paragraphe 1, point a",
+        "citation": "l’indication des mentions visées à l’article 9, paragraphe 1, point c), est obligatoire;"
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.mention-obligatoire",
+      "etiquetage.allergenes.restauration-ecrit"
+    ]
+  },
+  {
+    "id": "etiquetage.peut-contenir.habilitation",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Le règlement INCO habilite la Commission à fixer par actes d'exécution les règles de la mention volontaire sur la présence éventuelle et non intentionnelle d'allergènes (« peut contenir »).",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Article 36, paragraphe 3, point a",
+        "citation": "la présence éventuelle et non intentionnelle dans les denrées alimentaires de substances ou de produits provoquant des allergies ou des intolérances;"
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.information-volontaire.exigences"
+    ],
+    "notes": "Cette assertion ne dit pas si un acte a été adopté. Les travaux en cours (Codex, initiative de la Commission) sont suivis dans knowledge/regulation.md, hors des assertions tant qu'ils ne sont pas vérifiés sur le texte."
+  },
+  {
+    "id": "etiquetage.information-volontaire.exigences",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Une information volontaire sur un aliment ne doit pas induire en erreur, ne doit pas être ambiguë et se fonde, le cas échéant, sur les données scientifiques pertinentes.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Article 36, paragraphe 2, point a",
+        "citation": "elles n’induisent pas les consommateurs en erreur, conformément à l’article 7;"
+      },
+      {
+        "source": "ue-1169",
+        "localisation": "Article 36, paragraphe 2, point b",
+        "citation": "elles ne sont pas ambiguës ou déroutantes pour les consommateurs; et"
+      },
+      {
+        "source": "ue-1169",
+        "localisation": "Article 36, paragraphe 2, point c",
+        "citation": "elles se fondent, le cas échéant, sur les données scientifiques pertinentes."
+      }
+    ],
+    "verifie_le": "2026-12-04"
+  },
+  {
+    "id": "etiquetage.ue-1169.application",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Le règlement INCO s'applique depuis le 13 décembre 2014, sauf exceptions ponctuelles.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Article 55",
+        "citation": "Il est applicable à partir du 13 décembre 2014"
+      }
+    ],
+    "verifie_le": "2026-12-04"
+  },
+  {
+    "id": "etiquetage.allergenes.decret-2015",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "En France, le décret n° 2015-447 fixe les modalités d'information sur les allergènes des denrées non préemballées ; il est entré en vigueur le 1er juillet 2015.",
+    "juridiction": "FR",
+    "statut": "en_vigueur",
+    "valide_du": "2015-07-01",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "legifrance-decret-2015-447",
+        "localisation": "Notice et article final",
+        "citation": "Entrée en vigueur : les dispositions du présent décret entrent en vigueur le 1er juillet 2015."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.non-preemballe",
+      "etiquetage.allergenes.restauration-ecrit"
+    ],
+    "notes": "Le décret a inséré les articles R. 112-10 à R. 112-15 dans le code de la consommation. Depuis la recodification (décret n° 2016-884 du 29 juin 2016), ces règles sont aux articles R. 412-11 à R. 412-16 ; les dispositions sur les allergènes sont les articles R. 412-12 à R. 412-16."
+  },
+  {
+    "id": "etiquetage.allergenes.restauration-ecrit",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Là où des repas sont servis sur place, l'information sur les allergènes est portée à la connaissance du consommateur par écrit, de façon lisible et visible, soit directement, soit en indiquant comment la consulter librement.",
+    "juridiction": "FR",
+    "statut": "en_vigueur",
+    "valide_du": "2015-07-01",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "code-conso-r412",
+        "localisation": "Article R. 412-14",
+        "citation": "Dans les lieux où sont proposés des repas à consommer sur place, sont portés à la connaissance du consommateur, sous forme écrite, de façon lisible et visible des lieux où est admis le public :"
+      },
+      {
+        "source": "code-conso-r412",
+        "localisation": "Article R. 412-14, 2°",
+        "citation": "Soit les modalités selon lesquelles cette information est tenue à sa disposition. Dans ce cas, le consommateur est mis en mesure d'accéder directement et librement à l'information, disponible sous forme écrite."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.decret-2015",
+      "etiquetage.allergenes.restauration-collective-refus"
+    ]
+  },
+  {
+    "id": "etiquetage.allergenes.restauration-collective-refus",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "En restauration collective, l'information n'est pas exigée au moment du repas si un dispositif permet au consommateur de refuser à l'avance un allergène ; le fournisseur garde la preuve de ce refus trois ans.",
+    "juridiction": "FR",
+    "statut": "en_vigueur",
+    "valide_du": "2015-07-01",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "code-conso-r412",
+        "localisation": "Article R. 412-15",
+        "citation": "n'est pas requise lors de la fourniture du repas lorsque, dans le cadre de la restauration collective, un dispositif permet à un consommateur d'indiquer, avant toute consommation, qu'il refuse de consommer"
+      },
+      {
+        "source": "code-conso-r412",
+        "localisation": "Article R. 412-15",
+        "citation": "Pendant un délai de trois ans après la fourniture du dernier repas, le fournisseur des repas conserve le document attestant du refus manifesté par le consommateur."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.restauration-ecrit"
+    ]
+  },
+  {
+    "id": "etiquetage.allergenes.livraison-restauration",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Chaque livraison de denrées à un établissement de restauration est accompagnée d'un document indiquant les allergènes.",
+    "juridiction": "FR",
+    "statut": "en_vigueur",
+    "valide_du": "2015-07-01",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "code-conso-r412",
+        "localisation": "Article R. 412-16",
+        "citation": "Chaque livraison de denrées alimentaires à des établissements de restauration est accompagnée d'un document portant l'information mentionnée à l'article"
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.decret-2015"
+    ]
+  },
+  {
+    "id": "etiquetage.epi-barre.propriete",
+    "domaine": "etiquetage",
+    "type": "procedure",
+    "enonce": "Le logo « épi barré » est protégé par les associations cœliaques européennes membres de l'AOECS ; en France, il appartient à l'AFDIAG.",
+    "juridiction": "FR",
+    "statut": "constat",
+    "valide_du": "2026-12-04",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "afdiag-epi-barre",
+        "localisation": "Section « Le logo \"épi barré\" »",
+        "citation": "Ce logo est protégé par les associations cœliaques européennes membres de l’AOECS (Association Of European Coeliac Societies). En France, c’est l’AFDIAG, qui en a la propriété."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.epi-barre.exigences"
+    ]
+  },
+  {
+    "id": "etiquetage.epi-barre.exigences",
+    "domaine": "etiquetage",
+    "type": "procedure",
+    "enonce": "Pour porter l'« épi barré », chaque produit est analysé par un laboratoire indépendant (moins de 20 mg/kg de gluten) et le site de fabrication est audité au standard AOECS ; analyses et audits sont renouvelés chaque année et contrôlés par l'AFDIAG.",
+    "juridiction": "FR",
+    "statut": "constat",
+    "valide_du": "2026-12-04",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "afdiag-epi-barre",
+        "localisation": "Section « Exigences pour obtenir le logo \"épi barré\" »",
+        "citation": "Faire analyser chaque produit porteur du logo par un laboratoire indépendant. Les produits porteurs du logo doivent avoir une teneur en gluten résiduel inférieure à 20 mg/kg."
+      },
+      {
+        "source": "afdiag-epi-barre",
+        "localisation": "Section « Exigences pour obtenir le logo \"épi barré\" »",
+        "citation": "Faire auditer leur site de fabrication au Standard AOECS."
+      },
+      {
+        "source": "afdiag-epi-barre",
+        "localisation": "Section « Exigences pour obtenir le logo \"épi barré\" »",
+        "citation": "Les résultats des analyses et audits sont contrôlés par l’AFDIAG et doivent être renouvelés chaque année."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "valeur": {
+      "nombre": 20,
+      "unite": "mg/kg",
+      "comparaison": "<"
+    },
+    "liens": [
+      "etiquetage.sans-gluten.seuil",
+      "etiquetage.sans-gluten.enquete-dgccrf-2020"
+    ],
+    "notes": "Le cahier des charges est celui d'un label privé ; l'AFDIAG écrit « inférieure à 20 mg/kg », le règlement 828/2014 « pas plus de 20 mg/kg »."
+  },
+  {
+    "id": "etiquetage.sans-gluten.enquete-dgccrf-2020",
+    "domaine": "etiquetage",
+    "type": "statistique",
+    "enonce": "Lors d'une enquête publiée en juillet 2020, la DGCCRF a analysé 111 échantillons de produits revendiquant l'absence ou la présence réduite de gluten : 8 étaient non conformes, dont 7 pour une teneur en gluten au-dessus du seuil autorisé.",
+    "juridiction": "FR",
+    "statut": "constat",
+    "valide_du": "2020-07-28",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "dgccrf-enquete-sans-gluten-2020",
+        "localisation": "Section « 10 % des prélèvements effectués non conformes ou à surveiller »",
+        "citation": "Elles ont donné lieu à 393 actions de contrôle et à l’analyse de 111 échantillons dans les laboratoires de la DGCCRF (services communs des laboratoires). 8 échantillons se sont révélés non conformes (7 en raison de leur teneur en gluten dépassant le seuil autorisé)."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "valeur": {
+      "nombre": 111,
+      "unite": "échantillons analysés",
+      "comparaison": "="
+    },
+    "liens": [
+      "etiquetage.sans-gluten.seuil"
+    ],
+    "notes": "Seule enquête dédiée trouvée sur le site de la DGCCRF. Aucune source officielle trouvée sur la fréquence des contrôles : l'affirmation de l'AFDIAG selon laquelle la mention n'est pas contrôlée régulièrement a été retirée des assertions."
+  },
+  {
+    "id": "etiquetage.epi-barre.references-france",
+    "domaine": "etiquetage",
+    "type": "statistique",
+    "enonce": "L'AFDIAG indique plus d'une centaine de marques sous logo « épi barré » en France, soit 3 500 références sur 19 000 en Europe.",
+    "juridiction": "FR",
+    "statut": "constat",
+    "valide_du": null,
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "afdiag-epi-barre",
+        "localisation": "Section « Le logo \"épi barré\" »",
+        "citation": "Plus d’une centaine de marques de produits sans gluten bénéficient actuellement de ce label en France, ce qui correspond à 3500 références de produits disponibles sur les 19000 européennes."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "valeur": {
+      "nombre": 3500,
+      "unite": "références",
+      "comparaison": "="
+    },
+    "liens": [
+      "etiquetage.epi-barre.propriete"
+    ],
+    "notes": "Chiffre non daté par la source (« actuellement ») ; valide_du inconnu."
+  },
+  {
+    "id": "etiquetage.allergenes.controle-dgccrf-2015",
+    "domaine": "etiquetage",
+    "type": "constat",
+    "enonce": "En 2015, l'enquête de la DGCCRF sur l'application du règlement INCO a relevé un taux important de non-conformités dans l'indication des allergènes des produits non préemballés.",
+    "juridiction": "FR",
+    "statut": "constat",
+    "valide_du": null,
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "dgccrf-controle-inco-2015",
+        "localisation": "Introduction",
+        "citation": "Ces contrôles ont mis en évidence un taux important de non-conformités en ce qui concerne l’indication de la présence d’allergènes dans les produits non préemballés."
+      }
+    ],
+    "verifie_le": "2026-12-04",
+    "liens": [
+      "etiquetage.allergenes.non-preemballe"
+    ],
+    "notes": "Année d'enquête seulement ; la date exacte n'est pas donnée. Aucun taux chiffré dans la source."
+  }
+]

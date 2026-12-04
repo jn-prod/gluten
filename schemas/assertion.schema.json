@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jn-prod/gluten/schemas/assertion.schema.json",
+  "title": "Assertion du world model",
+  "description": "Un fait atomique, sourcé et daté. Une assertion dit une seule chose.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "domaine", "type", "enonce", "juridiction", "statut", "valide_du", "valide_jusqu", "sources", "verifie_le"],
+  "properties": {
+    "id": {
+      "description": "Identifiant stable : domaine.sujet.precision. Ne jamais réutiliser un id supprimé.",
+      "type": "string",
+      "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+){2,}$"
+    },
+    "domaine": {
+      "description": "Périmètre couvert. Un seul domaine tant que la base est tenue seule.",
+      "enum": ["etiquetage"]
+    },
+    "type": {
+      "description": "regle : obligation ou interdiction ; definition : sens d'un terme ; procedure : dispositif privé ou public ; statistique : chiffre daté ; constat : observation datée d'une autorité.",
+      "enum": ["regle", "definition", "procedure", "statistique", "constat"]
+    },
+    "enonce": {
+      "description": "Le fait, en une phrase en français, sans interprétation.",
+      "type": "string",
+      "minLength": 20
+    },
+    "juridiction": { "enum": ["UE", "FR", "international"] },
+    "statut": {
+      "description": "en_vigueur, projet ou abroge pour un texte ; constat pour une observation datée.",
+      "enum": ["en_vigueur", "projet", "abroge", "constat"]
+    },
+    "valide_du": {
+      "description": "Date d'application du texte ou date de l'observation ; null si inconnue.",
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "valide_jusqu": {
+      "description": "Date de fin d'application ; null tant qu'aucune fin n'est connue.",
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "valeur": {
+      "description": "Valeur numérique de l'énoncé, pour les seuils et les chiffres.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nombre", "unite"],
+      "properties": {
+        "nombre": { "type": "number" },
+        "unite": { "type": "string", "minLength": 1 },
+        "comparaison": { "enum": ["<=", "<", "=", ">=", ">"] }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "localisation", "citation"],
+        "properties": {
+          "source": { "description": "Clé du registre data/world-model/sources.json.", "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "localisation": { "description": "Article, annexe, paragraphe ou section.", "type": "string", "minLength": 1 },
+          "citation": { "description": "Extrait exact de la source, recopié sans reformulation.", "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "verifie_le": {
+      "description": "Dernière lecture de la source par un humain ou un agent, citation comparée au texte.",
+      "type": "string",
+      "format": "date"
+    },
+    "liens": {
+      "description": "Ids d'assertions liées (exception, condition, conséquence).",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": {
+      "description": "Limites et nuances, jamais une interprétation présentée comme un fait.",
+      "type": "string"
+    }
+  }
+}

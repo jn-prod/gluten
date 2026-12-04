@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jn-prod/gluten/schemas/source.schema.json",
+  "title": "Registre des sources",
+  "description": "Une entrée par source citée. La clé de l'objet est l'identifiant de la source.",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "titre",
+      "court",
+      "editeur",
+      "nature",
+      "url"
+    ],
+    "properties": {
+      "titre": {
+        "type": "string",
+        "minLength": 5
+      },
+      "court": {
+        "description": "Titre court pour les citations en ligne.",
+        "type": "string",
+        "minLength": 2
+      },
+      "editeur": {
+        "type": "string",
+        "minLength": 2
+      },
+      "nature": {
+        "description": "primaire : texte officiel ou auteur du dispositif ; secondaire : reprise par un tiers.",
+        "enum": [
+          "primaire",
+          "secondaire"
+        ]
+      },
+      "url": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "version": {
+        "description": "Version consultée, par exemple la version consolidée.",
+        "type": "string"
+      },
+      "publie_le": {
+        "type": "string",
+        "format": "date"
+      }
+    }
+  }
+}

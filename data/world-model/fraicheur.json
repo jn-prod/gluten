@@ -1,0 +1,13 @@
+{
+  "description": "Délai maximal, en jours, entre deux vérifications d'une assertion contre sa source. Un texte en projet bouge vite ; une définition réglementaire bouge peu.",
+  "par_statut": {
+    "projet": 30
+  },
+  "par_type": {
+    "regle": 365,
+    "definition": 730,
+    "procedure": 365,
+    "statistique": 180,
+    "constat": 730
+  }
+}

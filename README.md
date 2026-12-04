@@ -14,7 +14,9 @@ Observer ne vaut pas validation éditoriale ; produire ne vaut pas publier ; tou
 
 - [WORLD_MODEL.md](WORLD_MODEL.md) — représentation du domaine, acteurs, relations et objectifs.
 - [knowledge/](knowledge/) — connaissances, réglementation, économie, alimentation, sources et questions ouvertes.
-- [data/](data/) — données structurées et relevés versionnés.
+- [data/](data/) — données structurées et relevés versionnés ; [data/world-model/](data/world-model/) contient les assertions sourcées, le registre des sources et les délais de fraîcheur.
+- [schemas/](schemas/) — JSON Schema des assertions et du registre.
+- [knowledge/etiquetage.md](knowledge/etiquetage.md) — page lisible des faits vérifiés, générée.
 - [actions/](actions/) — playbooks d'observation, de production et d'intervention.
 - [agent/](agent/) — rôle, outils et garde-fous.
 - [.hermes/skills/gluten/](.hermes/skills/gluten/) — compétence métier native Hermes, chargée depuis le dépôt après approbation.
@@ -27,11 +29,18 @@ Observer ne vaut pas validation éditoriale ; produire ne vaut pas publier ; tou
 
 1. Lire `HERMES.md`, `agent/SYSTEM.md` et `agent/safety.md`.
 2. Charger `WORLD_MODEL.md`.
-3. Consulter `knowledge/` et vérifier les sources.
+3. Pour un fait, partir de `export/world-model.json` (ids stables, citation, date de revue) ; consulter ensuite `knowledge/` pour le contexte.
 4. Lire le playbook `actions/` adapté.
 5. Vérifier la fraîcheur des données dans `data/`.
 6. Produire un résultat traçable dans un espace de travail hors du dépôt.
 7. Demander une validation humaine avant toute modification des connaissances ou diffusion externe.
+
+## Export pour les agents
+
+- [export/world-model.json](export/world-model.json) — toutes les assertions, triées par id, sources résolues et date de revue (`revoir_avant`). Format versionné (`format`), champs décrits par [schemas/assertion.schema.json](schemas/assertion.schema.json). Les ids sont stables : un agent peut citer `etiquetage.sans-gluten.seuil`.
+- [llms.txt](llms.txt) — index pour les agents qui découvrent le dépôt ; ce n'est pas une API.
+
+Les deux fichiers sont générés par `npm run export` et `npm test` échoue s'ils ne sont pas à jour. Pas de serveur MCP tant qu'un agent n'a pas besoin de requêtes : un fichier JSON statique se lit partout.
 
 ## Déploiement Hermes
 
@@ -49,7 +58,7 @@ Voir [hermes/alfred-integration.md](hermes/alfred-integration.md) pour la fronti
 
 ## Données et maintenance
 
-Les relevés Open Prices et Open Food Facts sont actualisés chaque mois par GitHub Actions. Les scripts sont testés avec `npm test`. Node.js est versionné dans `.nvmrc`. Les données conservent leur date de génération, période, source et méthode. Les données contributives sont sous ODbL et ne constituent pas des statistiques exhaustives de la population.
+Les relevés Open Prices et Open Food Facts sont actualisés chaque mois par GitHub Actions. Les scripts et le world model sont testés avec `npm test` ; `npm run fraicheur` liste les assertions à revérifier, `npm run liens` les sources qui ne répondent plus, `npm run export` régénère l'export, `llms.txt` et la page lisible. Node.js est versionné dans `.nvmrc`. Les données conservent leur date de génération, période, source et méthode. Les données contributives sont sous ODbL et ne constituent pas des statistiques exhaustives de la population.
 
 ## Principes
 
@@ -59,3 +68,8 @@ Les relevés Open Prices et Open Food Facts sont actualisés chaque mois par Git
 - Ne jamais transformer une donnée descriptive en conseil médical.
 - Préserver les pipelines de connaissance ; supprimer uniquement les composants de présentation.
 - Aucune publication, prise de contact ou modification de référence sans validation humaine.
+
+## Licences
+
+- Code (`scripts/`) : [MIT](LICENSE).
+- Données et contenus (assertions, export, schémas, `knowledge/`, `llms.txt`) : [CC BY 4.0](LICENSE-DATA), en citant « Gluten — Nicolas Jouanno ». Les relevés Open Food Facts et Open Prices restent sous ODbL, les citations sous les conditions de leurs auteurs.

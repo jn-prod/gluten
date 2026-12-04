@@ -13,7 +13,7 @@ Utiliser cette compétence pour les demandes liées au sans-gluten, à la maladi
 
 1. Lire `HERMES.md`, `agent/SYSTEM.md` et `agent/safety.md`.
 2. Lire `WORLD_MODEL.md`.
-3. Consulter uniquement les documents utiles dans `knowledge/`.
+3. Pour un fait d'étiquetage, citer l'assertion de `export/world-model.json` (id, citation, source) et vérifier sa date `revoir_avant` ; consulter ensuite uniquement les documents utiles dans `knowledge/`.
 4. Choisir le playbook adapté dans `actions/`.
 5. Vérifier dates, méthodes et limites des fichiers dans `data/`.
 6. Pour les faits actuels, rechercher une source primaire et noter son URL, son organisme, sa date de publication et la date de consultation.
