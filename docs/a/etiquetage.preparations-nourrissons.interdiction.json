@@ -1,0 +1,29 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.preparations-nourrissons.interdiction.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.preparations-nourrissons.interdiction",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "Il est interdit d'indiquer l'absence ou la présence réduite de gluten sur les préparations pour nourrissons et les préparations de suite.",
+  "juridiction": "UE",
+  "statut": "en_vigueur",
+  "valide_du": "2016-07-20",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-828",
+      "localisation": "Article 4",
+      "citation": "La fourniture d'informations sur l'absence ou la présence réduite de gluten dans les préparations pour nourrissons et les préparations de suite au sens de la directive 2006/141/CE est interdite.",
+      "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+      "court": "Règlement (UE) 828/2014",
+      "editeur": "Commission européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+      "publie_le": "2014-07-31"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "notes": "Le considérant 11 rattache cette interdiction à celle d'utiliser des ingrédients contenant du gluten dans ces préparations.",
+  "revoir_avant": "2027-12-04"
+}

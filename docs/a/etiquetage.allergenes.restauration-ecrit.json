@@ -1,0 +1,43 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.restauration-ecrit.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.allergenes.restauration-ecrit",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "Là où des repas sont servis sur place, l'information sur les allergènes est portée à la connaissance du consommateur par écrit, de façon lisible et visible, soit directement, soit en indiquant comment la consulter librement.",
+  "juridiction": "FR",
+  "statut": "en_vigueur",
+  "valide_du": "2015-07-01",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "code-conso-r412",
+      "localisation": "Article R. 412-14",
+      "citation": "Dans les lieux où sont proposés des repas à consommer sur place, sont portés à la connaissance du consommateur, sous forme écrite, de façon lisible et visible des lieux où est admis le public :",
+      "titre": "Code de la consommation, partie réglementaire, livre IV, articles R. 412-11 à R. 412-16 (denrées non préemballées)",
+      "court": "Code de la consommation",
+      "editeur": "Légifrance",
+      "nature": "primaire",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069565/LEGISCTA000032807842/",
+      "version": "version consolidée en vigueur, consultée le 2026-12-04"
+    },
+    {
+      "source": "code-conso-r412",
+      "localisation": "Article R. 412-14, 2°",
+      "citation": "Soit les modalités selon lesquelles cette information est tenue à sa disposition. Dans ce cas, le consommateur est mis en mesure d'accéder directement et librement à l'information, disponible sous forme écrite.",
+      "titre": "Code de la consommation, partie réglementaire, livre IV, articles R. 412-11 à R. 412-16 (denrées non préemballées)",
+      "court": "Code de la consommation",
+      "editeur": "Légifrance",
+      "nature": "primaire",
+      "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069565/LEGISCTA000032807842/",
+      "version": "version consolidée en vigueur, consultée le 2026-12-04"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.allergenes.decret-2015",
+    "etiquetage.allergenes.restauration-collective-refus"
+  ],
+  "revoir_avant": "2027-12-04"
+}

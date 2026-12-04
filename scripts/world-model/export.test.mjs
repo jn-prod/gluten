@@ -36,5 +36,25 @@ test("le flux RSS a un élément par assertion, des guid uniques et des dates RF
   assert.equal(new Set(guids).size, guids.length);
   for (const [, date] of rss.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)) assert.match(date, /^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} 00:00:00 \+0000$/);
   assert.doesNotMatch(rss.replace(/&(amp|lt|gt|quot);/g, ""), /&/);
-  assert.match(lire("llms.txt"), /export\/assertions\.xml/);
+  assert.match(lire("llms.txt"), /\/assertions\.xml\)/);
+});
+
+test("docs/ publie pour les agents : une fiche par assertion, aucun HTML, aucun fichier orphelin", async () => {
+  const { existsSync, readdirSync } = await import("node:fs");
+  const { orphelins, SITE, urlAssertion } = await import("./export.mjs");
+  const export_ = exporter(base);
+  const attendus = fichiers(base);
+  for (const { id } of export_.assertions) {
+    assert.ok(existsSync(new URL(`../../docs/a/${id}.json`, import.meta.url)), id);
+    const fiche = JSON.parse(lire(`docs/a/${id}.json`));
+    assert.equal(fiche.id, id);
+    assert.equal(fiche.url, urlAssertion(id));
+  }
+  assert.deepEqual(orphelins(attendus), []);
+  const tous = readdirSync(new URL("../../docs/", import.meta.url), { recursive: true });
+  assert.ok(!tous.some((nom) => /\.html?$/.test(nom)), "pas de HTML dans docs/");
+  assert.ok(existsSync(new URL("../../docs/.nojekyll", import.meta.url)));
+  assert.equal(`https://${lire("docs/CNAME").trim()}`, SITE);
+  assert.equal(lire("docs/llms.txt"), lire("llms.txt"));
+  assert.match(lire("docs/assertions.xml"), new RegExp(`<atom:link href="${SITE}/assertions.xml"`));
 });

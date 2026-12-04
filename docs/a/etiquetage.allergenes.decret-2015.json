@@ -1,0 +1,34 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.decret-2015.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.allergenes.decret-2015",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "En France, le décret n° 2015-447 fixe les modalités d'information sur les allergènes des denrées non préemballées ; il est entré en vigueur le 1er juillet 2015.",
+  "juridiction": "FR",
+  "statut": "en_vigueur",
+  "valide_du": "2015-07-01",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "legifrance-decret-2015-447",
+      "localisation": "Notice et article final",
+      "citation": "Entrée en vigueur : les dispositions du présent décret entrent en vigueur le 1er juillet 2015.",
+      "titre": "Décret n° 2015-447 du 17 avril 2015 relatif à l'information des consommateurs sur les allergènes et les denrées alimentaires non préemballées",
+      "court": "Décret 2015-447",
+      "editeur": "Légifrance, Journal officiel de la République française",
+      "nature": "primaire",
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000030491684",
+      "version": "version publiée au Journal officiel",
+      "publie_le": "2015-04-19"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.allergenes.non-preemballe",
+    "etiquetage.allergenes.restauration-ecrit"
+  ],
+  "notes": "Le décret a inséré les articles R. 112-10 à R. 112-15 dans le code de la consommation. Depuis la recodification (décret n° 2016-884 du 29 juin 2016), ces règles sont aux articles R. 412-11 à R. 412-16 ; les dispositions sur les allergènes sont les articles R. 412-12 à R. 412-16.",
+  "revoir_avant": "2027-12-04"
+}

@@ -1,0 +1,37 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.sans-gluten.enquete-dgccrf-2020.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.sans-gluten.enquete-dgccrf-2020",
+  "domaine": "etiquetage",
+  "type": "statistique",
+  "enonce": "Lors d'une enquête publiée en juillet 2020, la DGCCRF a analysé 111 échantillons de produits revendiquant l'absence ou la présence réduite de gluten : 8 étaient non conformes, dont 7 pour une teneur en gluten au-dessus du seuil autorisé.",
+  "juridiction": "FR",
+  "statut": "constat",
+  "valide_du": "2020-07-28",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "dgccrf-enquete-sans-gluten-2020",
+      "localisation": "Section « 10 % des prélèvements effectués non conformes ou à surveiller »",
+      "citation": "Elles ont donné lieu à 393 actions de contrôle et à l’analyse de 111 échantillons dans les laboratoires de la DGCCRF (services communs des laboratoires). 8 échantillons se sont révélés non conformes (7 en raison de leur teneur en gluten dépassant le seuil autorisé).",
+      "titre": "Enquête sur les produits sans gluten",
+      "court": "DGCCRF, enquête sans gluten",
+      "editeur": "DGCCRF, ministère de l'Économie",
+      "nature": "primaire",
+      "url": "https://economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes-et-les-controles/enquete-sur-les-produits-sans-gluten",
+      "publie_le": "2020-07-28"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "valeur": {
+    "nombre": 111,
+    "unite": "échantillons analysés",
+    "comparaison": "="
+  },
+  "liens": [
+    "etiquetage.sans-gluten.seuil"
+  ],
+  "notes": "Seule enquête dédiée trouvée sur le site de la DGCCRF. Aucune source officielle trouvée sur la fréquence des contrôles : l'affirmation de l'AFDIAG selon laquelle la mention n'est pas contrôlée régulièrement a été retirée des assertions.",
+  "revoir_avant": "2027-06-02"
+}

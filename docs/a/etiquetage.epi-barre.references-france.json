@@ -1,0 +1,36 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.epi-barre.references-france.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.epi-barre.references-france",
+  "domaine": "etiquetage",
+  "type": "statistique",
+  "enonce": "L'AFDIAG indique plus d'une centaine de marques sous logo « épi barré » en France, soit 3 500 références sur 19 000 en Europe.",
+  "juridiction": "FR",
+  "statut": "constat",
+  "valide_du": null,
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "afdiag-epi-barre",
+      "localisation": "Section « Le logo \"épi barré\" »",
+      "citation": "Plus d’une centaine de marques de produits sans gluten bénéficient actuellement de ce label en France, ce qui correspond à 3500 références de produits disponibles sur les 19000 européennes.",
+      "titre": "AFDIAG — Logo « épi barré »",
+      "court": "AFDIAG, épi barré",
+      "editeur": "Association française des intolérants au gluten (AFDIAG)",
+      "nature": "primaire",
+      "url": "https://afdiag.fr/au-quotidien/logo-epi-barre/"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "valeur": {
+    "nombre": 3500,
+    "unite": "références",
+    "comparaison": "="
+  },
+  "liens": [
+    "etiquetage.epi-barre.propriete"
+  ],
+  "notes": "Chiffre non daté par la source (« actuellement ») ; valide_du inconnu.",
+  "revoir_avant": "2027-06-02"
+}

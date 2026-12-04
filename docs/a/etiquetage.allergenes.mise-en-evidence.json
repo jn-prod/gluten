@@ -1,0 +1,32 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.mise-en-evidence.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.allergenes.mise-en-evidence",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "Dans la liste des ingrédients, le nom de l'allergène est mis en évidence par une typographie qui le distingue du reste de la liste (police, style ou couleur de fond).",
+  "juridiction": "UE",
+  "statut": "en_vigueur",
+  "valide_du": "2014-12-13",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-1169",
+      "localisation": "Article 21, paragraphe 1, point b",
+      "citation": "le nom de la substance ou du produit énuméré à l’annexe II est mis en évidence par une impression qui le distingue clairement du reste de la liste des ingrédients, par exemple au moyen du corps de caractère, du style de caractère ou de la couleur du fond.",
+      "titre": "Règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires (INCO)",
+      "court": "Règlement (UE) 1169/2011",
+      "editeur": "Parlement européen et Conseil de l'Union européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20250401",
+      "version": "version consolidée du 2025-04-01",
+      "publie_le": "2011-11-22"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.allergenes.mention-obligatoire"
+  ],
+  "revoir_avant": "2027-12-04"
+}

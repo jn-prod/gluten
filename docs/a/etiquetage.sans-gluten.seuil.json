@@ -1,0 +1,34 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.sans-gluten.seuil.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.sans-gluten.seuil",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "La mention « sans gluten » n'est autorisée que si l'aliment vendu au consommateur final contient au plus 20 mg/kg de gluten.",
+  "juridiction": "UE",
+  "statut": "en_vigueur",
+  "valide_du": "2016-07-20",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-828",
+      "localisation": "Annexe, partie A",
+      "citation": "La mention «sans gluten» ne peut être apposée que si l'aliment vendu au consommateur final ne contient pas plus de 20 mg/kg de gluten.",
+      "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+      "court": "Règlement (UE) 828/2014",
+      "editeur": "Commission européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+      "publie_le": "2014-07-31"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "valeur": {
+    "nombre": 20,
+    "unite": "mg/kg",
+    "comparaison": "<="
+  },
+  "notes": "Le texte dit « pas plus de 20 mg/kg » : 20 mg/kg exactement est conforme. Certaines sources associatives écrivent « moins de 20 mg/kg ».",
+  "revoir_avant": "2027-12-04"
+}

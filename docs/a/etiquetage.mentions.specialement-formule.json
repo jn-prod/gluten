@@ -1,0 +1,31 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.mentions.specialement-formule.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.mentions.specialement-formule",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "La mention « Spécialement formulé pour les personnes atteintes de la maladie cœliaque » (ou souffrant d'une intolérance au gluten) n'est permise que si l'aliment est produit de façon à réduire la teneur en gluten de ses ingrédients ou à les remplacer par des ingrédients naturellement sans gluten.",
+  "juridiction": "UE",
+  "statut": "en_vigueur",
+  "valide_du": "2016-07-20",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-828",
+      "localisation": "Article 3, paragraphe 3",
+      "citation": "si la denrée alimentaire est spécialement produite, préparée et/ou traitée de manière:",
+      "titre": "Règlement d'exécution (UE) n° 828/2014 relatif à l'absence ou à la présence réduite de gluten dans les denrées alimentaires",
+      "court": "Règlement (UE) 828/2014",
+      "editeur": "Commission européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:32014R0828",
+      "publie_le": "2014-07-31"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.mentions.liste-fermee"
+  ],
+  "revoir_avant": "2027-12-04"
+}

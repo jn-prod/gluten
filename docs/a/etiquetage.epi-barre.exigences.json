@@ -1,0 +1,57 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.epi-barre.exigences.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.epi-barre.exigences",
+  "domaine": "etiquetage",
+  "type": "procedure",
+  "enonce": "Pour porter l'« épi barré », chaque produit est analysé par un laboratoire indépendant (moins de 20 mg/kg de gluten) et le site de fabrication est audité au standard AOECS ; analyses et audits sont renouvelés chaque année et contrôlés par l'AFDIAG.",
+  "juridiction": "FR",
+  "statut": "constat",
+  "valide_du": "2026-12-04",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "afdiag-epi-barre",
+      "localisation": "Section « Exigences pour obtenir le logo \"épi barré\" »",
+      "citation": "Faire analyser chaque produit porteur du logo par un laboratoire indépendant. Les produits porteurs du logo doivent avoir une teneur en gluten résiduel inférieure à 20 mg/kg.",
+      "titre": "AFDIAG — Logo « épi barré »",
+      "court": "AFDIAG, épi barré",
+      "editeur": "Association française des intolérants au gluten (AFDIAG)",
+      "nature": "primaire",
+      "url": "https://afdiag.fr/au-quotidien/logo-epi-barre/"
+    },
+    {
+      "source": "afdiag-epi-barre",
+      "localisation": "Section « Exigences pour obtenir le logo \"épi barré\" »",
+      "citation": "Faire auditer leur site de fabrication au Standard AOECS.",
+      "titre": "AFDIAG — Logo « épi barré »",
+      "court": "AFDIAG, épi barré",
+      "editeur": "Association française des intolérants au gluten (AFDIAG)",
+      "nature": "primaire",
+      "url": "https://afdiag.fr/au-quotidien/logo-epi-barre/"
+    },
+    {
+      "source": "afdiag-epi-barre",
+      "localisation": "Section « Exigences pour obtenir le logo \"épi barré\" »",
+      "citation": "Les résultats des analyses et audits sont contrôlés par l’AFDIAG et doivent être renouvelés chaque année.",
+      "titre": "AFDIAG — Logo « épi barré »",
+      "court": "AFDIAG, épi barré",
+      "editeur": "Association française des intolérants au gluten (AFDIAG)",
+      "nature": "primaire",
+      "url": "https://afdiag.fr/au-quotidien/logo-epi-barre/"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "valeur": {
+    "nombre": 20,
+    "unite": "mg/kg",
+    "comparaison": "<"
+  },
+  "liens": [
+    "etiquetage.sans-gluten.seuil",
+    "etiquetage.sans-gluten.enquete-dgccrf-2020"
+  ],
+  "notes": "Le cahier des charges est celui d'un label privé ; l'AFDIAG écrit « inférieure à 20 mg/kg », le règlement 828/2014 « pas plus de 20 mg/kg ».",
+  "revoir_avant": "2027-12-04"
+}

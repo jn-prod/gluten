@@ -1,13 +1,18 @@
-// Export stable du world model pour les agents : export/world-model.json, export/assertions.xml (RSS) et llms.txt.
+// Export stable du world model pour les agents : export/world-model.json, export/assertions.xml (RSS), llms.txt,
+// et docs/, publié tel quel par GitHub Pages pour les agents (aucun HTML : llms.txt, JSON, RSS, un JSON par assertion).
 // Sortie déterministe (aucune horloge) : régénérer sans changement de données ne change rien.
 //   node scripts/world-model/export.mjs          écrit les fichiers
 //   node scripts/world-model/export.mjs --check  échoue si les fichiers ne sont pas à jour
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { revoirAvant } from "./fraicheur.mjs";
 import { charger, controler } from "./world-model.mjs";
 
 export const VERSION_FORMAT = "1.0";
 const BRUT = "https://raw.githubusercontent.com/jn-prod/gluten/main";
+// Site publié depuis docs/ (GitHub Pages, branche main, dossier /docs), destiné aux agents, pas aux humains.
+export const DOMAINE = "gluten.nicolasjouanno.com";
+export const SITE = `https://${DOMAINE}`;
+export const urlAssertion = (id) => `${SITE}/a/${id}.json`;
 const racine = new URL("../../", import.meta.url);
 const politique = JSON.parse(readFileSync(new URL("data/world-model/fraicheur.json", racine), "utf8"));
 
@@ -37,10 +42,11 @@ export function llmsTxt(export_) {
     "",
     "## Données",
     "",
-    `- [world-model.json](${BRUT}/export/world-model.json): toutes les assertions, sources résolues (titre, URL, localisation, citation exacte), format ${export_.format}`,
-    `- [Schéma des assertions](${BRUT}/schemas/assertion.schema.json): JSON Schema des champs`,
+    `- [world-model.json](${SITE}/world-model.json): toutes les assertions, sources résolues (titre, URL, localisation, citation exacte), format ${export_.format}`,
+    `- [Une assertion](${SITE}/a/${export_.assertions[0].id}.json): chaque assertion a son URL stable et citable, ${SITE}/a/<id>.json`,
+    `- [Schéma des assertions](${SITE}/assertion.schema.json): JSON Schema des champs`,
     `- [Registre des sources](${BRUT}/data/world-model/sources.json): sources citées par les assertions`,
-    `- [assertions.xml](${BRUT}/export/assertions.xml): flux RSS 2.0, un élément par assertion et par vérification, pour suivre les ajouts et les revérifications`,
+    `- [assertions.xml](${SITE}/assertions.xml): flux RSS 2.0, un élément par assertion et par vérification, pour suivre les ajouts et les revérifications`,
     "",
     "## Méthode",
     "",
@@ -62,7 +68,8 @@ const echapper = (texte) => String(texte).replace(/&/g, "&amp;").replace(/</g, "
 const dateRss = (jour) => new Date(`${jour}T00:00:00Z`).toUTCString().replace("GMT", "+0000");
 
 // Flux RSS 2.0 : un élément par assertion et par date de vérification (guid id@verifie_le),
-// pour qu'un lecteur voie passer les ajouts comme les revérifications.
+// pour qu'un lecteur voie passer les ajouts comme les revérifications. Le lien pointe vers le JSON de l'assertion,
+// la source primaire reste dans la description.
 export function fluxRss(export_) {
   const items = [...export_.assertions].sort((a, b) => b.verifie_le.localeCompare(a.verifie_le) || a.id.localeCompare(b.id));
   const lignes = [
@@ -71,7 +78,7 @@ export function fluxRss(export_) {
     "  <channel>",
     "    <title>Gluten — assertions du world model</title>",
     `    <link>${DEPOT}</link>`,
-    `    <atom:link href="${BRUT}/export/assertions.xml" rel="self" type="application/rss+xml"/>`,
+    `    <atom:link href="${SITE}/assertions.xml" rel="self" type="application/rss+xml"/>`,
     "    <description>Faits sourcés et datés sur le sans-gluten en France, ajoutés ou revérifiés. Information générale, pas un conseil médical.</description>",
     "    <language>fr-FR</language>",
     `    <copyright>${echapper(export_.licence)}</copyright>`,
@@ -82,7 +89,7 @@ export function fluxRss(export_) {
     lignes.push(
       "    <item>",
       `      <title>${echapper(enonce)}</title>`,
-      `      <link>${echapper(sources[0].url)}</link>`,
+      `      <link>${echapper(urlAssertion(id))}</link>`,
       `      <guid isPermaLink="false">${echapper(`${id}@${verifie_le}`)}</guid>`,
       `      <pubDate>${dateRss(verifie_le)}</pubDate>`,
       `      <category>${echapper(domaine)}</category>`,
@@ -93,6 +100,26 @@ export function fluxRss(export_) {
   }
   lignes.push("  </channel>", "</rss>", "");
   return lignes.join("\n");
+}
+
+// Une assertion seule, avec son URL stable, sa licence et le format de l'export.
+export function ficheAssertion(export_, assertion) {
+  return { format: export_.format, url: urlAssertion(assertion.id), licence: export_.licence, ...assertion };
+}
+
+// Fichiers publiés dans docs/ : uniquement pour les agents.
+export function site(export_) {
+  const llms = llmsTxt(export_);
+  const fichiers_ = {
+    "docs/.nojekyll": "",
+    "docs/CNAME": `${DOMAINE}\n`,
+    "docs/llms.txt": llms,
+    "docs/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
+    "docs/assertions.xml": fluxRss(export_),
+    "docs/assertion.schema.json": readFileSync(new URL("schemas/assertion.schema.json", racine), "utf8"),
+  };
+  for (const assertion of export_.assertions) fichiers_[`docs/a/${assertion.id}.json`] = `${JSON.stringify(ficheAssertion(export_, assertion), null, 2)}\n`;
+  return fichiers_;
 }
 
 const LIBELLES = { regle: "Règles", definition: "Définitions", procedure: "Dispositifs", statistique: "Chiffres", constat: "Constats" };
@@ -138,19 +165,33 @@ export function fichiers(base = charger()) {
     "export/assertions.xml": fluxRss(export_),
     "llms.txt": llmsTxt(export_),
     "knowledge/etiquetage.md": pageHumaine(export_),
+    ...site(export_),
   };
+}
+
+// Fichiers de docs/a/ qui ne correspondent plus à aucune assertion.
+export function orphelins(attendus) {
+  let presents = [];
+  try { presents = readdirSync(new URL("docs/a/", racine)).map((nom) => `docs/a/${nom}`); } catch {}
+  return presents.filter((chemin) => !(chemin in attendus));
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const verifier = process.argv.includes("--check");
   let aJour = true;
-  for (const [chemin, contenu] of Object.entries(fichiers())) {
+  const attendus = fichiers();
+  for (const chemin of orphelins(attendus)) {
+    if (verifier) { aJour = false; console.error(`${chemin} ne correspond à aucune assertion : lancer npm run export.`); }
+    else { rmSync(new URL(chemin, racine)); console.log(`${chemin} supprimé.`); }
+  }
+  for (const [chemin, contenu] of Object.entries(attendus)) {
     const url = new URL(chemin, racine);
     if (verifier) {
       let actuel = "";
       try { actuel = readFileSync(url, "utf8"); } catch {}
       if (actuel !== contenu) { aJour = false; console.error(`${chemin} n'est pas à jour : lancer npm run export.`); }
     } else {
+      mkdirSync(new URL(".", url), { recursive: true });
       writeFileSync(url, contenu);
       console.log(`${chemin} écrit.`);
     }

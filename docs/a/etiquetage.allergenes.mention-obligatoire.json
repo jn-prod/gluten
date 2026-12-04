@@ -1,0 +1,32 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.mention-obligatoire.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.allergenes.mention-obligatoire",
+  "domaine": "etiquetage",
+  "type": "regle",
+  "enonce": "Tout ingrédient ou auxiliaire technologique de l'annexe II, ou qui en dérive, utilisé dans la fabrication et encore présent dans le produit fini, même sous une forme modifiée, fait partie des mentions obligatoires.",
+  "juridiction": "UE",
+  "statut": "en_vigueur",
+  "valide_du": "2014-12-13",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "ue-1169",
+      "localisation": "Article 9, paragraphe 1, point c",
+      "citation": "tout ingrédient ou auxiliaire technologique énuméré à l’annexe II ou dérivé d’une substance ou d’un produit énuméré à l’annexe II provoquant des allergies ou des intolérances, utilisé dans la fabrication ou la préparation d’une denrée alimentaire et encore présent dans le produit fini, même sous une forme modifiée;",
+      "titre": "Règlement (UE) n° 1169/2011 concernant l'information des consommateurs sur les denrées alimentaires (INCO)",
+      "court": "Règlement (UE) 1169/2011",
+      "editeur": "Parlement européen et Conseil de l'Union européenne",
+      "nature": "primaire",
+      "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20250401",
+      "version": "version consolidée du 2025-04-01",
+      "publie_le": "2011-11-22"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.allergenes.liste-14"
+  ],
+  "revoir_avant": "2027-12-04"
+}

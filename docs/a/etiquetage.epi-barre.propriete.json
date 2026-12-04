@@ -1,0 +1,30 @@
+{
+  "format": "1.0",
+  "url": "https://gluten.nicolasjouanno.com/a/etiquetage.epi-barre.propriete.json",
+  "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
+  "id": "etiquetage.epi-barre.propriete",
+  "domaine": "etiquetage",
+  "type": "procedure",
+  "enonce": "Le logo « épi barré » est protégé par les associations cœliaques européennes membres de l'AOECS ; en France, il appartient à l'AFDIAG.",
+  "juridiction": "FR",
+  "statut": "constat",
+  "valide_du": "2026-12-04",
+  "valide_jusqu": null,
+  "sources": [
+    {
+      "source": "afdiag-epi-barre",
+      "localisation": "Section « Le logo \"épi barré\" »",
+      "citation": "Ce logo est protégé par les associations cœliaques européennes membres de l’AOECS (Association Of European Coeliac Societies). En France, c’est l’AFDIAG, qui en a la propriété.",
+      "titre": "AFDIAG — Logo « épi barré »",
+      "court": "AFDIAG, épi barré",
+      "editeur": "Association française des intolérants au gluten (AFDIAG)",
+      "nature": "primaire",
+      "url": "https://afdiag.fr/au-quotidien/logo-epi-barre/"
+    }
+  ],
+  "verifie_le": "2026-12-04",
+  "liens": [
+    "etiquetage.epi-barre.exigences"
+  ],
+  "revoir_avant": "2027-12-04"
+}
