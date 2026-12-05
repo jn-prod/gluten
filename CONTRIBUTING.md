@@ -33,7 +33,7 @@ Chaque type d'assertion a un délai de revue (`data/world-model/fraicheur.json`)
 ## Les procédures et l'observatoire
 
 - **Règles des procédures** (`data/gluten-check/`, `data/resto-check/`) : chaque règle s'appuie sur des assertions ou un organisme cité ; une règle de simple prudence est marquée comme telle. Les tests le vérifient.
-- **Skills** : modifier uniquement `skills/` ; `npm run export` copie les fichiers dans `.agents/skills/`, `.claude/skills/` et `docs/`.
+- **Skills** : modifier uniquement `skills/` ; `npm run export` copie les fichiers dans `.agents/skills/`, `.claude/skills/` et `docs/`. Les skills de traces partagent `schemas/trace-investigation.schema.json` ; ne jamais publier de données privées ou de correspondances non expurgées dans les données de l’observatoire.
 - **Observatoire** (`data/observatoire.json`, `data/allergenes.json`) : produit par les scripts de `scripts/analytics/` et GitHub Actions. Proposer un changement de méthode dans le script et ses tests, jamais une valeur modifiée à la main.
 
 ## Ce qui n'a pas sa place ici
