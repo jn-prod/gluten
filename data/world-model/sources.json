@@ -68,5 +68,13 @@
     "nature": "primaire",
     "url": "https://economie.gouv.fr/dgccrf/laction-de-la-dgccrf/les-enquetes-et-les-controles/enquete-sur-les-produits-sans-gluten",
     "publie_le": "2020-07-28"
+  },
+  "dgccrf-mentions-precautionnelles": {
+    "titre": "Mentions spécifiques à certains ingrédients — rapport du Conseil national de la consommation publié dans le BOCCRF",
+    "court": "DGCCRF, mentions de précaution",
+    "editeur": "Conseil national de la consommation / DGCCRF, ministère de l'Économie",
+    "nature": "primaire",
+    "url": "https://www.economie.gouv.fr/files/files/directions_services/dgccrf/boccrf/2013/13_04/rapport_cnc_17042013.pdf",
+    "publie_le": "2013-04-17"
   }
 }
