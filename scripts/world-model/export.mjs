@@ -296,6 +296,7 @@ export function site(export_, table = chargerGlutenCheck(), grille = chargerRest
     [`docs/${SKILL_REFERENCE}`]: lireRacine(SKILL_REFERENCE),
     [`docs/${SKILL_TRACE}`]: lireRacine(SKILL_TRACE),
     [`docs/${SKILL_ESCALATION}`]: lireRacine(SKILL_ESCALATION),
+    "docs/schemas/trace-investigation.schema.json": lireRacine("schemas/trace-investigation.schema.json"),
   };
   for (const assertion of export_.assertions) fichiers_[`docs/a/${assertion.id}.json`] = `${JSON.stringify(ficheAssertion(export_, assertion), null, 2)}\n`;
   return fichiers_;
