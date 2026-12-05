@@ -3,12 +3,13 @@
   "private": true,
   "description": "Contexte de référence ouvert sur le sans-gluten en France, pour les IA : assertions sourcées, observatoire et procédures",
   "scripts": {
-    "test": "node --test scripts/analytics/*.test.mjs scripts/world-model/*.test.mjs scripts/memory/*.test.mjs scripts/architecture.test.mjs",
+    "test": "node --test scripts/analytics/*.test.mjs scripts/world-model/*.test.mjs scripts/memory/*.test.mjs scripts/data/*.test.mjs scripts/architecture.test.mjs",
     "observatoire": "node scripts/analytics/observatoire.mjs",
     "allergenes": "node scripts/analytics/observatoire-allergenes.mjs",
     "fraicheur": "node scripts/world-model/verifier-fraicheur.mjs",
     "export": "node scripts/world-model/export.mjs",
     "liens": "node scripts/world-model/verifier-liens.mjs",
-    "check:documents": "node scripts/memory/check.mjs"
+    "check:documents": "node scripts/memory/check.mjs",
+    "validate:data": "node scripts/data/validate.mjs"
   }
 }
