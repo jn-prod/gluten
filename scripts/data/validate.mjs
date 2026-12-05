@@ -1,7 +1,7 @@
 // Validation des contrats de données et des exports publiés.
 // Exécution : npm run validate:data
 import { readdirSync, readFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fichiers } from "../world-model/export.mjs";
 
@@ -107,7 +107,7 @@ export function comparerExports(attendus, fichiersActuels) {
 export function controlerDonnees(racine = RACINE) {
   const chemins = [...listerJson(join(racine, "data")), ...listerJson(join(racine, "docs"))];
   const fichiersJson = chemins.map((chemin) => ({
-    chemin: relative(racine, chemin).split("\\\\").join("/"),
+    chemin: relative(racine, chemin).split("\\").join("/"),
     contenu: readFileSync(chemin, "utf8"),
   }));
   const { erreurs: erreursJson, valeurs } = analyserJson(fichiersJson);
@@ -125,10 +125,10 @@ export function controlerDonnees(racine = RACINE) {
   return erreurs;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const erreurs = controlerDonnees();
   if (erreurs.length) {
-    console.error(`Validation des données : ${erreurs.length} erreur(s)\n${erreurs.map((e) => `- ${e}`).join("\\n")}`);
+    console.error(`Validation des données : ${erreurs.length} erreur(s)\n${erreurs.map((e) => `- ${e}`).join("\n")}`);
     process.exitCode = 1;
   } else {
     console.log("Validation des données réussie : JSON, contrats métier, world model, règles et exports publiés.");
