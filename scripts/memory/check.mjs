@@ -8,15 +8,12 @@ const ROOT = process.cwd();
 const MAX_FILE_BYTES = 100 * 1024;
 const DOCUMENT_EXTENSIONS = new Set([
   ".md", ".mdx", ".txt", ".text", ".rst", ".adoc", ".asciidoc",
-  ".prompt", ".prompty", ".mdc",
+  ".prompt", ".prompty", ".mdc", ".json", ".yaml", ".yml", ".toml",
 ]);
 const INSTRUCTION_FILENAMES = new Set([
   "AGENTS.md", "CLAUDE.md", "GEMINI.md", "CODEX.md",
   ".cursorrules", ".windsurfrules", ".clinerules",
 ]);
-const CONFIG_INSTRUCTION_DIRS = [
-  ".cursor/rules", ".github/instructions", ".claude", ".agents",
-];
 const IGNORED_DIRS = new Set([
   ".git", "node_modules", ".next", "dist", "coverage", ".cache",
 ]);
@@ -45,12 +42,9 @@ async function walk(directory) {
     }
     if (!entry.isFile()) continue;
 
-    const rel = relative(absolute);
     const ext = path.extname(entry.name).toLowerCase();
     const isDocument = DOCUMENT_EXTENSIONS.has(ext)
-      || INSTRUCTION_FILENAMES.has(entry.name)
-      || ([".yaml", ".yml", ".toml"].includes(ext)
-        && CONFIG_INSTRUCTION_DIRS.some((dir) => rel.startsWith(dir + "/")));
+      || INSTRUCTION_FILENAMES.has(entry.name);
     if (isDocument) scanned.push(absolute);
   }
 }
@@ -68,7 +62,12 @@ async function checkLinks(file, content) {
     for (const match of content.matchAll(pattern)) {
       let target = match[1].trim().replace(/^<|>$/g, "");
       if (!target || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target) || target.startsWith("#")) continue;
-      target = decodeURIComponent(target.split("#")[0].split("?")[0]);
+      try {
+        target = decodeURIComponent(target.split("#")[0].split("?")[0]);
+      } catch {
+        report(file, content.slice(0, match.index).split("\n").length, "URL locale mal encodée : " + match[1]);
+        continue;
+      }
       if (!target) continue;
       const resolved = path.resolve(path.dirname(file), target);
       if (!resolved.startsWith(ROOT + path.sep) && resolved !== ROOT) {
@@ -107,6 +106,14 @@ for (const file of scanned) {
       if (pattern.test(line)) {
         report(file, i + 1, "formulation ressemblant à une instruction d'injection de prompt");
       }
+    }
+  }
+
+  if (/\.json$/i.test(file)) {
+    try {
+      JSON.parse(content);
+    } catch (error) {
+      report(file, 1, "JSON invalide : " + error.message);
     }
   }
 

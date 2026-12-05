@@ -14,13 +14,16 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+
+      - name: Tester le dépôt et le scanner
+        run: npm test
 
       - name: Contrôler les documents et instructions
         run: npm run check:documents
