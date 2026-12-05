@@ -12,6 +12,8 @@ Plutôt que de créer un nouvel outil, Gluten donne un contexte de référence �
   - `gluten-reference` : répondre à une question factuelle ou chiffrée en citant le contexte.
   - `gluten-check` : vérifier un produit à partir d'une photo de l'étiquette, puis d'Open Food Facts.
   - `resto-check` : évaluer un restaurant (certification par pays, carte, avis), séparément pour les adultes et les enfants.
+  - `gluten-trace-investigation` : enquêter sur les mentions « peut contenir des traces » liées au gluten, interroger le fabricant et structurer les éléments recueillis.
+  - `gluten-trace-escalation` : évaluer si des faits documentés justifient une démarche auprès de SignalConso / DGCCRF et préparer un signalement sans l'envoyer.
 - **Le contexte** : [WORLD_MODEL.md](WORLD_MODEL.md) (acteurs, relations, règles de preuve) et [knowledge/](knowledge/) (notes de lecture et hypothèses, pas encore converties en assertions).
 
 ## L'utiliser
@@ -30,6 +32,8 @@ Lire les fichiers publiés (aucun HTML, tout est fait pour les machines) :
 - https://gluten.nicolasjouanno.com/assertions.xml — flux RSS des ajouts et des revérifications
 - https://gluten.nicolasjouanno.com/assertion.schema.json — le schéma
 - https://gluten.nicolasjouanno.com/gluten-check.json et https://gluten.nicolasjouanno.com/resto-check.json — les règles des procédures
+- https://gluten.nicolasjouanno.com/skills/gluten-trace-investigation/SKILL.md et https://gluten.nicolasjouanno.com/skills/gluten-trace-escalation/SKILL.md — les skills d’investigation et de signalement
+- https://gluten.nicolasjouanno.com/schemas/trace-investigation.schema.json — le format commun des dossiers
 - https://gluten.nicolasjouanno.com/skills/gluten-reference/SKILL.md, https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md, https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md — les skills, à installer tels quels
 
 ### En clonant le dépôt
