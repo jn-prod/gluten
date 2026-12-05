@@ -1,0 +1,40 @@
+name: Validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main, feat/gluten-trace-skills]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Tests unitaires et architecture
+        run: npm test
+
+      - name: Générer les exports
+        run: npm run export
+
+      - name: Vérifier la reproductibilité des exports
+        run: npm run export -- --check
+
+      - name: Vérifier les documents et instructions
+        run: npm run check:documents
+
+      - name: Vérifier la fraîcheur des assertions
+        run: npm run fraicheur
