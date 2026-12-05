@@ -26,6 +26,9 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      - name: Régénérer les exports versionnés
+        run: npm run export
+
       - name: Tester les scripts et l'architecture
         id: tests
         run: npm test
