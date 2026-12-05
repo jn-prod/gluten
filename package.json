@@ -8,6 +8,7 @@
     "allergenes": "node scripts/analytics/observatoire-allergenes.mjs",
     "fraicheur": "node scripts/world-model/verifier-fraicheur.mjs",
     "export": "node scripts/world-model/export.mjs",
-    "liens": "node scripts/world-model/verifier-liens.mjs"
+    "liens": "node scripts/world-model/verifier-liens.mjs",
+    "check:documents": "node scripts/memory/check.mjs"
   }
 }
