@@ -2,7 +2,7 @@ name: Validation
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/gluten-trace-skills]
   pull_request:
     branches: [main, feat/gluten-trace-skills]
 
@@ -27,10 +27,7 @@ jobs:
       - name: Tests unitaires et architecture
         run: npm test
 
-      - name: Générer les exports
-        run: npm run export
-
-      - name: Vérifier la reproductibilité des exports
+      - name: Vérifier que les exports sont à jour
         run: npm run export -- --check
 
       - name: Vérifier les documents et instructions
