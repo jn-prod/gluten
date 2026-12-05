@@ -25,5 +25,8 @@ jobs:
       - name: Tester le dépôt et le scanner
         run: npm test
 
+      - name: Valider les données et les exports
+        run: npm run validate:data
+
       - name: Contrôler les documents et instructions
         run: npm run check:documents
