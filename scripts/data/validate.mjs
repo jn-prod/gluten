@@ -58,7 +58,6 @@ function verifierDonneesMetier(valeurs) {
     const { depuis, jusqu } = observatoire.periode ?? {};
     const dateFormatValide = (date) => typeof date === "string" && date.length === 10 && date[4] === "-" && date[7] === "-" && !Number.isNaN(Date.parse(`${date}T00:00:00Z`)) && new Date(`${date}T00:00:00Z`).toISOString().startsWith(date);
     if (!dateFormatValide(depuis) || !dateFormatValide(jusqu) || depuis > jusqu) erreurs.push("data/observatoire.json : période depuis/jusqu invalide");
-    }
     if (!Array.isArray(observatoire.produits) || observatoire.produits.length === 0) erreurs.push("data/observatoire.json : produits doit être un tableau non vide");
     for (const [i, produit] of (observatoire.produits ?? []).entries()) {
       if (typeof produit.type !== "string" || !produit.type.trim()) erreurs.push(`data/observatoire.json : produits[${i}].type requis`);
