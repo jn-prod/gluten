@@ -6,7 +6,7 @@ Ce dépôt est une base de référence sur le sans-gluten en France et dans l'UE
 
 - **Faits** : `data/world-model/assertions.json` (schéma : `schemas/assertion.schema.json`, sources : `data/world-model/sources.json`, échéances : `data/world-model/fraicheur.json`).
 - **Chiffres** : `data/observatoire.json` et `data/allergenes.json` ; toujours préciser période, échantillon et méthode.
-- **Procédures** : `skills/gluten-reference/`, `skills/gluten-check/`, `skills/resto-check/`. Les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
+- **Procédures** : `skills/gluten-reference/`, `skills/gluten-check/`, `skills/resto-check/`, `skills/gluten-trace-investigation/` et `skills/gluten-trace-escalation/`. Les deux derniers partagent le schéma `schemas/trace-investigation.schema.json`. Les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
 - **Contexte** : `WORLD_MODEL.md` et `knowledge/` (notes et hypothèses, pas des faits établis).
 - `export/`, `llms.txt` et `docs/` sont générés.
 
@@ -17,6 +17,7 @@ Ne charge que les fichiers utiles.
 - Question générale : suivre `skills/gluten-reference/SKILL.md`, partir des assertions et citer leurs identifiants.
 - Chiffre : utiliser l'observatoire et expliciter sa méthode, sa période et son échantillon.
 - Produit : suivre `skills/gluten-check/SKILL.md`.
+- Mention de précaution « peut contenir des traces » : suivre `skills/gluten-trace-investigation/SKILL.md`. Si des faits précis justifient une démarche, proposer `skills/gluten-trace-escalation/SKILL.md` ; ne jamais envoyer un signalement sans validation explicite.
 - Restaurant : suivre `skills/resto-check/SKILL.md`.
 
 ## Fiabilité et sécurité

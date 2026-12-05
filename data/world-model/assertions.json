@@ -711,5 +711,49 @@
       "etiquetage.allergenes.non-preemballe"
     ],
     "notes": "Année d'enquête seulement ; la date exacte n'est pas donnée. Aucun taux chiffré dans la source."
+  },
+  {
+    "id": "etiquetage.information-pratiques-loyales",
+    "domaine": "etiquetage",
+    "type": "regle",
+    "enonce": "Les informations sur les denrées alimentaires ne doivent pas induire en erreur sur leurs caractéristiques, notamment leur composition ou leur mode de fabrication.",
+    "juridiction": "UE",
+    "statut": "en_vigueur",
+    "valide_du": "2014-12-13",
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "ue-1169",
+        "localisation": "Article 7, paragraphe 1, points a et b",
+        "citation": "Les informations sur les denrées alimentaires n’induisent pas en erreur, notamment:"
+      }
+    ],
+    "verifie_le": "2026-12-05",
+    "liens": [
+      "etiquetage.information-volontaire.exigences"
+    ]
+  },
+  {
+    "id": "etiquetage.peut-contenir.dernier-recours",
+    "domaine": "etiquetage",
+    "type": "procedure",
+    "enonce": "Dans sa documentation sur les allergènes, la DGCCRF présente les mentions de précaution de type « peut contenir des traces » comme un dernier recours lorsque le risque de contamination fortuite ne peut pas être maîtrisé.",
+    "juridiction": "FR",
+    "statut": "constat",
+    "valide_du": null,
+    "valide_jusqu": null,
+    "sources": [
+      {
+        "source": "dgccrf-mentions-precautionnelles",
+        "localisation": "Section « Allergènes », page 47 du PDF",
+        "citation": "Un étiquetage du type « peut contenir des traces de… » ou « susceptible de contenir des… » ne constitue qu’un dernier recours dans le cas où il n’est pas possible de maîtriser le risque de contamination fortuite."
+      }
+    ],
+    "verifie_le": "2026-12-05",
+    "liens": [
+      "etiquetage.peut-contenir.habilitation",
+      "etiquetage.information-volontaire.exigences"
+    ],
+    "notes": "Référence administrative publiée dans un rapport hébergé par la DGCCRF, et non disposition autonome d'un règlement. Elle expose une doctrine de maîtrise du risque ; elle ne permet pas de conclure à une infraction pour un produit donné sans examiner les faits."
   }
 ]

@@ -27,10 +27,14 @@ export const SKILL_RESTO = "skills/resto-check/SKILL.md";
 export const urlSkillResto = `${SITE}/${SKILL_RESTO}`;
 export const SKILL_REFERENCE = "skills/gluten-reference/SKILL.md";
 export const urlSkillReference = `${SITE}/${SKILL_REFERENCE}`;
+export const SKILL_TRACE = "skills/gluten-trace-investigation/SKILL.md";
+export const urlSkillTrace = `${SITE}/${SKILL_TRACE}`;
+export const SKILL_ESCALATION = "skills/gluten-trace-escalation/SKILL.md";
+export const urlSkillEscalation = `${SITE}/${SKILL_ESCALATION}`;
 // Skills : source unique dans skills/, copies générées là où les agents les cherchent dans un dépôt cloné.
 //   .agents/skills/  Codex, OpenClaw, Hermes Agent (après « hermes skills trust »)
 //   .claude/skills/  Claude Code
-export const SKILLS = [SKILL_REFERENCE, SKILL, SKILL_RESTO];
+export const SKILLS = [SKILL_REFERENCE, SKILL, SKILL_RESTO, SKILL_TRACE, SKILL_ESCALATION];
 export const DOSSIERS_SKILLS = [".agents/skills", ".claude/skills"];
 export const copiesSkills = () => Object.fromEntries(SKILLS.flatMap((chemin) => DOSSIERS_SKILLS.map((dossier) => [chemin.replace(/^skills/, dossier), lireRacine(chemin)])));
 // Observatoire : relevé chaque mois par GitHub Actions, lu à sa source pour rester à jour.
@@ -196,6 +200,8 @@ export function llmsTxt(export_, table = chargerGlutenCheck(), grille = chargerR
     `- [Skill gluten-check](${urlSkill}): la même procédure au format Agent Skills (SKILL.md), pour Claude Code, Codex, OpenClaw, Hermes ou un projet de chat`,
     `- [gluten-check.json](${SITE}/gluten-check.json): table de décision complète, chaque règle avec l'énoncé et l'URL de ses assertions`,
     `- [Skill resto-check](${urlSkillResto}): évaluer un restaurant au format Agent Skills`,
+    `- [Skill gluten-trace-investigation](${urlSkillTrace}): enquêter sur une mention de précaution liée au gluten et documenter les réponses du fabricant`,
+    `- [Skill gluten-trace-escalation](${urlSkillEscalation}): évaluer et préparer un signalement factuel auprès de SignalConso / DGCCRF, sans envoi automatique`,
     `- [resto-check.json](${SITE}/resto-check.json): organismes de certification par pays, signaux de carte et d'avis, partie enfants, questions à poser`,
     "",
     "## Données",
@@ -288,6 +294,9 @@ export function site(export_, table = chargerGlutenCheck(), grille = chargerRest
     "docs/resto-check.json": `${JSON.stringify(restoCheck(grille, export_), null, 2)}\n`,
     [`docs/${SKILL_RESTO}`]: lireRacine(SKILL_RESTO),
     [`docs/${SKILL_REFERENCE}`]: lireRacine(SKILL_REFERENCE),
+    [`docs/${SKILL_TRACE}`]: lireRacine(SKILL_TRACE),
+    [`docs/${SKILL_ESCALATION}`]: lireRacine(SKILL_ESCALATION),
+    "docs/schemas/trace-investigation.schema.json": lireRacine("schemas/trace-investigation.schema.json"),
   };
   for (const assertion of export_.assertions) fichiers_[`docs/a/${assertion.id}.json`] = `${JSON.stringify(ficheAssertion(export_, assertion), null, 2)}\n`;
   return fichiers_;

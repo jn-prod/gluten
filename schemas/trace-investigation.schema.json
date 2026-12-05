@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jn-prod/gluten/schemas/trace-investigation.schema.json",
+  "title": "Dossier d'investigation d'une mention de précaution liée au gluten",
+  "description": "Dossier factuel versionné. Distingue déclarations, documents, faits vérifiés et inconnues. Ne constitue ni une évaluation sanitaire ni une décision juridique.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "product", "precautionary_label", "investigation", "assessment", "escalation", "observatory"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "product": {
+      "type": "object", "additionalProperties": false, "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "brand": { "type": ["string", "null"] },
+        "ean": { "type": ["string", "null"], "pattern": "^[0-9]{8,14}$" },
+        "variant": { "type": ["string", "null"] },
+        "country": { "type": ["string", "null"] },
+        "manufacturer": { "type": ["string", "null"] },
+        "site": { "type": ["string", "null"] },
+        "lot": { "type": ["string", "null"] }
+      }
+    },
+    "precautionary_label": {
+      "type": "object", "additionalProperties": false, "required": ["exact_text", "source"],
+      "properties": {
+        "exact_text": { "type": "string", "minLength": 1 },
+        "source": { "enum": ["product_packaging", "manufacturer_website", "retailer_website", "other"] },
+        "evidence_url": { "type": ["string", "null"], "format": "uri" },
+        "observed_at": { "type": ["string", "null"], "format": "date" }
+      }
+    },
+    "investigation": {
+      "type": "object", "additionalProperties": false, "required": ["manufacturer_contacted", "response_received", "evidence", "unanswered_questions"],
+      "properties": {
+        "manufacturer_contacted": { "type": "boolean" },
+        "contact_date": { "type": ["string", "null"], "format": "date" },
+        "response_received": { "type": "boolean" },
+        "response_date": { "type": ["string", "null"], "format": "date" },
+        "evidence": {
+          "type": "array", "items": {
+            "type": "object", "additionalProperties": false, "required": ["kind", "description", "source_type"],
+            "properties": {
+              "kind": { "enum": ["manufacturer_statement", "provided_document", "independent_verification", "unknown", "contradiction"] },
+              "description": { "type": "string", "minLength": 1 },
+              "source_type": { "enum": ["manufacturer", "public_source", "user_document", "authority", "other"] },
+              "url": { "type": ["string", "null"], "format": "uri" },
+              "date": { "type": ["string", "null"], "format": "date" },
+              "quote": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "unanswered_questions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "assessment": {
+      "type": "object", "additionalProperties": false, "required": ["status", "reasoning", "limitations"],
+      "properties": {
+        "status": { "enum": ["pending", "documented_risk", "plausible_risk", "insufficient_information", "potentially_misleading", "resolved"] },
+        "confidence": { "enum": ["low", "medium", "high", null] },
+        "reasoning": { "type": "array", "items": { "type": "string" } },
+        "limitations": { "type": "array", "items": { "type": "string" }
+        }
+      }
+    },
+    "escalation": {
+      "type": "object", "additionalProperties": false, "required": ["recommended", "status"],
+      "properties": {
+        "recommended": { "type": "boolean" },
+        "status": { "enum": ["not_assessed", "no_escalation", "ask_dgccrf", "signalconso_candidate", "other_authority", "submitted"] },
+        "platform": { "type": ["string", "null"] },
+        "submitted": { "type": "boolean" },
+        "reference": { "type": ["string", "null"] },
+        "user_approved": { "type": "boolean" }
+      }
+    },
+    "observatory": {
+      "type": "object", "additionalProperties": false, "required": ["publication_status", "public_evidence"],
+      "properties": {
+        "publication_status": { "enum": ["not_submitted", "pending_review", "approved", "rejected"] },
+        "public_evidence": { "type": "array", "items": { "type": "string", "format": "uri" } },
+        "consent_obtained": { "type": "boolean" }
+      }
+    }
+  }
+}
