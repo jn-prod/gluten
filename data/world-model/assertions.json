@@ -713,7 +713,7 @@
     "notes": "Année d'enquête seulement ; la date exacte n'est pas donnée. Aucun taux chiffré dans la source."
   },
   {
-    "id": "etiquetage.information-pratiques-loyales",
+    "id": "etiquetage.information.pratiques-loyales",
     "domaine": "etiquetage",
     "type": "regle",
     "enonce": "Les informations sur les denrées alimentaires ne doivent pas induire en erreur sur leurs caractéristiques, notamment leur composition ou leur mode de fabrication.",
