@@ -39,7 +39,7 @@ test("le dépôt est une référence : ni persona, ni playbooks éditoriaux, ni 
 test("AGENTS.md est la seule source d'instructions", () => {
   const agents = lire("AGENTS.md");
   for (const chemin of SKILLS) assert.ok(agents.includes(chemin), chemin);
-  assert.match(agents, /## Sécurité/);
+  assert.match(agents, /## Fiabilité et sécurité/);
   assert.equal(lire("CLAUDE.md").trim(), "@AGENTS.md");
   assert.ok(JSON.parse(lire(".gemini/settings.json")).context.fileName.includes("AGENTS.md"));
   assert.ok(existe("CONTRIBUTING.md"));
