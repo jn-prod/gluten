@@ -56,8 +56,8 @@ function verifierDonneesMetier(valeurs) {
   const observatoire = valeurs.get("data/observatoire.json");
   if (observatoire) {
     const { depuis, jusqu } = observatoire.periode ?? {};
-    if (!depuis || !jusqu || !/^\\d{4}-\\d{2}-\\d{2}$/.test(depuis) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(jusqu) || depuis > jusqu) {
-      erreurs.push("data/observatoire.json : période depuis/jusqu invalide");
+    const dateFormatValide = (date) => typeof date === "string" && date.length === 10 && date[4] === "-" && date[7] === "-" && !Number.isNaN(Date.parse(`${date}T00:00:00Z`)) && new Date(`${date}T00:00:00Z`).toISOString().startsWith(date);
+    if (!dateFormatValide(depuis) || !dateFormatValide(jusqu) || depuis > jusqu) erreurs.push("data/observatoire.json : période depuis/jusqu invalide");
     }
     if (!Array.isArray(observatoire.produits) || observatoire.produits.length === 0) erreurs.push("data/observatoire.json : produits doit être un tableau non vide");
     for (const [i, produit] of (observatoire.produits ?? []).entries()) {
@@ -107,7 +107,7 @@ export function comparerExports(attendus, fichiersActuels) {
 export function controlerDonnees(racine = RACINE) {
   const chemins = [...listerJson(join(racine, "data")), ...listerJson(join(racine, "docs"))];
   const fichiersJson = chemins.map((chemin) => ({
-    chemin: relative(racine, chemin).split("\\").join("/"),
+    chemin: relative(racine, chemin),
     contenu: readFileSync(chemin, "utf8"),
   }));
   const { erreurs: erreursJson, valeurs } = analyserJson(fichiersJson);
