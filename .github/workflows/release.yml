@@ -37,6 +37,7 @@ jobs:
         uses: changesets/action@v1
         with:
           version: pnpm dlx @changesets/cli@2.29.7 version
-          publish: node scripts/release/github-release.mjs
+          publish: pnpm dlx @changesets/cli@2.29.7 tag
+          createGithubReleases: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
