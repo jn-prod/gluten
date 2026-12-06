@@ -22,24 +22,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
+
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Installer les dépendances
+        run: pnpm install --frozen-lockfile
 
       - name: Régénérer les exports versionnés
-        run: npm run export
+        run: pnpm run export
 
       - name: Tester les scripts et l'architecture
         id: tests
-        run: npm test
+        run: pnpm test
 
       - name: Relever les prix
         if: ${{ github.event_name != 'pull_request' }}
-        run: node scripts/analytics/observatoire.mjs
+        run: pnpm run observatoire
 
       - name: Relever les allergènes
         if: ${{ success() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' }}
-        run: node scripts/analytics/observatoire-allergenes.mjs
+        run: pnpm run allergenes
 
       - name: Persister les données
         if: ${{ success() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' }}
