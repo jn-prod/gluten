@@ -19,22 +19,48 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
 
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Vérifier le Changeset de la pull request
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mapfile -t changesets < <(
+            git diff --diff-filter=A --name-only "$BASE_SHA...$HEAD_SHA" -- '.changeset/*.md' |
+              grep -v '^\.changeset/README\.md$' || true
+          )
+          if [ "${#changesets[@]}" -eq 0 ]; then
+            echo "::error::Chaque pull request doit ajouter un fichier .changeset/*.md. Pour un changement sans impact versionnable, ajoutez un Changeset vide."
+            exit 1
+          fi
+          printf 'Changeset(s) trouvé(s) :\n%s\n' "${changesets[@]}"
+
+      - name: Installer les dépendances
+        run: pnpm install --frozen-lockfile
 
       - name: Régénérer les exports versionnés
-        run: npm run export
+        run: pnpm run export
 
       - name: Tests unitaires et architecture
-        run: npm test
+        run: pnpm test
 
       - name: Vérifier que les exports sont à jour
-        run: npm run export -- --check
+        run: pnpm run export -- --check
 
       - name: Vérifier les documents et instructions
-        run: npm run check:documents
+        run: pnpm run check:documents
 
       - name: Vérifier la fraîcheur des assertions
-        run: npm run fraicheur
+        run: pnpm run fraicheur
