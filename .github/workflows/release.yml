@@ -34,7 +34,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Créer la Release PR ou publier la GitHub Release
-        uses: changesets/action@v1
+        uses: changesets/action@v2.1.2
         with:
           version: pnpm dlx @changesets/cli@2.29.7 version
           publish: pnpm dlx @changesets/cli@2.29.7 tag
