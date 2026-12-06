@@ -3,16 +3,18 @@ import { execFileSync } from 'node:child_process';
 
 const { version, name } = JSON.parse(readFileSync('package.json', 'utf8'));
 const changelog = readFileSync('CHANGELOG.md', 'utf8');
-const heading = new RegExp(`^## \\[?${version.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}\\]?(?:\\s|$)`, 'm');
-const lines = changelog.split('\\n');
-const start = lines.findIndex((line) => heading.test(line));
+const lines = changelog.split('\n');
+const start = lines.findIndex((line) => {
+  const match = line.match(/^##\s+(\S+)/);
+  return match?.[1].replace(/^\[|\]$/g, '') === version;
+});
 
 if (start === -1) {
   throw new Error(`Aucune entrée CHANGELOG.md trouvée pour la version ${version}.`);
 }
 
-const end = lines.findIndex((line, index) => index > start && /^##\\s/.test(line));
-const notes = lines.slice(start + 1, end === -1 ? undefined : end).join('\\n').trim();
+const end = lines.findIndex((line, index) => index > start && /^##\s/.test(line));
+const notes = lines.slice(start + 1, end === -1 ? undefined : end).join('\n').trim();
 
 if (!notes) {
   throw new Error(`L'entrée CHANGELOG.md de ${version} est vide.`);
