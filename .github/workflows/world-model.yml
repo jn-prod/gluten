@@ -1,7 +1,7 @@
 name: World model
 
 # Les tests du schéma, des ids, des liens internes et de l'export tournent dans
-# « Observatoire du surcoût » (npm test). Ce workflow surveille ce que le temps abîme :
+# « Observatoire du surcoût » (pnpm test). Ce workflow surveille ce que le temps abîme :
 # assertions à revérifier et sources qui ne répondent plus.
 
 on:
@@ -22,13 +22,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.27.0
+
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Installer les dépendances
+        run: pnpm install --frozen-lockfile
 
       - name: Assertions à revérifier
-        run: npm run fraicheur
+        run: pnpm run fraicheur
 
       - name: Sources injoignables (informatif)
         continue-on-error: true
-        run: npm run liens
+        run: pnpm run liens
