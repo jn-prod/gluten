@@ -2,6 +2,34 @@
 
 Gluten est un contexte de référence : chaque contribution doit pouvoir être vérifiée par quelqu'un d'autre, sans vous croire sur parole. Les propositions passent par une pull request.
 
+## Changeset obligatoire
+
+Chaque pull request doit ajouter au moins un fichier `.changeset/*.md`. Le contrôle CI vérifie que le fichier est ajouté dans la pull request courante : un Changeset présent dans la branche de base ne suffit pas.
+
+Créer un Changeset interactif :
+
+```bash
+pnpm dlx @changesets/cli@2.29.7
+```
+
+Pour une contribution sans impact sur la version ou le changelog (documentation, CI, maintenance interne), créer un Changeset vide :
+
+```bash
+pnpm dlx @changesets/cli@2.29.7 --empty
+```
+
+Un Changeset non vide doit choisir le niveau d'impact adapté (`patch`, `minor` ou `major`) et expliquer le changement en français. Exemple :
+
+```md
+---
+"gluten": patch
+---
+
+Corrige la validation des références de sources.
+```
+
+Après fusion sur `main`, l'action Changesets regroupe les changements en attente dans une Release PR. Cette PR met à jour `package.json` et `CHANGELOG.md`. Sa fusion déclenche la création d'un tag et d'une GitHub Release. Le dépôt ne publie aucun package npm.
+
 ## Ajouter une assertion
 
 1. **Trouver la source primaire** : texte officiel (EUR-Lex, Légifrance), administration, autorité sanitaire, organisme qui certifie, publication originale. Un article de presse ou une IA ne sont pas des sources primaires, mais peuvent mener à une.
@@ -17,23 +45,23 @@ Gluten est un contexte de référence : chaque contribution doit pouvoir être v
 4. **Régénérer et tester** :
 
    ```bash
-   npm run export
-   npm test
-   npm run fraicheur
+   pnpm run export
+   pnpm test
+   pnpm run fraicheur
    ```
 
-5. **Ouvrir la pull request** en indiquant, pour chaque assertion, l'URL de la source et la localisation de la citation.
+5. **Ouvrir la pull request** en indiquant, pour chaque assertion, l'URL de la source et la localisation de la citation. Ajouter le Changeset obligatoire décrit ci-dessus.
 
 Un domaine nouveau (remboursement, diagnostic, cantine…) s'ouvre en l'ajoutant à l'énumération `domaine` du schéma, avec au moins quelques assertions tenues. Mieux vaut un domaine petit et à jour qu'un domaine large et périmé.
 
 ## Revérifier une assertion
 
-Chaque type d'assertion a un délai de revue (`data/world-model/fraicheur.json`). Quand `npm run fraicheur` la signale, relire la source : si la citation est toujours là, mettre `verifie_le` à jour ; sinon, corriger l'énoncé et la citation, ou passer le `statut` à `abroge` avec `valide_jusqu`.
+Chaque type d'assertion a un délai de revue (`data/world-model/fraicheur.json`). Quand `pnpm run fraicheur` la signale, relire la source : si la citation est toujours là, mettre `verifie_le` à jour ; sinon, corriger l'énoncé et la citation, ou passer le `statut` à `abroge` avec `valide_jusqu`.
 
 ## Les procédures et l'observatoire
 
 - **Règles des procédures** (`data/gluten-check/`, `data/resto-check/`) : chaque règle s'appuie sur des assertions ou un organisme cité ; une règle de simple prudence est marquée comme telle. Les tests le vérifient.
-- **Skills** : modifier uniquement `skills/` ; `npm run export` copie les fichiers dans `.agents/skills/`, `.claude/skills/` et `docs/`. Les skills de traces partagent `schemas/trace-investigation.schema.json` ; ne jamais publier de données privées ou de correspondances non expurgées dans les données de l’observatoire.
+- **Skills** : modifier uniquement `skills/` ; `pnpm run export` copie les fichiers dans `.agents/skills/`, `.claude/skills/` et `docs/`. Les skills de traces partagent `schemas/trace-investigation.schema.json` ; ne jamais publier de données privées ou de correspondances non expurgées dans les données de l’observatoire.
 - **Observatoire** (`data/observatoire.json`, `data/allergenes.json`) : produit par les scripts de `scripts/analytics/` et GitHub Actions. Proposer un changement de méthode dans le script et ses tests, jamais une valeur modifiée à la main.
 
 ## Ce qui n'a pas sa place ici

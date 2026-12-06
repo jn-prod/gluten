@@ -55,14 +55,17 @@ Gluten est fait pour être repris. Forker le dépôt, changer le domaine dans `s
 
 ## Maintenance
 
-Aucune dépendance ; Node.js est versionné dans `.nvmrc`.
+Node.js 26 et pnpm 10 sont versionnés dans `.nvmrc` et `package.json`. Le lockfile pnpm est la référence pour les installations locales et CI.
 
 ```bash
-npm test           # schéma, ids, sources, fichiers générés à jour, architecture
-npm run export     # régénère export/, llms.txt, knowledge/etiquetage.md, docs/ et les copies de skills
-npm run fraicheur  # assertions à revérifier contre leur source
-npm run liens      # sources qui ne répondent plus (informatif)
+pnpm install --frozen-lockfile
+pnpm test           # schéma, ids, sources, fichiers générés à jour, architecture
+pnpm run export     # régénère export/, llms.txt, knowledge/etiquetage.md, docs/ et les copies de skills
+pnpm run fraicheur  # assertions à revérifier contre leur source
+pnpm run liens      # sources qui ne répondent plus (informatif)
 ```
+
+Chaque pull request doit ajouter un Changeset dans `.changeset/`, y compris les changements sans impact versionnable (Changeset vide). Après fusion sur `main`, Changesets ouvre ou met à jour une Release PR. La fusion de cette Release PR versionne le dépôt et son changelog ; GitHub Actions crée ensuite une GitHub Release et un tag. Aucun package npm n'est publié. Voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 GitHub Actions relève l'observatoire chaque mois ([observatoire.yml](.github/workflows/observatoire.yml)) et surveille la fraîcheur des assertions ([world-model.yml](.github/workflows/world-model.yml)). Les fichiers générés ne se modifient pas à la main.
 
