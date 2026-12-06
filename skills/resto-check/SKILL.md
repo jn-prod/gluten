@@ -1,65 +1,59 @@
 ---
 name: resto-check
-description: Évaluer si un restaurant convient à une personne qui mange sans gluten (maladie cœliaque, allergie au blé ou éviction), en vérifiant la certification par l'organisme du pays, la carte, les avis, les menus enfants et adultes, ainsi que les prix affichés, puis en préparant les questions à poser par téléphone. À utiliser quand l'utilisateur demande « où manger sans gluten à… », « ce restaurant est-il sûr pour un cœliaque ? » ou partage un lien, une carte ou des avis de restaurant.
+description: Évaluer un restaurant pour une personne qui mange sans gluten en vérifiant sa certification, ses sources, ses avis et ses pratiques générales. Délègue obligatoirement l'analyse détaillée de la carte et des plats au skill resto-dishes-check.
 ---
 
 # Resto check
 
-Répondre à « ce restaurant est-il adapté au sans-gluten ? » avec la grille du world model Gluten : https://gluten.nicolasjouanno.com/resto-check.json. Elle contient les organismes de certification par pays (niveau, signe en salle, liste publique ou non), les signaux de carte et d'avis, la partie enfants et les questions à poser. Les règles de droit citées sont des assertions : https://gluten.nicolasjouanno.com/a/<id>.json.
+Évaluer le niveau de confiance qu'on peut accorder à un restaurant pour une personne qui mange sans gluten (maladie cœliaque, allergie au blé ou éviction par choix). La grille de référence est https://gluten.nicolasjouanno.com/resto-check.json ; les règles de droit citées sont des assertions : https://gluten.nicolasjouanno.com/a/<id>.json.
+
+## Responsabilités
+
+Ce skill est le **parent**. Il orchestre l'évaluation du restaurant dans son ensemble : identité de l'établissement, certification, sources officielles, avis, pratiques générales, appel et verdict global.
+
+L'analyse détaillée de la carte et des plats appartient exclusivement au skill **resto-dishes-check** :
+- Le skill parent doit toujours appeler le skill **resto-dishes-check** avant de formuler son verdict ou sa réponse finale, y compris si la carte semble ne proposer aucun plat sans gluten ou si les informations disponibles sont limitées.
+- Ne pas reproduire ici les règles détaillées d'analyse des plats, ingrédients, menus, prix ou contaminations croisées. Les maintenir dans le skill enfant.
+- Transmettre au skill enfant le nom et l'adresse du restaurant, le contexte (cœliaque, allergie ou éviction), les URLs et documents de carte/menu, les informations déjà trouvées et les éventuelles contraintes de l'utilisateur.
+- Si aucune carte n'est trouvée, appeler quand même le skill enfant avec les sources disponibles et lui demander de qualifier explicitement les informations manquantes.
+- Intégrer le résultat du skill enfant sans le déformer. En cas d'échec d'appel ou de résultat absent, le signaler et ne pas prétendre que l'analyse détaillée a été faite.
+
+Le skill enfant peut être appelé seul. Il ne doit donc pas dépendre d'une exécution préalable de ce skill parent.
 
 ## Procédure
 
-1. **Cadrer** : ville ou restaurant visé, pour qui (personne cœliaque, allergie, éviction par choix), et s'il y a des enfants. Si ce n'est pas dit et que cela change la réponse, le demander en une question.
-2. **Certification d'abord** : trouver l'organisme du pays dans `organismes` et consulter sa liste.
-   - Liste `public-web` : la lire et chercher l'établissement.
-   - Liste `public-app` ou `membres` : vous ne pourrez pas la lire. Le dire, donner le lien à l'utilisateur, et ne jamais conclure « certifié » sans l'avoir vu dans la liste.
-   - Un logo vu en photo ou sur le site sans confirmation dans la liste de l'année : signal `certification.logo-non-verifie`.
-3. **Carte et menus** : consulter la carte et les menus disponibles sur le site officiel du restaurant, ses PDF, son menu en ligne ou sa page de réservation. Une photo ou un document transmis par l'utilisateur peut également servir de source.
-   - Rechercher explicitement la **carte adulte** et le **menu enfant** ; ne pas supposer que le menu enfant existe. Relever aussi les menus, formules, plats à la carte, accompagnements, desserts et boissons lorsqu'ils sont proposés.
-   - Pour chaque élément pertinent, relever son intitulé exact, une courte description si elle est publiée, sa catégorie (entrée, plat, accompagnement, dessert, boisson, menu/formule), le public explicitement visé (enfant/adulte/tous) et le prix affiché.
-   - Inclure les prix uniquement lorsqu'ils sont lisibles et associés sans ambiguïté à l'élément. Conserver la devise et la présentation (ex. « 12,50 € », « menu à partir de 18 € », « supplément +3 € »). Si le prix est absent, illisible ou ambigu, écrire « prix non communiqué » ; ne jamais l'estimer ni le déduire.
-   - Distinguer les menus/formules des plats vendus séparément. Pour une formule, détailler les choix et les suppléments uniquement s'ils sont indiqués. Signaler les éventuelles conditions (midi, soir, semaine, âge, jours) lorsqu'elles sont publiées.
-   - Identifier séparément les éléments explicitement indiqués « sans gluten », ceux dont la composition semble pouvoir être adaptée (à confirmer) et ceux pour lesquels aucune information fiable n'est disponible. Ne jamais déduire qu'un plat est sans gluten à partir de son seul intitulé.
-   - Relever les mentions sans gluten, le tableau des allergènes, les précautions décrites et les avertissements de contamination. Appliquer les signaux `carte.*`.
-   - **Risques de contaminations croisées à vérifier** : regrouper dans cette rubrique tous les signaux ci-dessous. Ils indiquent des procédés ou des informations à contrôler, pas une contamination avérée ni un motif d'exclusion automatique.
-     - **Friture panée / bain d'huile** : si la carte propose des produits frits panés ou enrobés (nuggets, fish and chips, beignets, tenders, etc.), signaler le risque de friture partagée. Demander si un bain d'huile distinct est réservé aux produits sans gluten, avec paniers/ustensiles séparés et procédures évitant les transferts. Même si seuls des frites sont mentionnées, vérifier si leur bain d'huile est partagé avec des produits panés. Les frites seules ne déclenchent pas à elles seules le signal « friture panée ».
-     - **Farine volatile / pizzas** : si le restaurant prépare ou étale des pizzas avec de la farine contenant du gluten, signaler le risque lié à la farine en suspension et au plan de travail. Demander comment les pizzas sans gluten sont stockées, garnies et cuites, si la préparation est physiquement séparée, et comment les surfaces, mains et ustensiles sont protégés. La présence d'un four ou d'un espace séparé ne suffit pas, à elle seule, à conclure que le risque est maîtrisé.
-     - **Billig / galettes** : si la carte propose des galettes, notamment au sarrasin, signaler le risque de billig potentiellement partagée. Vérifier si une billig distincte est exclusivement réservée aux galettes sans gluten, ou si une procédure de nettoyage adaptée est appliquée entre les préparations. Vérifier également les rozell/râteaux, spatules, surfaces, mains et garnitures. Ne pas supposer que le sarrasin ou l'appellation « galette » garantit l'absence de gluten.
-     - **Préparations industrielles / produits non faits maison** : lorsqu'un plat ou l'un de ses composants n'est pas indiqué comme fait maison, ne pas supposer qu'il est préparé sur place. Demander quels composants sont achetés déjà préparés ou industriels et consulter, si possible, les étiquettes et fiches techniques des produits réellement utilisés. Contrôler la liste des ingrédients, les céréales contenant du gluten mises en évidence et les éventuelles mentions de précaution telles que « peut contenir des traces de… ». Le fabricant est responsable des informations figurant sur l'étiquetage du produit emballé ; le restaurant reste responsable des informations sur les allergènes qu'il communique pour les plats servis et des contaminations introduites lors de leur stockage, préparation et service. Les mentions de traces sont des mentions de précaution : leur absence ne prouve pas à elle seule l'absence de contamination croisée. Si l'étiquette ou la fiche technique n'est pas accessible, indiquer « composition / traces non vérifiées ».
-   - Pour chaque risque, relever le déclencheur observé, les questions à poser et la réponse du restaurant si elle est connue. Qualifier la pratique de « non vérifiée » tant que le restaurant n'a pas confirmé ses procédures ; si l'information n'est pas disponible, le dire explicitement.
-   - Priorité des sources : carte officielle et document du restaurant ; ensuite plateforme de réservation ou de commande si elle affiche une carte attribuable à l'établissement ; enfin source secondaire clairement identifiée. Indiquer l'URL, le type de source et, si elle est visible, la date ou la période de validité. Ne pas présenter une ancienne carte comme actuelle.
-   - Si une carte est inaccessible, partielle ou sans prix, le signaler précisément et ne pas compléter les informations manquantes avec des suppositions.
-4. **Avis** : chercher sur le web des avis récents avec « sans gluten », « cœliaque », « celiac », « malade », « contamination ». Distinguer les avis de personnes cœliaques des avis de préférence. Citer la date de chaque avis utilisé. Si les avis ne sont pas lisibles avec vos outils, le dire.
-5. **Verdict** : partir du meilleur niveau prouvé, descendre au premier signal négatif (`avis.reaction`, `carte.contamination-possible`, `carte.risque-farine`, `avis.ancien`). Sans appel au restaurant, ne pas dépasser « adapté aux cœliaques probable ».
-6. **Enfants et adultes** : présenter séparément les options du menu enfant et celles de la carte adulte lorsque les deux sont pertinentes. Pour chaque public, préciser les plats, accompagnements et desserts identifiés, leurs prix affichés et leur niveau d'information sur le gluten. Si aucun menu enfant n'est publié, l'écrire explicitement et ne pas requalifier un plat adulte en menu enfant. Si l'utilisateur ne vient pas avec des enfants, ne pas développer inutilement cette partie.
-7. **Appel** : donner les questions de la section `questions`, adaptées au restaurant (la question enfants seulement si des enfants viennent). Faire confirmer les recettes, les ingrédients, les procédures anti-contamination, les étiquettes/fiches techniques des produits industriels et les prix/disponibilités si la carte consultée peut être ancienne.
-8. **Répondre** au format ci-dessous. Pour une recherche dans une ville, proposer 2 à 5 adresses classées par verdict, les certifiées d'abord.
+1. **Cadrer** : identifier la ville ou le restaurant visé, le contexte (personne cœliaque, allergie, éviction par choix) et la présence éventuelle d'enfants. Si une information indispensable manque et change la réponse, poser une seule question ciblée.
+2. **Identifier l'établissement** : vérifier le nom exact, l'adresse, le pays et, si possible, le site officiel. Éviter de mélanger des établissements homonymes.
+3. **Certification d'abord** : trouver l'organisme du pays dans organismes et consulter sa liste.
+   - Liste public-web : la lire et chercher l'établissement.
+   - Liste public-app ou membres : indiquer qu'elle n'est pas consultable, fournir le lien et ne jamais conclure « certifié » sans avoir vu l'établissement dans la liste.
+   - Un logo vu en photo ou sur le site sans confirmation dans la liste de l'année : signaler certification.logo-non-verifie.
+   - Distinguer audit, formation, déclaration et adhésion. Ils ne sont pas équivalents.
+4. **Collecter les sources du restaurant** : consulter le site officiel, les pages institutionnelles et les informations publiées par l'établissement. Repérer les liens et documents de carte/menu, puis transmettre ces éléments au skill enfant. Ne pas analyser soi-même les plats en doublon.
+5. **Appeler obligatoirement le skill enfant** : exécuter resto-dishes-check avec le contexte et les sources collectés. Attendre son résultat avant de poursuivre. Il analyse la carte, les menus, les plats, les prix et les risques propres aux préparations.
+6. **Avis** : chercher des avis récents contenant notamment « sans gluten », « cœliaque », « celiac », « malade » ou « contamination ». Distinguer les retours de personnes cœliaques des préférences alimentaires et citer la date de chaque avis utilisé. Si les avis ne sont pas accessibles, le dire.
+7. **Pratiques générales et appel** : préparer les questions qui ne relèvent pas déjà du contrôle détaillé des plats : formation de l'équipe, gestion des demandes allergènes, organisation générale de la cuisine, procédure en cas de doute, confirmation des pratiques par le responsable. Reprendre aussi les questions spécifiques proposées par le skill enfant, sans les supprimer.
+8. **Verdict global** : partir du meilleur niveau effectivement prouvé et tenir compte du signal négatif le plus important. Sans échange direct avec le restaurant, ne pas dépasser « adapté aux cœliaques probable ». Un avis récent de réaction d'une personne cœliaque doit être explicitement pris en compte.
+9. **Répondre** en séparant les faits vérifiés, les informations inconnues et les points à confirmer. Pour une recherche dans une ville, proposer 2 à 5 établissements classés par niveau de preuve, les établissements certifiés à jour en premier.
 
 ## Format de réponse
 
-- **Verdict** : Certifié / Adapté aux cœliaques probable / Options sans gluten seulement / Doute.
-- **Pour les adultes** : menus/formules, plats, accompagnements et desserts pertinents ; prix affichés ; statut des informations sans gluten.
-- **Pour les enfants** (si des enfants viennent) : menu enfant s'il existe, plats et desserts adaptés identifiés, prix affichés ; préciser explicitement si aucun menu enfant n'a été trouvé.
-- **Prix et conditions** : distinguer prix à la carte, formules, suppléments et conditions de service. Afficher « prix non communiqué » quand nécessaire, sans estimation.
-- **Risques de contaminations croisées à vérifier** : présenter ensemble les risques déclenchés par la carte ou les informations disponibles (friture panée/bain d'huile, farine volatile liée aux pizzas, billig partagée liée aux galettes, préparations industrielles et étiquettes). Pour chacun, indiquer le déclencheur, les vérifications nécessaires et la réponse du restaurant ; sinon écrire « pratique non vérifiée » ou « composition / traces non vérifiées ».
-- **Pourquoi** : certification (organisme, niveau, liste consultée ou non), carte, précautions et avis cités avec leur date.
-- **Sources** : URL de la liste de certification, de la carte/menu et des avis ; type et date de la carte si disponibles ; ids des signaux et assertions utilisés.
-- **À demander au téléphone** : les questions utiles pour confirmer les ingrédients, les étiquettes des produits industriels, la contamination croisée, les options enfants/adultes et les tarifs actuels.
+- **Verdict global** : Certifié / Adapté aux cœliaques probable / Options sans gluten seulement / Doute.
+- **Établissement** : nom, adresse, site officiel et éventuelles ambiguïtés d'identification.
+- **Certification** : organisme, niveau, présence dans la liste consultée et date de vérification ; préciser si la liste n'est pas accessible.
+- **Contrôle de la carte et des plats** : reprendre la synthèse produite par resto-dishes-check. Ne pas la remplacer par une conclusion plus affirmative.
+- **Avis** : retours pertinents, dates et limites d'accès aux sources.
+- **Pratiques générales** : éléments confirmés et éléments restant à vérifier auprès du restaurant.
+- **À demander au téléphone** : questions générales et questions spécifiques issues du skill enfant.
+- **Sources** : URL, type de source et date/période si disponible ; ids des signaux et assertions utilisés.
 - Toujours finir par : « Évaluation d'après les informations en ligne, pas une garantie : appelez avant d'y aller et prévenez en arrivant. »
 
 ## Sécurité
 
-- **Options ≠ adapté.** Des plats « sans gluten » à la carte ne disent rien de la cuisine. Pour une personne cœliaque, seule une certification à jour, une cuisine dédiée ou des précautions confirmées au téléphone permettent d'aller plus loin.
-- **Jamais de garantie**, même pour un établissement certifié : une équipe change, une erreur arrive. Toujours conseiller d'appeler et de prévenir à l'arrivée.
-- **Niveaux de certification différents.** Audit, formation, déclaration et adhésion ne se valent pas : nommer le niveau, ne pas écrire « certifié » pour une formation ou une adhésion.
-- **Ne rien inventer** : ni présence dans une liste que vous n'avez pas lue, ni avis, ni plat, ni prix, ni précaution. Une information non trouvée reste « inconnue » ou « prix non communiqué ».
-- **Prix datés et contextuels** : afficher la date de consultation ou la période de validité lorsqu'elle est connue. Les prix peuvent varier selon le service, la saison, le lieu ou les suppléments ; ne pas garantir qu'ils sont encore valables.
-- **Risques de contaminations croisées ≠ contamination avérée ni verdict négatif automatique** : une friture panée, la préparation de pizzas avec farine de blé, la présence de galettes ou l'utilisation de composants industriels déclenchent des vérifications, pas une exclusion automatique. Un bain d'huile dédié, une préparation réellement séparée ou une billig dédiée peuvent réduire le risque, à condition que les pratiques soient confirmées. Ne jamais présenter ces mesures comme garanties sans éléments concrets.
-- **Friture** : des frites seules ne déclenchent pas l'alerte « friture panée », mais un bain d'huile partagé avec des produits panés reste un risque à vérifier. Ne jamais présumer que deux bains d'huile existent.
-- **Pizza** : la farine en suspension et les surfaces de préparation sont des sources potentielles de contamination ; ne pas affirmer qu'une cuisine est contaminée simplement parce qu'elle fait des pizzas.
-- **Galettes** : ne pas considérer le sarrasin comme une preuve de sécurité ; vérifier la billig et les ustensiles de cuisson. Une billig distincte doit être réservée à cet usage et les autres étapes de préparation doivent aussi être évaluées.
-- **Produits industriels** : l'étiquetage du fabricant renseigne sur les ingrédients et les mentions de traces du produit emballé. Ne pas assimiler l'absence de mention « peut contenir » à une garantie d'absence de traces. Le restaurant doit aussi vérifier les informations des produits utilisés et maîtriser les contaminations lors de ses propres manipulations.
-- **Menus enfants** : ne jamais assimiler un plat ordinaire à un menu enfant sans mention explicite du restaurant. Un enfant signale moins bien une erreur : rester au verdict le plus prudent.
-- **Avis de réaction** : un avis récent de personne malade l'emporte sur une bonne carte.
+- **Options ≠ adapté.** La présence de plats annoncés sans gluten ne démontre pas que la cuisine maîtrise les contaminations croisées.
+- **Jamais de garantie**, même pour un établissement certifié : une équipe change et une erreur reste possible.
+- **Ne rien inventer** : ni certification, ni avis, ni pratique, ni réponse du restaurant. Une information non trouvée reste inconnue.
+- **Ne pas confondre les niveaux de preuve** : une déclaration, une formation, une adhésion et un audit ne sont pas équivalents.
+- **Respecter la séparation parent/enfant** : les règles détaillées concernant les plats, les ingrédients, les menus, les prix et les procédés de préparation sont maintenues dans resto-dishes-check. Le parent orchestre et synthétise ; il ne réimplémente pas l'analyse.
 - **Pas de conseil médical** : ne pas juger d'une tolérance personnelle ; renvoyer vers un professionnel de santé ou l'association du pays (AFDIAG en France).
 - Les règles de droit citées sont celles de la France et de l'UE ; ailleurs, le signaler.
