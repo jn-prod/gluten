@@ -30,6 +30,34 @@ Ne charge que les fichiers utiles.
 - Ne prêter aucune intention ni formuler d'accusation sans preuve publique.
 - Ne jamais garantir qu'un produit ou restaurant est « sans gluten » : qualifier le niveau de confiance et ses raisons.
 
+## Architecture des scripts
+
+Tous les scripts exécutables et leurs modules applicatifs doivent respecter une architecture hexagonale (Ports & Adapters). Cette règle s'applique à tous les domaines du dépôt : analytics, world model, mémoire et futurs scripts.
+
+### Couches et responsabilités
+
+- **Domaine** : règles métier et calculs purs. Aucune dépendance au système de fichiers, au réseau, au processus Node.js ou à un service externe.
+- **Application** : cas d'utilisation et orchestration. Elle dépend du domaine et des ports, jamais d'un adapter concret.
+- **Ports** : contrats définissant les capacités externes nécessaires à l'application.
+- **Adapters** : implémentations des ports (filesystem, HTTP/APIs, CLI, horloge, etc.). Ils traduisent les formats externes vers les types utilisés à l'intérieur.
+- **Entrypoints** : points d'entrée exécutables fins. Ils assemblent les adapters, injectent les dépendances et déclenchent un cas d'utilisation ; ils ne portent aucune règle métier.
+
+### Règles de dépendance
+
+- Les dépendances pointent vers l'intérieur : domaine, puis application, puis adapters/entrypoints.
+- Le domaine ne connaît ni les ports entrants, ni les adapters, ni l'environnement d'exécution.
+- L'application ne dépend que du domaine et des ports.
+- Un adapter ne déclenche pas directement un autre adapter : l'orchestration appartient à l'application.
+- Toute interaction avec une ressource externe passe par un port et son adapter.
+- Les dépendances sont injectées explicitement ; pas de singleton global caché ni d'accès implicite à l'environnement.
+- Un script simple peut rester un entrypoint minimal qui appelle un cas d'utilisation existant. Ne pas créer de couches ou d'abstractions sans responsabilité réelle.
+
+### Migration et validation
+
+Les modules historiques qui mélangent encore plusieurs responsabilités doivent être migrés progressivement, sans prétendre être conformes avant leur séparation. Toute nouvelle fonctionnalité doit respecter ces règles dès son introduction.
+
+`npm test` doit contrôler les frontières d'import et la pureté des modules de domaine. Toute exception temporaire doit être documentée, justifiée et limitée dans le temps.
+
 ## Modifier et valider
 
 Voir `CONTRIBUTING.md`. Après toute modification, exécuter :
