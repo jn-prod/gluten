@@ -1,20 +1,5 @@
 // Chargement et contrôle du world model : assertions atomiques et registre des sources.
-import { readFileSync } from "node:fs";
 import { valider } from "./schema.mjs";
-
-const racine = new URL("../../", import.meta.url);
-const lireJson = (chemin) => JSON.parse(readFileSync(new URL(chemin, racine), "utf8"));
-
-export function charger() {
-  return {
-    assertions: lireJson("data/world-model/assertions.json"),
-    sources: lireJson("data/world-model/sources.json"),
-    schemas: {
-      assertion: lireJson("schemas/assertion.schema.json"),
-      source: lireJson("schemas/source.schema.json"),
-    },
-  };
-}
 
 // Renvoie la liste des erreurs ; une base saine renvoie [].
 export function controler({ assertions, sources, schemas }) {

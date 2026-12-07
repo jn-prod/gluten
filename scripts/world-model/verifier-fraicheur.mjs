@@ -1,11 +1,10 @@
 // Liste les assertions à revérifier et échoue s'il y en a. Usage :
 //   node scripts/world-model/verifier-fraicheur.mjs [AAAA-MM-JJ]
-import { readFileSync } from "node:fs";
 import { perimees } from "./fraicheur.mjs";
-import { charger } from "./world-model.mjs";
+import { charger, lireJson } from "./adapters/filesystem.mjs";
 
 const jour = process.argv[2] ?? new Date().toISOString().slice(0, 10);
-const politique = JSON.parse(readFileSync(new URL("../../data/world-model/fraicheur.json", import.meta.url), "utf8"));
+const politique = lireJson("data/world-model/fraicheur.json");
 const aRevoir = perimees(charger().assertions, politique, jour);
 
 if (aRevoir.length === 0) {

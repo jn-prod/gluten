@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { delai, perimees, revoirAvant } from "./fraicheur.mjs";
-import { charger } from "./world-model.mjs";
+import { charger } from "./adapters/filesystem.mjs";
 
 const politique = JSON.parse(readFileSync(new URL("../../data/world-model/fraicheur.json", import.meta.url), "utf8"));
 const regle = { id: "etiquetage.test.regle", type: "regle", statut: "en_vigueur", verifie_le: "2026-01-01" };

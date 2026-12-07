@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { charger } from "./world-model.mjs";
+import { charger } from "./adapters/filesystem.mjs";
 
 const lire = (chemin) => readFileSync(new URL(`../../${chemin}`, import.meta.url), "utf8");
 const { assertions, sources } = charger();
