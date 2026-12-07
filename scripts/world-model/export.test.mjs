@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { exporter, fichiers, fluxRss } from "./export.mjs";
-import { charger } from "./world-model.mjs";
+import { charger } from "./adapters/filesystem.mjs";
 
 const base = charger();
 const lire = (chemin) => readFileSync(new URL(`../../${chemin}`, import.meta.url), "utf8");

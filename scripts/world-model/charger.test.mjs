@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { chargerWorldModel } from "./charger.mjs";
+import { chargerWorldModel } from "./application/charger.mjs";
 test("charge les ressources requises via le port injecté", () => {
   const lus = [];
   const donnees = {
