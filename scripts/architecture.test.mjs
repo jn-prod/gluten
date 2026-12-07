@@ -84,33 +84,33 @@ const ENTRYPOINTS = [
 test("le domaine ne dépend pas de l'infrastructure", () => {
   for (const chemin of MODULES_DOMAINE) {
     const source = lire(chemin);
-    assert.doesNotMatch(source, /^\\s*import\\s+.*from\\s*["'](?:node:|fs|path|https?:)/m, chemin);
-    assert.doesNotMatch(source, /\\bfetch\\s*\\(|\\bprocess\\.|\\bBun\\.|\\bDeno\\./, chemin);
-    assert.doesNotMatch(source, /\\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\\s*\\(/, chemin);
+    assert.doesNotMatch(source, /^\s*import\s+.*from\s*["'](?:node:|fs|path|https?:)/m, chemin);
+    assert.doesNotMatch(source, /\bfetch\s*\(|\bprocess\.|\bBun\.|\bDeno\./, chemin);
+    assert.doesNotMatch(source, /\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\s*\(/, chemin);
   }
 });
 
 test("l'application ne dépend que du domaine et des ports", () => {
   for (const chemin of MODULES_APPLICATION) {
     const source = lire(chemin);
-    assert.doesNotMatch(source, /^\\s*import\\s+.*from\\s*["'](?:node:|fs|path|https?:)/m, chemin);
-    assert.doesNotMatch(source, /\\bfetch\\s*\\(|\\bprocess\\.|\\bBun\\.|\\bDeno\\./, chemin);
-    assert.doesNotMatch(source, /\\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\\s*\\(/, chemin);
+    assert.doesNotMatch(source, /^\s*import\s+.*from\s*["'](?:node:|fs|path|https?:)/m, chemin);
+    assert.doesNotMatch(source, /\bfetch\s*\(|\bprocess\.|\bBun\.|\bDeno\./, chemin);
+    assert.doesNotMatch(source, /\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\s*\(/, chemin);
   }
 });
 
 test("les entrypoints assemblent les adapters sans implémenter les effets de bord", () => {
   for (const chemin of ENTRYPOINTS) {
     const source = lire(chemin);
-    assert.doesNotMatch(source, /^\\s*import\\s+.*from\\s*["']node:fs(?:\\/promises)?["']/m, chemin);
-    assert.doesNotMatch(source, /\\bfetch\\s*\\(/, chemin);
+    assert.doesNotMatch(source, /^\s*import\s+.*from\s*["']node:fs(?:\/promises)?["']/m, chemin);
+    assert.doesNotMatch(source, /\bfetch\s*\(/, chemin);
   }
 });
 
 test("les adapters HTTP injectent le client réseau et ne dépendent pas du domaine", () => {
   for (const chemin of ["scripts/analytics/openprices.mjs", "scripts/analytics/openfoodfacts.mjs"]) {
     const source = lire(chemin);
-    assert.equal(/from\\s*["'](?:\\.\\/|\\.\\.\\/)/.test(source), false, chemin);
-    assert.match(source, /\\bfetchImpl\\b/, chemin);
+    assert.equal(/from\s*["'](?:\.\/|\.\.\/)/.test(source), false, chemin);
+    assert.match(source, /\bfetchImpl\b/, chemin);
   }
 });
