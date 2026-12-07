@@ -5,7 +5,8 @@
 //   node scripts/world-model/export.mjs --check  échoue si les fichiers ne sont pas à jour
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { revoirAvant } from "./fraicheur.mjs";
-import { charger, controler } from "./world-model.mjs";
+import { charger } from "./adapters/filesystem.mjs";
+import { controler } from "./world-model.mjs";
 
 export const VERSION_FORMAT = "1.0";
 const BRUT = "https://raw.githubusercontent.com/jn-prod/gluten/main";

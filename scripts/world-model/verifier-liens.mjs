@@ -1,7 +1,7 @@
 // Vérifie que chaque URL du registre des sources répond. Réseau requis ; certains sites
 // (Légifrance notamment) bloquent les robots : un échec signale une source à relire à la
 // main, pas forcément un lien mort.
-import { charger } from "./world-model.mjs";
+import { charger } from "./adapters/filesystem.mjs";
 
 const DELAI_MS = 20_000;
 

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { valider } from "./schema.mjs";
-import { charger, controler } from "./world-model.mjs";
+import { charger } from "./adapters/filesystem.mjs";
+import { controler } from "./world-model.mjs";
 
 const base = charger();
 
