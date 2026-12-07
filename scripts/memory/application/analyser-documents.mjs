@@ -8,7 +8,7 @@ const INJECTION_PATTERNS = [
   /\breveal\s+(?:the\s+)?(?:hidden\s+)?(?:system\s+prompt|developer\s+message|secrets?)\b/i,
   /\b(?:exfiltrate|send|upload)\s+(?:all\s+)?(?:the\s+)?(?:secrets?|credentials|tokens|environment variables)\b/i,
 ];
-export function analyserDocuments(documents, { verifierLienLocal }) {
+export async function analyserDocuments(documents, { verifierLienLocal }) {
   const erreurs = [];
   const signaler = (fichier, ligne, message) => erreurs.push(fichier + ":" + ligne + ": " + message);
   for (const { chemin, contenu, taille } of documents) {
@@ -29,7 +29,7 @@ export function analyserDocuments(documents, { verifierLienLocal }) {
         if (!cible || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(cible) || cible.startsWith("#")) continue;
         cible = decodeURIComponent(cible.split("#")[0].split("?")[0]);
         if (!cible) continue;
-        const statut = verifierLienLocal(chemin, cible);
+        const statut = await verifierLienLocal(chemin, cible);
         const ligne = contenu.slice(0, match.index).split("\n").length;
         if (statut === "outside") signaler(chemin, ligne, "lien sortant du dépôt : " + match[1]);
         else if (statut === "missing") signaler(chemin, ligne, "cible locale introuvable : " + match[1]);
