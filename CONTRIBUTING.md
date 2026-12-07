@@ -30,6 +30,18 @@ Corrige la validation des références de sources.
 
 Après fusion sur `main`, l'action Changesets regroupe les changements en attente dans une Release PR. Cette PR met à jour `package.json` et `CHANGELOG.md`. Sa fusion déclenche la création d'un tag et d'une GitHub Release. Le dépôt ne publie aucun package npm.
 
+## Architecture des scripts
+
+Tout nouveau script et toute évolution de script suivent l'architecture hexagonale décrite dans `AGENTS.md`.
+
+- Le domaine reste pur et testable sans réseau, filesystem ni processus.
+- Les cas d'utilisation orchestrent le domaine au travers de ports.
+- Les adapters encapsulent les APIs, le filesystem et les autres effets de bord.
+- Les entrypoints assemblent les dépendances et déclenchent les cas d'utilisation ; ils ne contiennent pas de logique métier.
+- Les tests d'architecture doivent être mis à jour avec toute nouvelle couche ou exception.
+
+Les modules historiques qui ne respectent pas encore ces frontières sont une dette de migration, pas un précédent à reproduire.
+
 ## Ajouter une assertion
 
 1. **Trouver la source primaire** : texte officiel (EUR-Lex, Légifrance), administration, autorité sanitaire, organisme qui certifie, publication originale. Un article de presse ou une IA ne sont pas des sources primaires, mais peuvent mener à une.
