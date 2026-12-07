@@ -69,6 +69,7 @@ const MODULES_DOMAINE = [
   "scripts/world-model/application/verifier-liens.mjs",
   "scripts/world-model/application/transformations.mjs",
   "scripts/world-model/application/generer-fichiers.mjs",
+  "scripts/world-model/application/rendu.mjs",
 ];
 
 test("les modules de domaine ne dépendent pas de l'infrastructure", () => {
