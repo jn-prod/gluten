@@ -63,6 +63,8 @@ const MODULES_DOMAINE = [
   "scripts/world-model/schema.mjs",
   "scripts/world-model/world-model.mjs",
   "scripts/world-model/application/charger.mjs",
+  "scripts/analytics/application/relever-surcout.mjs",
+  "scripts/analytics/application/relever-allergenes.mjs",
 ];
 
 test("les modules de domaine ne dépendent pas de l'infrastructure", () => {
@@ -78,6 +80,13 @@ test("le cas d'utilisation de chargement ne dépend pas du filesystem", () => {
   const source = lire("scripts/world-model/application/charger.mjs");
   assert.doesNotMatch(source, /node:|readFile|process\\./);
   assert.match(source, /lireJson/);
+});
+
+test("les cas d'utilisation analytics restent indépendants de l'infrastructure", () => {
+  for (const chemin of ["scripts/analytics/application/relever-surcout.mjs", "scripts/analytics/application/relever-allergenes.mjs"]) {
+    const source = lire(chemin);
+    assert.doesNotMatch(source, /node:|fetch|process\\./);
+  }
 });
 
 test("les adapters HTTP restent isolés du domaine et des entrypoints", () => {
