@@ -3,35 +3,37 @@
 // Sortie déterministe (aucune horloge) : régénérer sans changement de données ne change rien.
 //   node scripts/world-model/export.mjs          écrit les fichiers
 //   node scripts/world-model/export.mjs --check  échoue si les fichiers ne sont pas à jour
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chargerPolitique, lireRacine, listerDocsA, ecrireFichier, supprimerFichier } from "./adapters/export-filesystem.mjs";
 import { charger } from "./adapters/filesystem.mjs";
-import { controler } from "./world-model.mjs";
-import { VERSION_FORMAT, DOMAINE, SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, controlerGlutenCheck, controlerRestoCheck, restoCheck, glutenCheck, exporter as exporterPur } from "./application/transformations.mjs";
-export { VERSION_FORMAT, DOMAINE, SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, controlerGlutenCheck, controlerRestoCheck, restoCheck, glutenCheck };
+
+import { VERSION_FORMAT, DOMAINE, SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION, controlerGlutenCheck, controlerRestoCheck, restoCheck, glutenCheck, exporter as exporterPur } from "./application/transformations.mjs";
+import { fichiers as genererFichiers, site as genererSite, copiesSkills as genererCopiesSkills, orphelins as calculerOrphelins } from "./application/generer-fichiers.mjs";
+export { VERSION_FORMAT, DOMAINE, SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION, controlerGlutenCheck, controlerRestoCheck, restoCheck, glutenCheck };
 
 const BRUT = "https://raw.githubusercontent.com/jn-prod/gluten/main";
 // Site publié depuis docs/ (GitHub Pages, branche main, dossier /docs), destiné aux agents, pas aux humains.
-const racine = new URL("../../", import.meta.url);
-const politique = JSON.parse(readFileSync(new URL("data/world-model/fraicheur.json", racine), "utf8"));
+const politique = chargerPolitique();
+export const chargerGlutenCheck = () => JSON.parse(lireRacine("data/gluten-check/regles.json"));
+export const chargerRestoCheck = () => ({ ...JSON.parse(lireRacine("data/resto-check/regles.json")), certifications: JSON.parse(lireRacine("data/resto-check/certifications.json")) });
+export const copiesSkills = () => genererCopiesSkills(lireRacine, SKILLS, DOSSIERS_SKILLS);
+export function site(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) { return genererSite(export_, table, grille, lireRacine); }
+export function fichiers(base = charger()) { return genererFichiers({ base, politique, table: chargerGlutenCheck(), grille: chargerRestoCheck(), lireTexte: lireRacine, skills: SKILLS, dossiers: DOSSIERS_SKILLS }); }
+export function orphelins(attendus) { return calculerOrphelins(attendus, listerDocsA()); }
 export const exporter = (base) => exporterPur(base, politique);
-const lireRacine = (chemin) => readFileSync(new URL(chemin, racine), "utf8");
 export const chargerGlutenCheck = () => JSON.parse(lireRacine("data/gluten-check/regles.json"));
 export const chargerRestoCheck = () => ({
   ...JSON.parse(lireRacine("data/resto-check/regles.json")),
   certifications: JSON.parse(lireRacine("data/resto-check/certifications.json")),
 });
-export const SKILL_REFERENCE = "skills/gluten-reference/SKILL.md";
 export const urlSkillReference = `${SITE}/${SKILL_REFERENCE}`;
-export const SKILL_TRACE = "skills/gluten-trace-investigation/SKILL.md";
 export const urlSkillTrace = `${SITE}/${SKILL_TRACE}`;
-export const SKILL_ESCALATION = "skills/gluten-trace-escalation/SKILL.md";
 export const urlSkillEscalation = `${SITE}/${SKILL_ESCALATION}`;
 // Skills : source unique dans skills/, copies générées là où les agents les cherchent dans un dépôt cloné.
 //   .agents/skills/  Codex, OpenClaw, Hermes Agent (après « hermes skills trust »)
 //   .claude/skills/  Claude Code
 export const SKILLS = [SKILL_REFERENCE, SKILL, SKILL_RESTO, SKILL_TRACE, SKILL_ESCALATION];
 export const DOSSIERS_SKILLS = [".agents/skills", ".claude/skills"];
-export const copiesSkills = () => Object.fromEntries(SKILLS.flatMap((chemin) => DOSSIERS_SKILLS.map((dossier) => [chemin.replace(/^skills/, dossier), lireRacine(chemin)])));
+
 // Observatoire : relevé chaque mois par GitHub Actions, lu à sa source pour rester à jour.
 export const OBSERVATOIRE = `${BRUT}/data/observatoire.json`;
 export const ALLERGENES = `${BRUT}/data/allergenes.json`;
@@ -189,28 +191,6 @@ export function ficheAssertion(export_, assertion) {
 }
 
 // Fichiers publiés dans docs/ : uniquement pour les agents.
-export function site(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) {
-  const llms = llmsTxt(export_, table, grille);
-  const fichiers_ = {
-    "docs/.nojekyll": "",
-    "docs/CNAME": `${DOMAINE}\n`,
-    "docs/llms.txt": llms,
-    "docs/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
-    "docs/assertions.xml": fluxRss(export_),
-    "docs/assertion.schema.json": lireRacine("schemas/assertion.schema.json"),
-    "docs/gluten-check.json": `${JSON.stringify(glutenCheck(table, export_), null, 2)}\n`,
-    [`docs/${SKILL}`]: lireRacine(SKILL),
-    "docs/resto-check.json": `${JSON.stringify(restoCheck(grille, export_), null, 2)}\n`,
-    [`docs/${SKILL_RESTO}`]: lireRacine(SKILL_RESTO),
-    [`docs/${SKILL_REFERENCE}`]: lireRacine(SKILL_REFERENCE),
-    [`docs/${SKILL_TRACE}`]: lireRacine(SKILL_TRACE),
-    [`docs/${SKILL_ESCALATION}`]: lireRacine(SKILL_ESCALATION),
-    "docs/schemas/trace-investigation.schema.json": lireRacine("schemas/trace-investigation.schema.json"),
-  };
-  for (const assertion of export_.assertions) fichiers_[`docs/a/${assertion.id}.json`] = `${JSON.stringify(ficheAssertion(export_, assertion), null, 2)}\n`;
-  return fichiers_;
-}
-
 const LIBELLES = { regle: "Règles", definition: "Définitions", procedure: "Dispositifs", statistique: "Chiffres", constat: "Constats" };
 
 // Page lisible par un humain, générée depuis les mêmes données que l'export.
@@ -245,50 +225,22 @@ export function pageHumaine(export_) {
   return lignes.join("\n");
 }
 
-export function fichiers(base = charger()) {
-  const erreurs = controler(base);
-  if (erreurs.length) throw new Error(`World model invalide :\n${erreurs.join("\n")}`);
-  const table = chargerGlutenCheck();
-  const erreursTable = controlerGlutenCheck(table, base.assertions);
-  if (erreursTable.length) throw new Error(`Table gluten check invalide :\n${erreursTable.join("\n")}`);
-  const grille = chargerRestoCheck();
-  const erreursGrille = controlerRestoCheck(grille, base.assertions);
-  if (erreursGrille.length) throw new Error(`Grille resto check invalide :\n${erreursGrille.join("\n")}`);
-  const export_ = exporter(base);
-  return {
-    "export/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
-    "export/assertions.xml": fluxRss(export_),
-    "llms.txt": llmsTxt(export_, table, grille),
-    "knowledge/etiquetage.md": pageHumaine(export_),
-    ...site(export_, table, grille),
-    ...copiesSkills(),
-  };
-}
-
 // Fichiers de docs/a/ qui ne correspondent plus à aucune assertion.
-export function orphelins(attendus) {
-  let presents = [];
-  try { presents = readdirSync(new URL("docs/a/", racine)).map((nom) => `docs/a/${nom}`); } catch {}
-  return presents.filter((chemin) => !(chemin in attendus));
-}
-
 if (import.meta.url === `file://${process.argv[1]}`) {
   const verifier = process.argv.includes("--check");
   let aJour = true;
   const attendus = fichiers();
   for (const chemin of orphelins(attendus)) {
     if (verifier) { aJour = false; console.error(`${chemin} ne correspond à aucune assertion : lancer npm run export.`); }
-    else { rmSync(new URL(chemin, racine)); console.log(`${chemin} supprimé.`); }
+    else { supprimerFichier(chemin); console.log(`${chemin} supprimé.`); }
   }
   for (const [chemin, contenu] of Object.entries(attendus)) {
-    const url = new URL(chemin, racine);
-    if (verifier) {
+        if (verifier) {
       let actuel = "";
-      try { actuel = readFileSync(url, "utf8"); } catch {}
+      try { actuel = lireRacine(chemin); } catch {}
       if (actuel !== contenu) { aJour = false; console.error(`${chemin} n'est pas à jour : lancer npm run export.`); }
     } else {
-      mkdirSync(new URL(".", url), { recursive: true });
-      writeFileSync(url, contenu);
+      ecrireFichier(chemin, contenu);
       console.log(`${chemin} écrit.`);
     }
   }

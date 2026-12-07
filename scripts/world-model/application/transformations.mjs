@@ -114,3 +114,7 @@ export function exporter({ assertions, sources }, politique) {
   };
 }
 
+
+export const SKILL_REFERENCE = "skills/gluten-reference/SKILL.md";
+export const SKILL_TRACE = "skills/gluten-trace-investigation/SKILL.md";
+export const SKILL_ESCALATION = "skills/gluten-trace-escalation/SKILL.md";
