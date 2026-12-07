@@ -5,7 +5,7 @@ test("le cas d'utilisation injecte le client, l'attente et l'horloge", async () 
   let appels = 0;
   let pauses = 0;
   const releve = await releverAllergenes({
-    compterEnFrance: async () => { appels++; return 0; },
+    compterEnFrance: async () => { appels++; return appels === 1 ? 100 : 0; },
     attendre: async () => { pauses++; },
     maintenant: () => "2026-12-01T00:00:00.000Z",
   });
