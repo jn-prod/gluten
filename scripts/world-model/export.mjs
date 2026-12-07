@@ -36,19 +36,6 @@ export const DOSSIERS_SKILLS = [".agents/skills", ".claude/skills"];
 export const OBSERVATOIRE = `${BRUT}/data/observatoire.json`;
 export const ALLERGENES = `${BRUT}/data/allergenes.json`;
 
-// Contrôle de la table gluten check : ids uniques, verdicts connus, assertions existantes.
-
-
-// Contrôle de la grille resto check : ids uniques, effets connus, fondements existants (assertion, organisme ou pratique signalée).
-
-
-// Grille publiée : les assertions citées embarquent énoncé et URL.
-
-
-// Table publiée : chaque règle embarque l'énoncé et l'URL de ses assertions, pour qu'un client qui ne lit qu'une URL puisse citer.
-
-
-
 
 const VERDICT_COURT = { contient: "contient", doute: "doute", "probable-sans-gluten": "probable sans gluten" };
 
