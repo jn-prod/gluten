@@ -4,28 +4,22 @@
 //   node scripts/world-model/export.mjs          écrit les fichiers
 //   node scripts/world-model/export.mjs --check  échoue si les fichiers ne sont pas à jour
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { revoirAvant } from "./fraicheur.mjs";
 import { charger } from "./adapters/filesystem.mjs";
 import { controler } from "./world-model.mjs";
+import { VERSION_FORMAT, DOMAINE, SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, controlerGlutenCheck, controlerRestoCheck, restoCheck, glutenCheck, exporter as exporterPur } from "./application/transformations.mjs";
+export { VERSION_FORMAT, DOMAINE, SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, controlerGlutenCheck, controlerRestoCheck, restoCheck, glutenCheck };
 
-export const VERSION_FORMAT = "1.0";
 const BRUT = "https://raw.githubusercontent.com/jn-prod/gluten/main";
 // Site publié depuis docs/ (GitHub Pages, branche main, dossier /docs), destiné aux agents, pas aux humains.
-export const DOMAINE = "gluten.nicolasjouanno.com";
-export const SITE = `https://${DOMAINE}`;
-export const urlAssertion = (id) => `${SITE}/a/${id}.json`;
 const racine = new URL("../../", import.meta.url);
 const politique = JSON.parse(readFileSync(new URL("data/world-model/fraicheur.json", racine), "utf8"));
+export const exporter = (base) => exporterPur(base, politique);
 const lireRacine = (chemin) => readFileSync(new URL(chemin, racine), "utf8");
 export const chargerGlutenCheck = () => JSON.parse(lireRacine("data/gluten-check/regles.json"));
-export const SKILL = "skills/gluten-check/SKILL.md";
-export const urlSkill = `${SITE}/${SKILL}`;
 export const chargerRestoCheck = () => ({
   ...JSON.parse(lireRacine("data/resto-check/regles.json")),
   certifications: JSON.parse(lireRacine("data/resto-check/certifications.json")),
 });
-export const SKILL_RESTO = "skills/resto-check/SKILL.md";
-export const urlSkillResto = `${SITE}/${SKILL_RESTO}`;
 export const SKILL_REFERENCE = "skills/gluten-reference/SKILL.md";
 export const urlSkillReference = `${SITE}/${SKILL_REFERENCE}`;
 export const SKILL_TRACE = "skills/gluten-trace-investigation/SKILL.md";
@@ -43,104 +37,18 @@ export const OBSERVATOIRE = `${BRUT}/data/observatoire.json`;
 export const ALLERGENES = `${BRUT}/data/allergenes.json`;
 
 // Contrôle de la table gluten check : ids uniques, verdicts connus, assertions existantes.
-export function controlerGlutenCheck(table, assertions) {
-  const erreurs = [];
-  const connues = new Set(assertions.map(({ id }) => id));
-  const ids = new Set();
-  for (const regle of table.regles) {
-    if (ids.has(regle.id)) erreurs.push(`gluten-check ${regle.id} : id en double`);
-    ids.add(regle.id);
-    if (!(regle.verdict in table.verdicts)) erreurs.push(`gluten-check ${regle.id} : verdict inconnu ${regle.verdict}`);
-    if (!regle.termes?.length || !regle.explication) erreurs.push(`gluten-check ${regle.id} : termes et explication requis`);
-    if (!regle.assertions?.length) erreurs.push(`gluten-check ${regle.id} : au moins une assertion requise`);
-    for (const id of regle.assertions ?? []) if (!connues.has(id)) erreurs.push(`gluten-check ${regle.id} : assertion inconnue ${id}`);
-  }
-  return erreurs;
-}
+
 
 // Contrôle de la grille resto check : ids uniques, effets connus, fondements existants (assertion, organisme ou pratique signalée).
-export function controlerRestoCheck(grille, assertions) {
-  const erreurs = [];
-  const connues = new Set(assertions.map(({ id }) => id));
-  const { organismes, niveaux, acces } = grille.certifications;
-  const orgIds = new Set();
-  for (const o of organismes) {
-    if (orgIds.has(o.id)) erreurs.push(`resto-check ${o.id} : organisme en double`);
-    orgIds.add(o.id);
-    if (o.niveau !== null && !(o.niveau in niveaux)) erreurs.push(`resto-check ${o.id} : niveau inconnu ${o.niveau}`);
-    if (!(o.liste?.acces in acces)) erreurs.push(`resto-check ${o.id} : accès inconnu ${o.liste?.acces}`);
-    if (!/^https:\/\//.test(o.liste?.url ?? "")) erreurs.push(`resto-check ${o.id} : URL de liste requise`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(o.verifie_le ?? "")) erreurs.push(`resto-check ${o.id} : verifie_le requis`);
-    if (!o.citations.length && !o.notes?.includes("Non vérifié") && o.niveau !== null) erreurs.push(`resto-check ${o.id} : citation ou mention « Non vérifié » requise`);
-    for (const c of o.citations) if (!/^https:\/\//.test(c.url) || c.citation.length < 10) erreurs.push(`resto-check ${o.id} : citation incomplète`);
-  }
-  const effets = new Set([...Object.keys(grille.verdicts), "monte", "aucun"]);
-  const ids = new Set();
-  const verifierFondement = (id, fondement) => {
-    const { assertions: as = [], certifications: cs = [], pratique = false } = fondement ?? {};
-    if (!as.length && !cs.length && !pratique) erreurs.push(`resto-check ${id} : fondement requis`);
-    for (const a of as) if (!connues.has(a)) erreurs.push(`resto-check ${id} : assertion inconnue ${a}`);
-    for (const c of cs) if (!orgIds.has(c)) erreurs.push(`resto-check ${id} : organisme inconnu ${c}`);
-  };
-  for (const signal of grille.signaux) {
-    if (ids.has(signal.id)) erreurs.push(`resto-check ${signal.id} : id en double`);
-    ids.add(signal.id);
-    if (!effets.has(signal.effet)) erreurs.push(`resto-check ${signal.id} : effet inconnu ${signal.effet}`);
-    if (!signal.termes?.length || !signal.explication) erreurs.push(`resto-check ${signal.id} : termes et explication requis`);
-    verifierFondement(signal.id, signal.fondement);
-  }
-  verifierFondement("enfants", grille.enfants?.fondement);
-  for (const q of grille.questions) for (const a of q.assertions ?? []) if (!connues.has(a)) erreurs.push(`resto-check ${q.id} : assertion inconnue ${a}`);
-  return erreurs;
-}
+
 
 // Grille publiée : les assertions citées embarquent énoncé et URL.
-export function restoCheck(grille, export_) {
-  const parId = Object.fromEntries(export_.assertions.map((assertion) => [assertion.id, assertion]));
-  const resoudre = (ids = []) => ids.map((id) => ({ id, url: urlAssertion(id), enonce: parId[id].enonce, revoir_avant: parId[id].revoir_avant }));
-  return {
-    format: export_.format,
-    url: `${SITE}/resto-check.json`,
-    skill: urlSkillResto,
-    licence: export_.licence,
-    ...grille,
-    signaux: grille.signaux.map((signal) => ({ ...signal, fondement: { ...signal.fondement, assertions: resoudre(signal.fondement.assertions) } })),
-    questions: grille.questions.map((q) => (q.assertions ? { ...q, assertions: resoudre(q.assertions) } : q)),
-  };
-}
+
 
 // Table publiée : chaque règle embarque l'énoncé et l'URL de ses assertions, pour qu'un client qui ne lit qu'une URL puisse citer.
-export function glutenCheck(table, export_) {
-  const parId = Object.fromEntries(export_.assertions.map((assertion) => [assertion.id, assertion]));
-  return {
-    format: export_.format,
-    url: `${SITE}/gluten-check.json`,
-    skill: urlSkill,
-    licence: export_.licence,
-    derniere_verification: export_.derniere_verification,
-    ...table,
-    regles: table.regles.map((regle) => ({
-      ...regle,
-      assertions: regle.assertions.map((id) => ({ id, url: urlAssertion(id), enonce: parId[id].enonce, revoir_avant: parId[id].revoir_avant })),
-    })),
-  };
-}
 
-export function exporter({ assertions, sources }) {
-  const triees = [...assertions].sort((a, b) => a.id.localeCompare(b.id));
-  return {
-    format: VERSION_FORMAT,
-    description: "World model du sans-gluten en France : assertions atomiques, sourcées et datées. Champs documentés dans schemas/assertion.schema.json.",
-    licence: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
-    domaines: [...new Set(triees.map(({ domaine }) => domaine))],
-    derniere_verification: triees.map(({ verifie_le }) => verifie_le).sort().at(-1),
-    assertions: triees.map((assertion) => ({
-      ...assertion,
-      revoir_avant: revoirAvant(assertion, politique),
-      sources: assertion.sources.map((citee) => ({ ...citee, ...sources[citee.source] })),
-    })),
-  };
-}
+
+
 
 const VERDICT_COURT = { contient: "contient", doute: "doute", "probable-sans-gluten": "probable sans gluten" };
 
