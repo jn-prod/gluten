@@ -54,57 +54,63 @@ test("les skills sont copiés tels quels là où les agents les cherchent", () =
 });
 
 
-// Architecture hexagonale : les modules identifiés comme domaine restent purs.
-// Cette liste explicite évite qu'une dépendance d'infrastructure s'y glisse.
+// Les couches intérieures ne dépendent pas des APIs et du runtime.
 const MODULES_DOMAINE = [
   "scripts/analytics/allergenes.mjs",
   "scripts/analytics/surcout.mjs",
   "scripts/world-model/fraicheur.mjs",
   "scripts/world-model/schema.mjs",
   "scripts/world-model/world-model.mjs",
-  "scripts/world-model/application/charger.mjs",
+];
+const MODULES_APPLICATION = [
   "scripts/analytics/application/relever-surcout.mjs",
   "scripts/analytics/application/relever-allergenes.mjs",
-  "scripts/memory/application/analyser-documents.mjs",
+  "scripts/world-model/application/charger.mjs",
   "scripts/world-model/application/verifier-liens.mjs",
   "scripts/world-model/application/transformations.mjs",
   "scripts/world-model/application/generer-fichiers.mjs",
   "scripts/world-model/application/rendu.mjs",
+  "scripts/memory/application/analyser-documents.mjs",
+];
+const ENTRYPOINTS = [
+  "scripts/analytics/observatoire.mjs",
+  "scripts/analytics/observatoire-allergenes.mjs",
+  "scripts/world-model/export.mjs",
+  "scripts/world-model/verifier-fraicheur.mjs",
+  "scripts/world-model/verifier-liens.mjs",
+  "scripts/memory/check.mjs",
 ];
 
-test("les modules de domaine ne dépendent pas de l'infrastructure", () => {
+test("le domaine ne dépend pas de l'infrastructure", () => {
   for (const chemin of MODULES_DOMAINE) {
     const source = lire(chemin);
-    assert.doesNotMatch(source, /^\s*import\s+.*from\s*["'](?:node:|fs|path|https?:)/m, chemin);
-    assert.doesNotMatch(source, /\bfetch\s*\(|\bprocess\.|\bBun\.|\bDeno\./, chemin);
-    assert.doesNotMatch(source, /\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\s*\(/, chemin);
+    assert.doesNotMatch(source, /^\\s*import\\s+.*from\\s*["'](?:node:|fs|path|https?:)/m, chemin);
+    assert.doesNotMatch(source, /\\bfetch\\s*\\(|\\bprocess\\.|\\bBun\\.|\\bDeno\\./, chemin);
+    assert.doesNotMatch(source, /\\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\\s*\\(/, chemin);
   }
 });
 
-test("le cas d'utilisation de chargement ne dépend pas du filesystem", () => {
-  const source = lire("scripts/world-model/application/charger.mjs");
-  assert.doesNotMatch(source, /node:|readFile|process\\./);
-  assert.match(source, /lireJson/);
-});
-
-test("les cas d'utilisation restent indépendants de l'infrastructure", () => {
-  for (const chemin of ["scripts/analytics/application/relever-surcout.mjs", "scripts/analytics/application/relever-allergenes.mjs", "scripts/memory/application/analyser-documents.mjs"]) {
+test("l'application ne dépend que du domaine et des ports", () => {
+  for (const chemin of MODULES_APPLICATION) {
     const source = lire(chemin);
-    assert.doesNotMatch(source, /node:|fetch|process/);
+    assert.doesNotMatch(source, /^\\s*import\\s+.*from\\s*["'](?:node:|fs|path|https?:)/m, chemin);
+    assert.doesNotMatch(source, /\\bfetch\\s*\\(|\\bprocess\\.|\\bBun\\.|\\bDeno\\./, chemin);
+    assert.doesNotMatch(source, /\\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\\s*\\(/, chemin);
   }
 });
 
-test("les cas d'utilisation analytics restent indépendants de l'infrastructure", () => {
-  for (const chemin of ["scripts/analytics/application/relever-surcout.mjs", "scripts/analytics/application/relever-allergenes.mjs"]) {
+test("les entrypoints assemblent les adapters sans implémenter les effets de bord", () => {
+  for (const chemin of ENTRYPOINTS) {
     const source = lire(chemin);
-    assert.doesNotMatch(source, /node:|fetch|process\\./);
+    assert.doesNotMatch(source, /^\\s*import\\s+.*from\\s*["']node:fs(?:\\/promises)?["']/m, chemin);
+    assert.doesNotMatch(source, /\\bfetch\\s*\\(/, chemin);
   }
 });
 
-test("les adapters HTTP restent isolés du domaine et des entrypoints", () => {
+test("les adapters HTTP injectent le client réseau et ne dépendent pas du domaine", () => {
   for (const chemin of ["scripts/analytics/openprices.mjs", "scripts/analytics/openfoodfacts.mjs"]) {
     const source = lire(chemin);
-    assert.equal(/from\s*["'](?:\.\/|\.\.\/)/.test(source), false, chemin);
-    assert.match(source, /\bfetchImpl\b/, chemin);
+    assert.equal(/from\\s*["'](?:\\.\\/|\\.\\.\\/)/.test(source), false, chemin);
+    assert.match(source, /\\bfetchImpl\\b/, chemin);
   }
 });
