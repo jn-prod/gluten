@@ -1,10 +1,10 @@
 import { controler } from "../world-model.mjs";
-import { controlerGlutenCheck, controlerRestoCheck, exporter, glutenCheck, llmsTxt, restoCheck, fluxRss, SITE, DOMAINE, SKILL, SKILL_RESTO, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION } from "./transformations.mjs";
+import { controlerGlutenCheck, controlerRestoCheck, exporter, glutenCheck, restoCheck, DOMAINE, SKILL, SKILL_RESTO, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION } from "./transformations.mjs";
 export function copiesSkills(lireTexte, skills, dossiers) {
   return Object.fromEntries(skills.flatMap((chemin) => dossiers.map((dossier) => [chemin.replace(/^skills/, dossier), lireTexte(chemin)])));
 }
 
-export function site(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) {
+export function site(export_, table, grille, lireTexte, { llmsTxt, fluxRss, ficheAssertion }) {
   const llms = llmsTxt(export_, table, grille);
   const fichiers_ = {
     "docs/.nojekyll": "",
@@ -26,7 +26,7 @@ export function site(export_, table = chargerGlutenCheck(), grille = chargerRest
   return fichiers_;
 }
 
-export function fichiers({ base, politique, table, grille, lireTexte, skills, dossiers }) {
+export function fichiers({ base, politique, table, grille, lireTexte, skills, dossiers, llmsTxt, fluxRss, ficheAssertion, pageHumaine }) {
   const erreurs = controler(base);
   if (erreurs.length) throw new Error(`World model invalide :\n${erreurs.join("\n")}`);
   const erreursTable = controlerGlutenCheck(table, base.assertions);
@@ -39,7 +39,7 @@ export function fichiers({ base, politique, table, grille, lireTexte, skills, do
     "export/assertions.xml": fluxRss(export_),
     "llms.txt": llmsTxt(export_, table, grille),
     "knowledge/etiquetage.md": pageHumaine(export_),
-    ...site(export_, table, grille, lireTexte),
+    ...site(export_, table, grille, lireTexte, { llmsTxt, fluxRss, ficheAssertion }),
     ...copiesSkills(lireTexte, skills, dossiers),
   };
 }

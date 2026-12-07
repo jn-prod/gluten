@@ -13,11 +13,9 @@ export { VERSION_FORMAT, DOMAINE, SITE, urlAssertion, SKILL, urlSkill, SKILL_RES
 const BRUT = "https://raw.githubusercontent.com/jn-prod/gluten/main";
 // Site publié depuis docs/ (GitHub Pages, branche main, dossier /docs), destiné aux agents, pas aux humains.
 const politique = chargerPolitique();
-export const chargerGlutenCheck = () => JSON.parse(lireRacine("data/gluten-check/regles.json"));
-export const chargerRestoCheck = () => ({ ...JSON.parse(lireRacine("data/resto-check/regles.json")), certifications: JSON.parse(lireRacine("data/resto-check/certifications.json")) });
 export const copiesSkills = () => genererCopiesSkills(lireRacine, SKILLS, DOSSIERS_SKILLS);
-export function site(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) { return genererSite(export_, table, grille, lireRacine); }
-export function fichiers(base = charger()) { return genererFichiers({ base, politique, table: chargerGlutenCheck(), grille: chargerRestoCheck(), lireTexte: lireRacine, skills: SKILLS, dossiers: DOSSIERS_SKILLS }); }
+export function site(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) { return genererSite(export_, table, grille, lireRacine, { llmsTxt, fluxRss, ficheAssertion }); }
+export function fichiers(base = charger()) { return genererFichiers({ base, politique, table: chargerGlutenCheck(), grille: chargerRestoCheck(), lireTexte: lireRacine, skills: SKILLS, dossiers: DOSSIERS_SKILLS, llmsTxt, fluxRss, ficheAssertion, pageHumaine }); }
 export function orphelins(attendus) { return calculerOrphelins(attendus, listerDocsA()); }
 export const exporter = (base) => exporterPur(base, politique);
 export const chargerGlutenCheck = () => JSON.parse(lireRacine("data/gluten-check/regles.json"));
