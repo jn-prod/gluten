@@ -66,16 +66,16 @@ const MODULES_DOMAINE = [
 test("les modules de domaine ne dépendent pas de l'infrastructure", () => {
   for (const chemin of MODULES_DOMAINE) {
     const source = lire(chemin);
-    assert.doesNotMatch(source, /^\\s*import\\s+.*from\\s*["'](?:node:|fs|path|https?:)/m, chemin);
-    assert.doesNotMatch(source, /\\b(?:fetch|process\\.|Bun\\.|Deno\\.)\\b/, chemin);
-    assert.doesNotMatch(source, /\\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\\s*\\(/, chemin);
+    assert.doesNotMatch(source, /^\s*import\s+.*from\s*["'](?:node:|fs|path|https?:)/m, chemin);
+    assert.doesNotMatch(source, /\b(?:fetch|process\\.|Bun\\.|Deno\\.)\b/, chemin);
+    assert.doesNotMatch(source, /\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\s*\(/, chemin);
   }
 });
 
 test("les adapters HTTP restent isolés du domaine et des entrypoints", () => {
   for (const chemin of ["scripts/analytics/openprices.mjs", "scripts/analytics/openfoodfacts.mjs"]) {
     const source = lire(chemin);
-    assert.doesNotMatch(source, /^\\s*import\\s+.*from\\s*["']\\.\\//m, chemin);
-    assert.match(source, /\\bfetchImpl\\b/, chemin);
+    assert.doesNotMatch(source, /^\s*import\s+.*from\s*["']\\.\\//m, chemin);
+    assert.match(source, /\bfetchImpl\b/, chemin);
   }
 });
