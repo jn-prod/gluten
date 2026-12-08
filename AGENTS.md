@@ -38,6 +38,15 @@ Le skill `resto-check` dépend obligatoirement de `skills/resto-dishes-check/SKI
 - Ne prêter aucune intention ni formuler d'accusation sans preuve publique.
 - Ne jamais garantir qu'un produit ou restaurant est « sans gluten » : qualifier le niveau de confiance et ses raisons.
 
+## Suivi du travail
+
+- GitHub Issues est l'unique suivi persistant du travail appartenant à ce dépôt.
+- Ne pas ajouter de fichiers TODO, PLAN, listes de tâches ou backlog.
+- Les plans d'exécution restent éphémères ; ne pas les enregistrer dans les fichiers, les données, les notes de connaissance, les skills ou les exports générés.
+- Avant de créer une issue, consulter les formulaires de `.github/ISSUE_TEMPLATE/`, les labels et les consignes de contribution, puis rechercher les doublons.
+- Utiliser le formulaire correspondant (bug, proposition ou correction de données) et les labels existants.
+- Une issue est créée dans le dépôt qui possède le travail. Ne pas recopier ici le backlog d'un autre dépôt.
+
 ## Architecture des scripts
 
 Tous les scripts exécutables et leurs modules applicatifs doivent respecter une architecture hexagonale (Ports & Adapters). Cette règle s'applique à tous les domaines du dépôt : analytics, world model, mémoire et futurs scripts.

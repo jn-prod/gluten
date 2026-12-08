@@ -4,6 +4,12 @@ Consultez aussi [GOVERNANCE.md](GOVERNANCE.md) pour le modèle de décision et [
 
 Gluten est un contexte de référence : chaque contribution doit pouvoir être vérifiée par quelqu'un d'autre, sans vous croire sur parole. Les propositions passent par une pull request.
 
+## Suivi du travail
+
+GitHub Issues est la source de vérité pour le travail à réaliser dans ce dépôt. Utiliser les formulaires de `.github/ISSUE_TEMPLATE/` et les labels existants. Rechercher une issue existante avant d'en ouvrir une nouvelle.
+
+Ne pas maintenir de TODO, PLAN, liste de tâches ou backlog dans les fichiers du dépôt. Un plan d'exécution peut être utilisé temporairement, mais ne doit pas être persisté dans les données, les notes, les skills ou les exports. Les issues et pull requests restent les seuls artefacts durables de suivi.
+
 ## Changeset obligatoire
 
 Chaque pull request doit ajouter au moins un fichier `.changeset/*.md`. Le contrôle CI vérifie que le fichier est ajouté dans la pull request courante : un Changeset présent dans la branche de base ne suffit pas.
