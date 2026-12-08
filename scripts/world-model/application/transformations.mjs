@@ -18,6 +18,8 @@ export const SKILL_DISHES = "skills/resto-dishes-check/SKILL.md";
 
 export const urlSkillResto = `${SITE}/${SKILL_RESTO}`;
 
+export const urlSkillDishes = `${SITE}/${SKILL_DISHES}`;
+
 
 
 export function controlerGlutenCheck(table, assertions) {

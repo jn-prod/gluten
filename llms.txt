@@ -72,6 +72,7 @@ Sécurité : des options sans gluten ne rendent pas un restaurant sûr pour une 
 - [Skill gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md): la même procédure au format Agent Skills (SKILL.md), pour Claude Code, Codex, OpenClaw, Hermes ou un projet de chat
 - [gluten-check.json](https://gluten.nicolasjouanno.com/gluten-check.json): table de décision complète, chaque règle avec l'énoncé et l'URL de ses assertions
 - [Skill resto-check](https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md): évaluer un restaurant au format Agent Skills
+- [Skill resto-dishes-check](https://gluten.nicolasjouanno.com/skills/resto-dishes-check/SKILL.md): analyser la carte et les plats, appelé obligatoirement par resto-check
 - [resto-check.json](https://gluten.nicolasjouanno.com/resto-check.json): organismes de certification par pays, signaux de carte et d'avis, partie enfants, questions à poser
 
 ## Données

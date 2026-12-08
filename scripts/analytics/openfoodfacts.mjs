@@ -1,3 +1,4 @@
+// @layer adapter
 // Adaptateur Open Food Facts (données sous ODbL) : nombre de produits vendus en France qui
 // répondent à une requête du moteur search-a-licious. API publique, sans clé ; le compte est
 // lu dans la facette des pays, la recherche ne renvoie qu'un produit.

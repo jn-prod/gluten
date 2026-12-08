@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// @layer entrypoint
 import { analyserDocuments } from "./application/analyser-documents.mjs";
 import { creerSourceDocuments } from "./adapters/filesystem.mjs";
 const { documents, verifierLienLocal } = await creerSourceDocuments();

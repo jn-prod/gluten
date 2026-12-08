@@ -1,4 +1,4 @@
-import { SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, SKILL_DISHES, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION } from "./transformations.mjs";
+import { SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, SKILL_DISHES, urlSkillDishes, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION } from "./transformations.mjs";
 
 const BRUT = "https://raw.githubusercontent.com/jn-prod/gluten/main";
 

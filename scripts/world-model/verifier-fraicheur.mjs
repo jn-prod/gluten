@@ -1,3 +1,4 @@
+// @layer entrypoint
 // Liste les assertions à revérifier et échoue s'il y en a. Usage :
 //   node scripts/world-model/verifier-fraicheur.mjs [AAAA-MM-JJ]
 import { perimees } from "./fraicheur.mjs";

@@ -1,3 +1,4 @@
+// @layer entrypoint
 // Entrypoint CLI : composition des adapters et du cas d'utilisation de relevé.
 import { releverAllergenes } from "./application/relever-allergenes.mjs";
 import { ecrireJson } from "./adapters/filesystem.mjs";

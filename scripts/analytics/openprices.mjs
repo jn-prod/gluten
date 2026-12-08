@@ -1,3 +1,4 @@
+// @layer adapter
 // Adaptateur Open Prices (Open Food Facts, données sous ODbL) : produits d'une catégorie qui ont
 // au moins un prix, et prix d'un produit saisis en France. API publique, sans clé.
 const API = "https://prices.openfoodfacts.org/api/v1";

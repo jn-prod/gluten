@@ -1,3 +1,4 @@
+// @layer entrypoint
 // Export stable du world model pour les agents : export/world-model.json, export/assertions.xml (RSS), llms.txt,
 // et docs/, publié tel quel par GitHub Pages pour les agents (aucun HTML : llms.txt, JSON, RSS, un JSON par assertion).
 // Sortie déterministe (aucune horloge) : régénérer sans changement de données ne change rien.

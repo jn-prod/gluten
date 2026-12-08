@@ -55,7 +55,7 @@ Gluten est fait pour être repris. Forker le dépôt, changer le domaine dans `s
 
 ## Maintenance
 
-Node.js 26 et pnpm 10 sont versionnés dans `.nvmrc` et `package.json`. Le lockfile pnpm est la référence pour les installations locales et CI.
+Node.js 26 et pnpm 12.26.0 sont versionnés dans `.nvmrc` et `package.json`. Le lockfile pnpm est la référence pour les installations locales et CI.
 
 ```bash
 pnpm install --frozen-lockfile

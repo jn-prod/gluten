@@ -54,63 +54,88 @@ test("les skills sont copiés tels quels là où les agents les cherchent", () =
 });
 
 
-// Les couches intérieures ne dépendent pas des APIs et du runtime.
-const MODULES_DOMAINE = [
-  "scripts/analytics/allergenes.mjs",
-  "scripts/analytics/surcout.mjs",
-  "scripts/world-model/fraicheur.mjs",
-  "scripts/world-model/schema.mjs",
-  "scripts/world-model/world-model.mjs",
-];
-const MODULES_APPLICATION = [
-  "scripts/analytics/application/relever-surcout.mjs",
-  "scripts/analytics/application/relever-allergenes.mjs",
-  "scripts/world-model/application/charger.mjs",
-  "scripts/world-model/application/verifier-liens.mjs",
-  "scripts/world-model/application/transformations.mjs",
-  "scripts/world-model/application/generer-fichiers.mjs",
-  "scripts/world-model/application/rendu.mjs",
-  "scripts/memory/application/analyser-documents.mjs",
-];
-const ENTRYPOINTS = [
-  "scripts/analytics/observatoire.mjs",
-  "scripts/analytics/observatoire-allergenes.mjs",
-  "scripts/world-model/export.mjs",
-  "scripts/world-model/verifier-fraicheur.mjs",
-  "scripts/world-model/verifier-liens.mjs",
-  "scripts/memory/check.mjs",
-];
+// Les couches sont déduites des conventions de répertoire ; les exceptions racine sont marquées.
+function modules() {
+  return fichiers("scripts/").filter((chemin) => chemin.endsWith(".mjs") && !chemin.endsWith(".test.mjs"));
+}
 
-test("le domaine ne dépend pas de l'infrastructure", () => {
-  for (const chemin of MODULES_DOMAINE) {
+function couche(chemin) {
+  const marqueur = lire(chemin).match(/^\/\/ @layer (adapter|entrypoint)$/m)?.[1];
+  if (marqueur) return marqueur;
+  if (chemin.includes("/application/")) return "application";
+  if (chemin.includes("/adapters/")) return "adapter";
+  return "domaine";
+}
+
+function imports(texte) {
+  return [...texte.matchAll(/^\s*(?:import|export)\s+(?:[\s\S]*?\sfrom\s*)?["\']([^"\']+)["\']/gm)].map(([, specifier]) => specifier);
+}
+
+function coucheImportee(chemin, specifier) {
+  if (!specifier.startsWith(".")) return "externe";
+  const segments = [];
+  for (const segment of (chemin.split("/").slice(0, -1).join("/") + "/" + specifier).split("/")) {
+    if (segment === "..") segments.pop();
+    else if (segment !== "." && segment !== "") segments.push(segment);
+  }
+  let cible = segments.join("/");
+  if (!cible.endsWith(".mjs")) cible += ".mjs";
+  return couche(cible);
+}
+
+test("tous les modules scripts sont découverts et classifiés", () => {
+  const chemins = modules();
+  assert.ok(chemins.length > 0);
+  for (const chemin of chemins) assert.ok(["domaine", "application", "adapter", "entrypoint"].includes(couche(chemin)), chemin);
+});
+
+test("les dépendances des skills sont enregistrées et distribuées", () => {
+  for (const chemin of SKILLS) {
     const source = lire(chemin);
-    assert.doesNotMatch(source, /^\s*import\s+.*from\s*["'](?:node:|fs|path|https?:)/m, chemin);
-    assert.doesNotMatch(source, /\bfetch\s*\(|\bprocess\.|\bBun\.|\bDeno\./, chemin);
-    assert.doesNotMatch(source, /\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\s*\(/, chemin);
+    for (const [, dependance] of source.matchAll(/^Dépendances obligatoires\s*:\s*\x60([^\x60]+)\x60\.?$/gm)) {
+      const cible = "skills/" + dependance + "/SKILL.md";
+      assert.ok(SKILLS.includes(cible), chemin + " : " + cible + " doit être enregistré dans SKILLS");
+      assert.ok(existe(cible), chemin + " : dépendance absente " + cible);
+    }
   }
 });
 
-test("l'application ne dépend que du domaine et des ports", () => {
-  for (const chemin of MODULES_APPLICATION) {
-    const source = lire(chemin);
-    assert.doesNotMatch(source, /^\s*import\s+.*from\s*["'](?:node:|fs|path|https?:)/m, chemin);
-    assert.doesNotMatch(source, /\bfetch\s*\(|\bprocess\.|\bBun\.|\bDeno\./, chemin);
-    assert.doesNotMatch(source, /\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\s*\(/, chemin);
+test("le domaine et l’application respectent leurs frontières d’import", () => {
+  for (const chemin of modules()) {
+    const type = couche(chemin);
+    if (!["domaine", "application"].includes(type)) continue;
+    const texte = lire(chemin);
+    for (const specifier of imports(texte)) {
+      const cible = coucheImportee(chemin, specifier);
+      if (type === "domaine") assert.equal(cible, "domaine", chemin + " importe " + specifier + " (" + cible + ")");
+      else assert.ok(["domaine", "application"].includes(cible), chemin + " importe " + specifier + " (" + cible + ")");
+    }
+    assert.doesNotMatch(texte, /\bfetch\s*\(|\bprocess\.|\bBun\.|\bDeno\./, chemin);
+    assert.doesNotMatch(texte, /\b(?:readFile|writeFile|readFileSync|writeFileSync|mkdirSync|rmSync)\s*\(/, chemin);
   }
 });
 
-test("les entrypoints assemblent les adapters sans implémenter les effets de bord", () => {
-  for (const chemin of ENTRYPOINTS) {
-    const source = lire(chemin);
-    assert.doesNotMatch(source, /^\s*import\s+.*from\s*["']node:fs(?:\/promises)?["']/m, chemin);
-    assert.doesNotMatch(source, /\bfetch\s*\(/, chemin);
+test("les adapters ne dépendent pas d’autres adapters ou entrypoints", () => {
+  for (const chemin of modules().filter((p) => couche(p) === "adapter")) {
+    for (const specifier of imports(lire(chemin))) {
+      const cible = coucheImportee(chemin, specifier);
+      assert.ok(!["adapter", "entrypoint"].includes(cible), chemin + " importe " + specifier + " (" + cible + ")");
+    }
   }
 });
 
-test("les adapters HTTP injectent le client réseau et ne dépendent pas du domaine", () => {
+test("les entrypoints assemblent les adapters sans porter les effets réseau ou filesystem", () => {
+  for (const chemin of modules().filter((p) => couche(p) === "entrypoint")) {
+    const texte = lire(chemin);
+    assert.doesNotMatch(texte, /^\s*import\s+.*from\s*["\']node:fs(?:\/promises)?["\']/m, chemin);
+    assert.doesNotMatch(texte, /\bfetch\s*\(/, chemin);
+  }
+});
+
+test("les adapters HTTP injectent le client réseau", () => {
   for (const chemin of ["scripts/analytics/openprices.mjs", "scripts/analytics/openfoodfacts.mjs"]) {
-    const source = lire(chemin);
-    assert.equal(/from\s*["'](?:\.\/|\.\.\/)/.test(source), false, chemin);
-    assert.match(source, /\bfetchImpl\b/, chemin);
+    const texte = lire(chemin);
+    assert.equal(/from\s*["\'](?:\.\/|\.\.\/)/.test(texte), false, chemin);
+    assert.match(texte, /\bfetchImpl\b/, chemin);
   }
 });

@@ -1,3 +1,4 @@
+// @layer entrypoint
 // Entrypoint CLI : composition des adapters et du cas d'utilisation de relevé.
 import { releverSurcout } from "./application/relever-surcout.mjs";
 import { ecrireJson } from "./adapters/filesystem.mjs";
