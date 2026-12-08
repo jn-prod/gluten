@@ -8,7 +8,13 @@ Ce dépôt est une base de référence sur le sans-gluten en France et dans l'UE
 - **Chiffres** : `data/observatoire.json` et `data/allergenes.json` ; toujours préciser période, échantillon et méthode.
 - **Procédures** : `skills/gluten-reference/`, `skills/gluten-check/`, `skills/resto-check/`, `skills/resto-dishes-check/`, `skills/gluten-trace-investigation/` et `skills/gluten-trace-escalation/`. Les deux derniers partagent le schéma `schemas/trace-investigation.schema.json`. Les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
 - **Contexte** : `WORLD_MODEL.md` et `knowledge/` (notes et hypothèses, pas des faits établis).
-- `export/`, `llms.txt` et `docs/` sont générés.
+- `export/`, `llms.txt`, `docs/skills/`, `.agents/skills/` et `.claude/skills/` sont générés depuis les sources canoniques.
+
+### Source canonique et distribution des skills
+
+Modifier exclusivement `skills/<nom>/SKILL.md`. `pnpm run export` produit les copies nécessaires aux emplacements de découverte des agents (`.agents/skills/` pour Codex et les agents compatibles ; `.claude/skills/` pour Claude Code) ainsi que les fichiers publiés dans `docs/skills/`.
+
+Ces copies sont des artefacts générés, pas des versions indépendantes du skill. Elles reprennent le répertoire et son `SKILL.md` au format attendu par chaque consommateur. Un simple fichier pointeur vers `skills/` ne garantit pas la découverte du skill par ces agents. Ne jamais modifier les copies directement : corriger la source dans `skills/`, puis régénérer les exports.
 
 Ne charge que les fichiers utiles.
 
