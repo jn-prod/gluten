@@ -6,11 +6,19 @@ Ce dépôt est une base de référence sur le sans-gluten en France et dans l'UE
 
 - **Faits** : `data/world-model/assertions.json` (schéma : `schemas/assertion.schema.json`, sources : `data/world-model/sources.json`, échéances : `data/world-model/fraicheur.json`).
 - **Chiffres** : `data/observatoire.json` et `data/allergenes.json` ; toujours préciser période, échantillon et méthode.
-- **Procédures** : `skills/gluten-reference/`, `skills/gluten-check/`, `skills/resto-check/`, `skills/gluten-trace-investigation/` et `skills/gluten-trace-escalation/`. Les deux derniers partagent le schéma `schemas/trace-investigation.schema.json`. Les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
+- **Procédures** : `skills/gluten-reference/`, `skills/gluten-check/`, `skills/resto-check/`, `skills/resto-dishes-check/`, `skills/gluten-trace-investigation/` et `skills/gluten-trace-escalation/`. Les deux derniers partagent le schéma `schemas/trace-investigation.schema.json`. Les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
 - **Contexte** : `WORLD_MODEL.md` et `knowledge/` (notes et hypothèses, pas des faits établis).
-- `export/`, `llms.txt` et `docs/` sont générés.
+- `export/`, `llms.txt`, `docs/skills/`, `.agents/skills/` et `.claude/skills/` sont générés depuis les sources canoniques.
+
+### Source canonique et distribution des skills
+
+Modifier exclusivement `skills/<nom>/SKILL.md`. `pnpm run export` produit les copies nécessaires aux emplacements de découverte des agents (`.agents/skills/` pour Codex et les agents compatibles ; `.claude/skills/` pour Claude Code) ainsi que les fichiers publiés dans `docs/skills/`.
+
+Ces copies sont des artefacts générés, pas des versions indépendantes du skill. Elles reprennent le répertoire et son `SKILL.md` au format attendu par chaque consommateur. Un simple fichier pointeur vers `skills/` ne garantit pas la découverte du skill par ces agents. Ne jamais modifier les copies directement : corriger la source dans `skills/`, puis régénérer les exports.
 
 Ne charge que les fichiers utiles.
+
+Le skill `resto-check` dépend obligatoirement de `skills/resto-dishes-check/SKILL.md` pour l’analyse de la carte et des plats. Le parent orchestre l’évaluation globale ; le skill enfant porte l’analyse détaillée. Les deux peuvent être appelés seuls.
 
 ## Répondre
 
@@ -56,16 +64,16 @@ Tous les scripts exécutables et leurs modules applicatifs doivent respecter une
 
 Les modules historiques qui mélangent encore plusieurs responsabilités doivent être migrés progressivement, sans prétendre être conformes avant leur séparation. Toute nouvelle fonctionnalité doit respecter ces règles dès son introduction.
 
-`npm test` doit contrôler les frontières d'import et la pureté des modules de domaine. Toute exception temporaire doit être documentée, justifiée et limitée dans le temps.
+`pnpm test` doit contrôler les frontières d'import et la pureté des modules de domaine. Toute exception temporaire doit être documentée, justifiée et limitée dans le temps.
 
 ## Modifier et valider
 
 Voir `CONTRIBUTING.md`. Après toute modification, exécuter :
 
 ```bash
-npm run export
-npm test
-npm run fraicheur
+pnpm run export
+pnpm test
+pnpm run fraicheur
 ```
 
 Ne pas éditer manuellement les fichiers générés : `export/`, `llms.txt`, `docs/`, `knowledge/etiquetage.md`, `.agents/skills/` et `.claude/skills/`. Les relevés de l'observatoire sont produits par GitHub Actions : ne pas remplacer leurs résultats par des estimations. N'ajouter aucune dépendance.

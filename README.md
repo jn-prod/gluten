@@ -49,13 +49,25 @@ Les instructions sont dans [AGENTS.md](AGENTS.md), source unique. Les skills son
 | Gemini CLI | `AGENTS.md` via `.gemini/settings.json` | — |
 | Cursor, GitHub Copilot | `AGENTS.md` | — |
 
+### Source canonique et distribution des skills
+
+Le répertoire `skills/` est l'unique source à modifier. `pnpm run export` génère ensuite les copies dans les emplacements attendus par les différents consommateurs :
+
+- `.agents/skills/` : découverte des skills par les agents compatibles avec cette convention, notamment Codex ;
+- `.claude/skills/` : découverte des skills par Claude Code ;
+- `docs/skills/` : publication des fichiers de skills sur GitHub Pages.
+
+Ces répertoires ne sont pas des sources alternatives : leurs fichiers sont des artefacts générés et ne doivent jamais être modifiés à la main. Les consommateurs recherchent un répertoire de skill contenant son propre `SKILL.md` dans leur emplacement conventionnel ; un simple fichier qui renvoie vers `skills/` ne garantit pas qu'un skill soit découvert ou chargé. Les copies conservent donc le format attendu sans multiplier les lieux de maintenance.
+
+Pour ajouter ou modifier un skill, travailler dans `skills/<nom>/SKILL.md`, puis exécuter `pnpm run export` et les vérifications habituelles.
+
 ## Le réutiliser
 
 Gluten est fait pour être repris. Forker le dépôt, changer le domaine dans `scripts/world-model/export.mjs` (`DOMAINE`), ajouter des assertions ou un pays, et publier `docs/` sur GitHub Pages (branche `main`, dossier `/docs`, sans build). Pour proposer une amélioration ici, voir [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Maintenance
 
-Node.js 26 et pnpm 10 sont versionnés dans `.nvmrc` et `package.json`. Le lockfile pnpm est la référence pour les installations locales et CI.
+Node.js 26 et pnpm 12.26.0 sont versionnés dans `.nvmrc` et `package.json`. Le lockfile pnpm est la référence pour les installations locales et CI.
 
 ```bash
 pnpm install --frozen-lockfile

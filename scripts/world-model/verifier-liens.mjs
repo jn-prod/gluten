@@ -1,3 +1,4 @@
+// @layer entrypoint
 // Entrypoint CLI : vérifie les sources via le port HTTP injecté.
 import { verifierLiens } from "./application/verifier-liens.mjs";
 import { verifierUrl } from "./adapters/http.mjs";

@@ -20,6 +20,10 @@ L'analyse détaillée de la carte et des plats appartient exclusivement au skill
 
 Le skill enfant peut être appelé seul. Il ne doit donc pas dépendre d'une exécution préalable de ce skill parent.
 
+## Dépendances obligatoires
+
+Dépendances obligatoires : `resto-dishes-check`.
+
 ## Procédure
 
 1. **Cadrer** : identifier la ville ou le restaurant visé, le contexte (personne cœliaque, allergie, éviction par choix) et la présence éventuelle d'enfants. Si une information indispensable manque et change la réponse, poser une seule question ciblée.

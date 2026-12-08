@@ -1,4 +1,4 @@
-import { SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION } from "./transformations.mjs";
+import { SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, SKILL_DISHES, urlSkillDishes, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION } from "./transformations.mjs";
 
 const BRUT = "https://raw.githubusercontent.com/jn-prod/gluten/main";
 
@@ -71,6 +71,7 @@ export function llmsTxt(export_, table, grille) {
     `- [Skill gluten-check](${urlSkill}): la même procédure au format Agent Skills (SKILL.md), pour Claude Code, Codex, OpenClaw, Hermes ou un projet de chat`,
     `- [gluten-check.json](${SITE}/gluten-check.json): table de décision complète, chaque règle avec l'énoncé et l'URL de ses assertions`,
     `- [Skill resto-check](${urlSkillResto}): évaluer un restaurant au format Agent Skills`,
+    `- [Skill resto-dishes-check](${urlSkillDishes}): analyser la carte et les plats, appelé obligatoirement par resto-check`,
     `- [Skill gluten-trace-investigation](${urlSkillTrace}): enquêter sur une mention de précaution liée au gluten et documenter les réponses du fabricant`,
     `- [Skill gluten-trace-escalation](${urlSkillEscalation}): évaluer et préparer un signalement factuel auprès de SignalConso / DGCCRF, sans envoi automatique`,
     `- [resto-check.json](${SITE}/resto-check.json): organismes de certification par pays, signaux de carte et d'avis, partie enfants, questions à poser`,

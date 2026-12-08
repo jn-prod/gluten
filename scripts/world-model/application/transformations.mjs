@@ -14,7 +14,11 @@ export const urlSkill = `${SITE}/${SKILL}`;
 
 export const SKILL_RESTO = "skills/resto-check/SKILL.md";
 
+export const SKILL_DISHES = "skills/resto-dishes-check/SKILL.md";
+
 export const urlSkillResto = `${SITE}/${SKILL_RESTO}`;
+
+export const urlSkillDishes = `${SITE}/${SKILL_DISHES}`;
 
 
 
