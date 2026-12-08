@@ -7,7 +7,7 @@
 import { chargerPolitique, lireRacine, listerDocsA, ecrireFichier, supprimerFichier } from "./adapters/export-filesystem.mjs";
 import { charger } from "./adapters/filesystem.mjs";
 
-import { VERSION_FORMAT, DOMAINE, SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION, controlerGlutenCheck, controlerRestoCheck, restoCheck, glutenCheck, exporter as exporterPur } from "./application/transformations.mjs";
+import { VERSION_FORMAT, DOMAINE, SITE, urlAssertion, SKILL, urlSkill, SKILL_RESTO, urlSkillResto, SKILL_DISHES, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION, controlerGlutenCheck, controlerRestoCheck, restoCheck, glutenCheck, exporter as exporterPur } from "./application/transformations.mjs";
 import { fichiers as genererFichiers, site as genererSite, copiesSkills as genererCopiesSkills, orphelins as calculerOrphelins } from "./application/generer-fichiers.mjs";
 import { llmsTxt, fluxRss, ficheAssertion, pageHumaine } from "./application/rendu.mjs";
 export { llmsTxt, fluxRss, ficheAssertion, pageHumaine };
