@@ -6,11 +6,13 @@ Ce dépôt est une base de référence sur le sans-gluten en France et dans l'UE
 
 - **Faits** : `data/world-model/assertions.json` (schéma : `schemas/assertion.schema.json`, sources : `data/world-model/sources.json`, échéances : `data/world-model/fraicheur.json`).
 - **Chiffres** : `data/observatoire.json` et `data/allergenes.json` ; toujours préciser période, échantillon et méthode.
-- **Procédures** : `skills/gluten-reference/`, `skills/gluten-check/`, `skills/resto-check/`, `skills/gluten-trace-investigation/` et `skills/gluten-trace-escalation/`. Les deux derniers partagent le schéma `schemas/trace-investigation.schema.json`. Les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
+- **Procédures** : `skills/gluten-reference/`, `skills/gluten-check/`, `skills/resto-check/`, `skills/resto-dishes-check/`, `skills/gluten-trace-investigation/` et `skills/gluten-trace-escalation/`. Les deux derniers partagent le schéma `schemas/trace-investigation.schema.json`. Les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
 - **Contexte** : `WORLD_MODEL.md` et `knowledge/` (notes et hypothèses, pas des faits établis).
 - `export/`, `llms.txt` et `docs/` sont générés.
 
 Ne charge que les fichiers utiles.
+
+Le skill `resto-check` dépend obligatoirement de `skills/resto-dishes-check/SKILL.md` pour l’analyse de la carte et des plats. Le parent orchestre l’évaluation globale ; le skill enfant porte l’analyse détaillée. Les deux peuvent être appelés seuls.
 
 ## Répondre
 
