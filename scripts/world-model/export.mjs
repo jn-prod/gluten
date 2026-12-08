@@ -16,7 +16,7 @@ const BRUT = "https://raw.githubusercontent.com/jn-prod/gluten/main";
 // Site publié depuis docs/ (GitHub Pages, branche main, dossier /docs), destiné aux agents, pas aux humains.
 const politique = chargerPolitique();
 export const copiesSkills = () => genererCopiesSkills(lireRacine, SKILLS, DOSSIERS_SKILLS);
-export function site(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) { return genererSite(export_, table, grille, lireRacine, { llmsTxt, fluxRss, ficheAssertion }); }
+export function site(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) { return genererSite(export_, table, grille, lireRacine, SKILLS, { llmsTxt, fluxRss, ficheAssertion }); }
 export function fichiers(base = charger()) { return genererFichiers({ base, politique, table: chargerGlutenCheck(), grille: chargerRestoCheck(), lireTexte: lireRacine, skills: SKILLS, dossiers: DOSSIERS_SKILLS, llmsTxt, fluxRss, ficheAssertion, pageHumaine }); }
 export function orphelins(attendus) { return calculerOrphelins(attendus, listerDocsA()); }
 export const exporter = (base) => exporterPur(base, politique);
@@ -31,7 +31,7 @@ export const urlSkillEscalation = `${SITE}/${SKILL_ESCALATION}`;
 // Skills : source unique dans skills/, copies générées là où les agents les cherchent dans un dépôt cloné.
 //   .agents/skills/  Codex, OpenClaw, Hermes Agent (après « hermes skills trust »)
 //   .claude/skills/  Claude Code
-export const SKILLS = [SKILL_REFERENCE, SKILL, SKILL_RESTO, SKILL_TRACE, SKILL_ESCALATION];
+export const SKILLS = [SKILL_REFERENCE, SKILL, SKILL_RESTO, SKILL_DISHES, SKILL_TRACE, SKILL_ESCALATION];
 export const DOSSIERS_SKILLS = [".agents/skills", ".claude/skills"];
 
 // Observatoire : relevé chaque mois par GitHub Actions, lu à sa source pour rester à jour.

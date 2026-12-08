@@ -1,10 +1,10 @@
 import { controler } from "../world-model.mjs";
-import { controlerGlutenCheck, controlerRestoCheck, exporter, glutenCheck, restoCheck, DOMAINE, SKILL, SKILL_RESTO, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION } from "./transformations.mjs";
+import { controlerGlutenCheck, controlerRestoCheck, exporter, glutenCheck, restoCheck, DOMAINE, SKILL, SKILL_RESTO, SKILL_DISHES, SKILL_REFERENCE, SKILL_TRACE, SKILL_ESCALATION } from "./transformations.mjs";
 export function copiesSkills(lireTexte, skills, dossiers) {
   return Object.fromEntries(skills.flatMap((chemin) => dossiers.map((dossier) => [chemin.replace(/^skills/, dossier), lireTexte(chemin)])));
 }
 
-export function site(export_, table, grille, lireTexte, { llmsTxt, fluxRss, ficheAssertion }) {
+export function site(export_, table, grille, lireTexte, skills, { llmsTxt, fluxRss, ficheAssertion }) {
   const llms = llmsTxt(export_, table, grille);
   const fichiers_ = {
     "docs/.nojekyll": "",
@@ -14,13 +14,9 @@ export function site(export_, table, grille, lireTexte, { llmsTxt, fluxRss, fich
     "docs/assertions.xml": fluxRss(export_),
     "docs/assertion.schema.json": lireTexte("schemas/assertion.schema.json"),
     "docs/gluten-check.json": `${JSON.stringify(glutenCheck(table, export_), null, 2)}\n`,
-    [`docs/${SKILL}`]: lireTexte(SKILL),
     "docs/resto-check.json": `${JSON.stringify(restoCheck(grille, export_), null, 2)}\n`,
-    [`docs/${SKILL_RESTO}`]: lireTexte(SKILL_RESTO),
-    [`docs/${SKILL_REFERENCE}`]: lireTexte(SKILL_REFERENCE),
-    [`docs/${SKILL_TRACE}`]: lireTexte(SKILL_TRACE),
-    [`docs/${SKILL_ESCALATION}`]: lireTexte(SKILL_ESCALATION),
     "docs/schemas/trace-investigation.schema.json": lireTexte("schemas/trace-investigation.schema.json"),
+    ...Object.fromEntries(skills.map((chemin) => [`docs/${chemin}`, lireTexte(chemin)])),
   };
   for (const assertion of export_.assertions) fichiers_[`docs/a/${assertion.id}.json`] = `${JSON.stringify(ficheAssertion(export_, assertion), null, 2)}\n`;
   return fichiers_;
@@ -39,7 +35,7 @@ export function fichiers({ base, politique, table, grille, lireTexte, skills, do
     "export/assertions.xml": fluxRss(export_),
     "llms.txt": llmsTxt(export_, table, grille),
     "knowledge/etiquetage.md": pageHumaine(export_),
-    ...site(export_, table, grille, lireTexte, { llmsTxt, fluxRss, ficheAssertion }),
+    ...site(export_, table, grille, lireTexte, skills, { llmsTxt, fluxRss, ficheAssertion }),
     ...copiesSkills(lireTexte, skills, dossiers),
   };
 }
