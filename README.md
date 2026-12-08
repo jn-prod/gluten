@@ -65,7 +65,7 @@ pnpm run fraicheur  # assertions à revérifier contre leur source
 pnpm run liens      # sources qui ne répondent plus (informatif)
 ```
 
-Chaque pull request doit ajouter un Changeset dans `.changeset/`, y compris les changements sans impact versionnable (Changeset vide). Après fusion sur `main`, Changesets ouvre ou met à jour une Release PR. La fusion de cette Release PR versionne le dépôt et son changelog ; GitHub Actions crée ensuite une GitHub Release et un tag. Aucun package npm n'est publié. Voir [CONTRIBUTING.md](CONTRIBUTING.md).
+Chaque pull request doit ajouter un Changeset dans `.changeset/`, y compris les changements sans impact versionnable (Changeset vide). Après fusion sur `main`, Changesets ouvre ou met à jour une Release PR. La fusion de cette Release PR versionne le dépôt et son changelog ; GitHub Actions crée ensuite une GitHub Release et un tag. Aucun package npm n'est publié. Voir [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) et [SECURITY.md](SECURITY.md).
 
 GitHub Actions relève l'observatoire chaque mois ([observatoire.yml](.github/workflows/observatoire.yml)) et surveille la fraîcheur des assertions ([world-model.yml](.github/workflows/world-model.yml)). Les fichiers générés ne se modifient pas à la main.
 

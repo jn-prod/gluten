@@ -1,5 +1,7 @@
 # Contribuer à Gluten
 
+Consultez aussi [GOVERNANCE.md](GOVERNANCE.md) pour le modèle de décision et [SECURITY.md](SECURITY.md) pour signaler une vulnérabilité. Les issues et pull requests utilisent les modèles du dépôt.
+
 Gluten est un contexte de référence : chaque contribution doit pouvoir être vérifiée par quelqu'un d'autre, sans vous croire sur parole. Les propositions passent par une pull request.
 
 ## Changeset obligatoire

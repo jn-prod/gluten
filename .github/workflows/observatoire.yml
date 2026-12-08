@@ -1,8 +1,6 @@
 name: Observatoire du surcoût
 
 on:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '30 5 1 * *'

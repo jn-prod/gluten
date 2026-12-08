@@ -1,0 +1,33 @@
+name: Proposer une évolution
+description: Proposer une évolution du périmètre, des données ou des procédures.
+title: "[Proposition] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Besoin ou problème
+      description: Quel besoin concret n'est pas couvert aujourd'hui ?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposition
+      description: Décrivez le résultat attendu sans imposer prématurément une solution technique.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sources ou éléments utiles
+      description: Ajoutez les références publiques qui étayent la proposition.
+    validations:
+      required: false
+  - type: textarea
+    id: scope
+    attributes:
+      label: Périmètre et conséquences
+      description: Données, utilisateurs, maintenance, risques ou dépendances concernés.
+    validations:
+      required: false

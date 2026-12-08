@@ -1,0 +1,43 @@
+name: Signaler un problème
+description: Signaler un défaut reproductible dans les scripts, exports, schémas ou procédures.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        N'incluez aucune donnée personnelle ou de santé, information concernant un mineur, étiquette avec données identifiantes ou correspondance privée.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Résumé
+      description: Décrivez le comportement observé et le périmètre concerné.
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Composant
+      description: Script, assertion, schéma, export ou skill concerné.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes de reproduction
+      description: Commandes, entrée minimale et résultat observé.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version ou commit
+      description: Version publiée ou SHA du commit.
+    validations:
+      required: false
