@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+### Patch Changes
+
+- 5583e24: Distribue le skill d’analyse détaillée des plats dans les exports et les environnements d’agents, et renforce les garde-fous d’architecture pour détecter automatiquement les modules et leurs frontières.
+
 Les entrées antérieures à l'adoption de Changesets ont été reconstituées à partir des descriptions des pull requests fusionnées. Elles décrivent l'évolution du dépôt, pas une garantie que chaque fonctionnalité historique est encore présente.
 
 ## 0.1.0 — 2026-12-06

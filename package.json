@@ -1,6 +1,6 @@
 {
   "name": "gluten",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Contexte de référence ouvert sur le sans-gluten en France, pour les IA : assertions sourcées, observatoire et procédures",
   "packageManager": "pnpm@12.26.0",
