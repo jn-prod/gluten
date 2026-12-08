@@ -1,0 +1,50 @@
+name: Corriger une information
+description: Proposer une correction factuelle ou réglementaire avec sa source.
+title: "[Correction] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Une correction doit être vérifiable indépendamment. Privilégiez une source primaire (texte officiel, administration, autorité compétente ou publication originale). Ne joignez aucune donnée personnelle ou de santé.
+  - type: input
+    id: assertion
+    attributes:
+      label: Identifiant de l'assertion
+      placeholder: domaine.sujet.precision
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: Problème constaté
+      description: Distinguez l'erreur factuelle, l'ambiguïté ou l'information devenue obsolète.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: URL de la source primaire
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Localisation précise
+      description: Article, paragraphe, annexe, page ou tableau.
+    validations:
+      required: true
+  - type: textarea
+    id: quotation
+    attributes:
+      label: Citation exacte
+      description: Copiez le passage utile sans le reformuler.
+    validations:
+      required: true
+  - type: input
+    id: validity
+    attributes:
+      label: Date d'entrée en vigueur ou période concernée
+      description: Laissez vide si elle n'est pas connue.
+    validations:
+      required: false
