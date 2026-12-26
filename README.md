@@ -31,6 +31,7 @@ Lire les fichiers publiés (aucun HTML, tout est fait pour les machines) :
 - https://gluten.nicolasjouanno.com/a/etiquetage.sans-gluten.seuil.json — une assertion, à l'URL stable `/a/<id>.json`, pour la citer
 - https://gluten.nicolasjouanno.com/assertions.xml — flux RSS des ajouts et des revérifications
 - https://gluten.nicolasjouanno.com/assertion.schema.json — le schéma
+- Une assertion retirée ou remplacée garde son URL `/a/<id>.json`, qui répond une tombstone (statut, date, raison, remplaçante) générée depuis `data/world-model/retirees.json` ; un id retiré n'est jamais réutilisé.
 - https://gluten.nicolasjouanno.com/gluten-check.json et https://gluten.nicolasjouanno.com/resto-check.json — les règles des procédures
 - https://gluten.nicolasjouanno.com/skills/gluten-trace-investigation/SKILL.md et https://gluten.nicolasjouanno.com/skills/gluten-trace-escalation/SKILL.md — les skills d’investigation et de signalement
 - https://gluten.nicolasjouanno.com/schemas/trace-investigation.schema.json — le format commun des dossiers
