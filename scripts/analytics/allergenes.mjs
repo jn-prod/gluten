@@ -21,11 +21,13 @@ export const ALLERGENES = [
 
 // Produits vendus en France dont la liste des ingrédients est saisie : sans elle, ni
 // allergène ni trace ne peut être lu.
-export const BASE = 'countries_tags:"en:france" AND states_tags:"en:ingredients-completed"';
+// Champs de l'index search-a-licious sans suffixe _tags (renommés côté Open Food Facts,
+// vérifié le 2026-12-26 : les anciens noms renvoient 400/422).
+export const BASE = 'countries:"en:france" AND states:"en:ingredients-completed"';
 
 export const requetes = (tag) => ({
-  recette: `${BASE} AND allergens_tags:"${tag}"`,
-  traces: `${BASE} AND traces_tags:"${tag}" AND NOT allergens_tags:"${tag}"`,
+  recette: `${BASE} AND allergens:"${tag}"`,
+  traces: `${BASE} AND traces:"${tag}" AND NOT allergens:"${tag}"`,
 });
 
 const part = (n, total) => Math.round((1000 * n) / total) / 10;

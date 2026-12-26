@@ -9,16 +9,16 @@ test("lit le compte de la France dans la facette des pays", async () => {
   let appel;
   const fetchImpl = async (url, options) => {
     appel = { url, options };
-    return repondre({ facets: { countries_tags: { items: [{ key: "en:spain", count: 5 }, { key: "en:france", count: 42 }] } } });
+    return repondre({ facets: { countries: { items: [{ key: "en:spain", count: 5 }, { key: "en:france", count: 42 }] } } });
   };
-  assert.equal(await compterEnFrance({ requete: 'allergens_tags:"en:gluten"', fetchImpl, pause: sansPause }), 42);
-  assert.match(appel.url, /facets=countries_tags/);
+  assert.equal(await compterEnFrance({ requete: 'allergens:"en:gluten"', fetchImpl, pause: sansPause }), 42);
+  assert.match(appel.url, /facets=countries/);
   assert.match(appel.url, /page_size=1/);
   assert.equal(appel.options.headers["User-Agent"], "gluten-observatoire/1.0");
 });
 
 test("compte zéro quand la France n'est pas dans la facette", async () => {
-  const fetchImpl = async () => repondre({ facets: { countries_tags: { items: [] } } });
+  const fetchImpl = async () => repondre({ facets: { countries: { items: [] } } });
   assert.equal(await compterEnFrance({ requete: "x", fetchImpl, pause: sansPause }), 0);
 });
 
