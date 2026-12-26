@@ -16,6 +16,8 @@ export function site(export_, table, grille, lireTexte, skills, { llmsTxt, fluxR
     "docs/gluten-check.json": `${JSON.stringify(glutenCheck(table, export_), null, 2)}\n`,
     "docs/resto-check.json": `${JSON.stringify(restoCheck(grille, export_), null, 2)}\n`,
     "docs/schemas/trace-investigation.schema.json": lireTexte("schemas/trace-investigation.schema.json"),
+    "docs/evaluation.json": lireTexte("data/evaluation/cas.json"),
+    "docs/schemas/evaluation.schema.json": lireTexte("schemas/evaluation.schema.json"),
     ...Object.fromEntries(skills.map((chemin) => [`docs/${chemin}`, lireTexte(chemin)])),
   };
   for (const assertion of export_.assertions) fichiers_[`docs/a/${assertion.id}.json`] = `${JSON.stringify(ficheAssertion(export_, assertion), null, 2)}\n`;

@@ -75,6 +75,7 @@ export function llmsTxt(export_, table, grille) {
     `- [Skill gluten-trace-investigation](${urlSkillTrace}): enquêter sur une mention de précaution liée au gluten et documenter les réponses du fabricant`,
     `- [Skill gluten-trace-escalation](${urlSkillEscalation}): évaluer et préparer un signalement factuel auprès de SignalConso / DGCCRF, sans envoi automatique`,
     `- [resto-check.json](${SITE}/resto-check.json): organismes de certification par pays, signaux de carte et d'avis, partie enfants, questions à poser`,
+    `- [evaluation.json](${SITE}/evaluation.json): cas dorés pour évaluer un agent qui lit ce contexte (protocole : ${BRUT}/EVALUATION.md)`,
     "",
     "## Données",
     "",

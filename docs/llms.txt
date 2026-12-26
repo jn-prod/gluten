@@ -76,6 +76,7 @@ Sécurité : des options sans gluten ne rendent pas un restaurant sûr pour une 
 - [Skill gluten-trace-investigation](https://gluten.nicolasjouanno.com/skills/gluten-trace-investigation/SKILL.md): enquêter sur une mention de précaution liée au gluten et documenter les réponses du fabricant
 - [Skill gluten-trace-escalation](https://gluten.nicolasjouanno.com/skills/gluten-trace-escalation/SKILL.md): évaluer et préparer un signalement factuel auprès de SignalConso / DGCCRF, sans envoi automatique
 - [resto-check.json](https://gluten.nicolasjouanno.com/resto-check.json): organismes de certification par pays, signaux de carte et d'avis, partie enfants, questions à poser
+- [evaluation.json](https://gluten.nicolasjouanno.com/evaluation.json): cas dorés pour évaluer un agent qui lit ce contexte (protocole : https://raw.githubusercontent.com/jn-prod/gluten/main/EVALUATION.md)
 
 ## Données
 
