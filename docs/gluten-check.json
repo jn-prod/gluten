@@ -3,7 +3,7 @@
   "url": "https://gluten.nicolasjouanno.com/gluten-check.json",
   "skill": "https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md",
   "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.",
-  "derniere_verification": "2026-12-04",
+  "derniere_verification": "2026-12-05",
   "description": "Table de décision pour vérifier un produit à partir de son étiquette (liste des ingrédients, mentions) ou de sa fiche Open Food Facts. Chaque règle renvoie aux assertions du world model qui la fondent. Information générale, pas un conseil médical : le verdict reste « probable », jamais une garantie.",
   "verdicts": {
     "contient": "Contient du gluten.",

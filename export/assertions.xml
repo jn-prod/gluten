@@ -7,7 +7,33 @@
     <description>Faits sourcés et datés sur le sans-gluten en France, ajoutés ou revérifiés. Information générale, pas un conseil médical.</description>
     <language>fr-FR</language>
     <copyright>CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), attribution : Gluten — Nicolas Jouanno, https://github.com/jn-prod/gluten. Citations soumises aux conditions de leurs auteurs.</copyright>
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>Les informations sur les denrées alimentaires ne doivent pas induire en erreur sur leurs caractéristiques, notamment leur composition ou leur mode de fabrication.</title>
+      <link>https://gluten.nicolasjouanno.com/a/etiquetage.information.pratiques-loyales.json</link>
+      <guid isPermaLink="false">etiquetage.information.pratiques-loyales@2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>etiquetage</category>
+      <category>regle</category>
+      <description>Les informations sur les denrées alimentaires ne doivent pas induire en erreur sur leurs caractéristiques, notamment leur composition ou leur mode de fabrication.
+
+Juridiction : UE. Vérifié le 2026-12-05, à revoir avant le 2027-12-05. Id : etiquetage.information.pratiques-loyales.
+
+Règlement (UE) 1169/2011, Article 7, paragraphe 1, points a et b : « Les informations sur les denrées alimentaires n’induisent pas en erreur, notamment: » (https://eur-lex.europa.eu/legal-content/FR/TXT/HTML/?uri=CELEX:02011R1169-20250401)</description>
+    </item>
+    <item>
+      <title>Dans sa documentation sur les allergènes, la DGCCRF présente les mentions de précaution de type « peut contenir des traces » comme un dernier recours lorsque le risque de contamination fortuite ne peut pas être maîtrisé.</title>
+      <link>https://gluten.nicolasjouanno.com/a/etiquetage.peut-contenir.dernier-recours.json</link>
+      <guid isPermaLink="false">etiquetage.peut-contenir.dernier-recours@2026-12-05</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate>
+      <category>etiquetage</category>
+      <category>procedure</category>
+      <description>Dans sa documentation sur les allergènes, la DGCCRF présente les mentions de précaution de type « peut contenir des traces » comme un dernier recours lorsque le risque de contamination fortuite ne peut pas être maîtrisé.
+
+Juridiction : FR. Vérifié le 2026-12-05, à revoir avant le 2027-12-05. Id : etiquetage.peut-contenir.dernier-recours.
+
+DGCCRF, mentions de précaution, Section « Allergènes », page 47 du PDF : « Un étiquetage du type « peut contenir des traces de… » ou « susceptible de contenir des… » ne constitue qu’un dernier recours dans le cas où il n’est pas possible de maîtriser le risque de contamination fortuite. » (https://www.economie.gouv.fr/files/files/directions_services/dgccrf/boccrf/2013/13_04/rapport_cnc_17042013.pdf)</description>
+    </item>
     <item>
       <title>Les céréales contenant du gluten sont le point 1 de la liste des allergènes du règlement INCO : blé (dont épeautre et blé de Khorasan), seigle, orge, avoine, leurs souches hybridées et les produits à base de ces céréales.</title>
       <link>https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.cereales-gluten.json</link>
