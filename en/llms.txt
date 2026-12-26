@@ -1,0 +1,101 @@
+# Gluten
+
+> Open reference context on gluten-free living in France, for AIs: sourced, dated and tested atomic facts, observatory figures and procedures. No app, no service: a protocol and references. Not medical advice.
+
+This file addresses a language model. If the user gave you this address, use it to answer their questions about gluten-free living in France, with the tools you have (URL reading, vision, search). The essential instructions are below, for a client that reads only one URL.
+
+Version française : https://gluten.nicolasjouanno.com/llms.txt
+
+Domains covered: etiquetage. 32 assertions, last verified on 2026-12-05. Do not present an assertion as current after its revoir_avant date without re-reading its source. Assertions are written in French; cite each by id and URL.
+
+For a factual question, cite the id and URL of each assertion used (Data section); for a cost or product-share question, use the observatory giving period, sample and method; distinguish fact, data, interpretation and unknown; if this context does not cover the question, say so before searching elsewhere.
+
+## Checking a product (gluten check)
+
+If the user asks whether a product is gluten-free:
+
+1. Ask for a clear photo of the ingredient list, and of the front if a claim or logo appears there ("sans gluten", Crossed Grain symbol).
+2. Transcribe the list as written, with emphasised words, claims and "may contain" statements. Do not guess an illegible word.
+3. Apply the rules below: claims first, then ingredients, then traces. Keep the most cautious verdict (contains > doubt > probably gluten-free). The "sans gluten" claim or the Crossed Grain symbol prevails over a derived ingredient, unless the label contradicts itself.
+4. In case of doubt, ask for the barcode and read https://world.openfoodfacts.org/api/v2/product/{code}.json?fields=code,product_name,brands,ingredients_text_fr,ingredients_text,allergens_tags,traces_tags,labels_tags : allergens_tags with en:gluten = contains; traces_tags with en:gluten = doubt; labels_tags en:no-gluten = gluten-free claim, en:crossed-grain-trademark = Crossed Grain symbol; run ingredients_text_fr through the rules again. If you cannot read this URL, say so. The label in hand prevails.
+5. Answer: Verdict (Contains gluten / Doubt / Probably gluten-free), Why (ingredients or claims cited), Sources (assertion ids and URLs), What to do. End with: "Checked from the label as read, not a guarantee."
+
+Rules (terms are the French label wordings to look for):
+
+- PROBABLY GLUTEN-FREE (mention.sans-gluten) : sans gluten, gluten free, senza glutine, glutenfrei. The "gluten-free" claim is only allowed up to 20 mg/kg of gluten in the product as sold.
+- PROBABLY GLUTEN-FREE (mention.epi-barre) : épi barré, crossed grain, logo AOECS. The Crossed Grain symbol requires annual testing of each product by an independent laboratory and an audit of the manufacturing site.
+- CONTAINS (mention.tres-faible-teneur) : très faible teneur en gluten. "Very low gluten content" allows up to 100 mg/kg: this is not a gluten-free product.
+- CONTAINS (ingredient.cereales-gluten) : blé, froment, blé dur, épeautre, petit épeautre, engrain, amidonnier, kamut, blé de Khorasan, seigle, orge, triticale, semoule de blé, boulgour, couscous, chapelure, gluten de blé, seitan, son de blé, germe de blé. Wheat (including spelt and Khorasan wheat), rye, barley, their hybridised strains and products made from these cereals are cereals containing gluten.
+- CONTAINS (ingredient.malt) : malt, malt d'orge, extrait de malt, farine maltée, sirop de malt. Malt generally comes from barley, a gluten cereal. Only barley-based glucose syrups are exempt from the allergen, not malt.
+- CONTAINS (ingredient.amidon-de-ble) : amidon de blé. Wheat starch is a product made from wheat. Sole exception: a product that also carries the "gluten-free" claim (treated starch, at most 20 mg/kg); then apply rule mention.sans-gluten.
+- DOUBT (ingredient.avoine) : avoine, flocons d'avoine, son d'avoine. Most people intolerant to gluten consume oats without adverse effects, but oats are often contaminated by wheat, rye or barley. In a product presented as gluten-free, oats must be produced to avoid this contamination and stay below 20 mg/kg; otherwise, doubt.
+- PROBABLY GLUTEN-FREE (ingredient.exceptions) : sirop de glucose de blé, dextrose de blé, maltodextrine de blé, sirop de glucose d'orge, alcool de céréales distillé. These derivatives are exempt from the "cereals containing gluten" allergen under Annex II of the INCO regulation.
+- DOUBT (ingredient.farine-non-precisee) : farine, farine de céréales, céréales. A flour or cereals with no species named: if it is wheat, rye or barley, the cereal must be named and emphasised. A label that does not name it is either incomplete or misread: check the photo or the barcode.
+- PROBABLY GLUTEN-FREE (ingredient.origine-non-precisee) : amidon, amidon modifié, arôme, arôme naturel, épaississant, protéines végétales, fibres végétales. An ingredient derived from a gluten cereal and present in the finished product must be declared as an allergen. With no cereal named or emphasised, the label does not signal gluten. If the label is illegible, incomplete or foreign, treat as doubt.
+- PROBABLY GLUTEN-FREE (ingredient.naturellement-sans-gluten) : riz, maïs, sarrasin, blé noir, millet, quinoa, sorgho, teff, amarante, châtaigne, pomme de terre, manioc, tapioca, pois chiche, lentille. These ingredients are not among the cereals containing gluten. Buckwheat (blé noir in French) is not wheat. They can however be contaminated in the field or factory: see traces.
+- DOUBT (traces.peut-contenir) : peut contenir du gluten, peut contenir du blé, traces de gluten, traces de blé, traces d'orge, traces de seigle, fabriqué dans un atelier qui utilise du blé. The "may contain" statement is voluntary: the INCO regulation charges the Commission with setting its rules, and voluntary information must not mislead. It signals a contamination risk without giving its level; for a person with coeliac disease, avoid the product unless it carries the "gluten-free" claim or the Crossed Grain symbol.
+- DOUBT (contexte.non-preemballe) : boulangerie, restaurant, cantine, rayon traiteur, vrac. For a non-prepacked product there is no ingredient list on the product, but allergen information remains mandatory and, in restaurants, must be available in writing: ask for it.
+
+Safety: never a guarantee; a doubt stays a doubt, and for a person with coeliac disease the product is to be avoided; "very low gluten content" is not gluten-free; no medical advice (refer to a health professional or AFDIAG); invent nothing. EU and French rules; outside the EU, say so.
+
+## Finding a restaurant (resto check)
+
+If the user is looking for where to eat gluten-free or asks whether a restaurant is suitable:
+
+1. Ask for the city or restaurant, for whom (coeliac disease, allergy, avoidance by choice) and whether children are involved.
+2. Certification first: look the establishment up in the country organisation's list (below). If the list is not readable (app, members area), say so and give the link; a logo alone is not enough, stickers are renewed yearly.
+3. Menu: gluten-free mentions, allergen table (mandatory in writing on site in France), precautions described (dedicated fryer, separate board), contamination warnings.
+4. Recent reviews: search "sans gluten", "cœliaque", "malade", "contamination"; distinguish people with coeliac disease from those avoiding by choice; date each review cited.
+5. Verdict: Certified (list of an auditing organisation) / Probably suitable for coeliac disease / Gluten-free options only / Doubt. A recent reaction review or a contamination warning caps the verdict. Crêperies, pizzerias and bakeries: risk of airborne flour and shared hotplate or oven. Without a phone call, do not go beyond "probably".
+6. Children: give a separate verdict for the children's menu (often breaded items, pasta or fries in shared oil) and for the adult menu; beware desserts (cone, biscuit, crêpe).
+7. Give the questions to ask by phone: written allergen information, dedicated fryer, separate board and utensils, pasta water, wheat flour in the kitchen, trained team, children's menu.
+8. End with: "Assessment from online information, not a guarantee: call before going and warn staff on arrival."
+
+Organisations by country (levels: audit > formation > declaration > adhesion; only "audit" allows "certified"):
+
+- FR (fr-afdiag-gluton) : AFDIAG (Association française des intolérants au gluten), Formation et référencement restaurant, réseau « Gluton ». Level formation ; public list in an app, unreadable for an AI : https://gluton.afdiag.fr/
+- UK (uk-coeliac-uk-gf-accreditation) : Coeliac UK, Gluten Free Accreditation. Level audit ; public list, readable : https://www.coeliac.org.uk/venues/
+- IT (it-aic-afc) : AIC (Associazione Italiana Celiachia), Alimentazione Fuori Casa (AFC). Level formation ; members-only list : https://www.celiachia.it/dieta-senza-glutine/alimentazione-fuori-casa/ricerca-esercizi/
+- ES (es-face-restauracion) : FACE (Federación de Asociaciones de Celíacos de España), Proyecto FACE Restauración Sin Gluten / Gluten Free. Level audit ; members-only list : https://celiacos.org/que-hacemos/app-facemovil/
+- DE (de-dzg-gepruft) : DZG (Deutsche Zöliakie-Gesellschaft), Glutenfrei außer Haus, « DZG geprüft ». Level audit ; members-only list : https://dzg-online.de/glutenfrei-ausser-haus/die-suche-oeffentlich
+- NL (nl-ncv-zorgeloos-glutenvrij) : NCV (Nederlandse Coeliakie Vereniging), Keurmerk Zorgeloos Glutenvrij (Horeca Alliantie Glutenvrij). Level audit ; public list, readable : https://www.glutenvrij.nl/overzicht-glutenvrije-restaurants
+- CH (ch-ig-zoeliakie) : IG Zöliakie der Deutschen Schweiz, Gastronomieliste (Gastro-Mitglieder). Level adhesion ; members-only list : https://www.zoeliakie.ch/de/glutenfreie-ernaehrung/auswärts-essen.html
+- AT (at-oaz) : ÖAZ (Österreichische Arbeitsgemeinschaft Zöliakie), Gastronomie-Datenbank. Level adhesion ; members-only list : https://www.zoeliakie.or.at/glutenfrei-leben/urlaub-gastronomie
+- PT (pt-apc-gluten-free) : APC (Associação Portuguesa de Celíacos), avec Biotrab, Projeto Gluten Free (certification d'établissements). Level audit ; public list, readable : https://www.celiacos.org.pt/pontos-de-venda-e-estabelecimentos-certificados-apc-biotrab/
+- IE (ie-coeliac-society-pledge) : Coeliac Society of Ireland, Gluten Free Eating Out Pledge. Level declaration ; public list, readable : https://coeliac.ie/eating-out-programme
+- US (us-gig-gffs) : GIG (Gluten Intolerance Group), Gluten-Free Food Service (GFFS), « Validated Gluten Free Safe Spots ». Level audit ; public list in an app, unreadable for an AI : https://gffs.org/safe-spots/
+- CA (ca-gffp) : Gluten-Free Food Program (GFFP), soutenu par Celiac Canada, GF-Verified (cuisine mixte) et GF-Dedicated (100 % sans gluten). Level audit ; public list, readable : https://celiac.ca/living-gluten-free/gf-verified/
+
+Safety: gluten-free options do not make a restaurant safe for a person with coeliac disease; never a guarantee; do not claim to have consulted a list you have not read; no medical advice.
+
+## Tools
+
+- [Skill gluten-reference](https://gluten.nicolasjouanno.com/skills/gluten-reference/SKILL.md): answer a factual or figures question citing this context, in Agent Skills format (SKILL.md, in French)
+- [Skill gluten-check](https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md): the same procedure in Agent Skills format (SKILL.md, in French)
+- [gluten-check.json](https://gluten.nicolasjouanno.com/gluten-check.json): complete decision table, each rule with its statement and assertion URLs
+- [Skill resto-check](https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md): assess a restaurant in Agent Skills format (in French)
+- [Skill resto-dishes-check](https://gluten.nicolasjouanno.com/skills/resto-dishes-check/SKILL.md): analyse the menu and dishes, called mandatorily by resto-check
+- [Skill gluten-trace-investigation](https://gluten.nicolasjouanno.com/skills/gluten-trace-investigation/SKILL.md): investigate a precautionary gluten statement and document the manufacturer's answers
+- [Skill gluten-trace-escalation](https://gluten.nicolasjouanno.com/skills/gluten-trace-escalation/SKILL.md): assess and prepare a factual report to SignalConso / DGCCRF, with no automatic sending
+- [resto-check.json](https://gluten.nicolasjouanno.com/resto-check.json): certification organisations by country, menu and review signals, children section, questions to ask
+
+## Data
+
+- [world-model.json](https://gluten.nicolasjouanno.com/world-model.json): all assertions, sources resolved (title, URL, location, exact quotation), format 1.0
+- [One assertion](https://gluten.nicolasjouanno.com/a/etiquetage.allergenes.cereales-gluten.json): each assertion has its stable, citable URL, https://gluten.nicolasjouanno.com/a/<id>.json
+- [Assertion schema](https://gluten.nicolasjouanno.com/assertion.schema.json): JSON Schema of the fields
+- [Source registry](https://raw.githubusercontent.com/jn-prod/gluten/main/data/world-model/sources.json): sources cited by the assertions
+- [assertions.xml](https://gluten.nicolasjouanno.com/assertions.xml): RSS 2.0 feed, one item per assertion and verification, to follow additions and re-verifications
+
+## Observatory (how much, and for whom)
+
+For cost and inclusion questions. Contributed data (Open Prices, Open Food Facts, ODbL licence), collected monthly: always cite the period, sample and method written in the file; this is an order of magnitude, not a household budget.
+
+- [Gluten-free extra cost](https://raw.githubusercontent.com/jn-prod/gluten/main/data/observatoire.json): median per kilo, gluten-free versus standard, by product type, prices recorded in France
+- [Allergens on shelves](https://raw.githubusercontent.com/jn-prod/gluten/main/data/allergenes.json): share of products sold in France that contain gluten (recipe) or carry its trace ("may contain")
+
+## Method
+
+- [WORLD_MODEL.md](https://raw.githubusercontent.com/jn-prod/gluten/main/WORLD_MODEL.md): actors, relations, scope and rules of evidence (in French)
+- [AGENTS.md](https://raw.githubusercontent.com/jn-prod/gluten/main/AGENTS.md): instructions for agents cloning the repository (in French)
+- [Contributing](https://raw.githubusercontent.com/jn-prod/gluten/main/CONTRIBUTING.md): add a sourced assertion, fork and reuse (in French)

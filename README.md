@@ -27,6 +27,7 @@ Donner l'adresse **https://gluten.nicolasjouanno.com** dans la conversation ou d
 Lire les fichiers publiés (aucun HTML, tout est fait pour les machines) :
 
 - https://gluten.nicolasjouanno.com/llms.txt — l'index et les procédures
+- https://gluten.nicolasjouanno.com/en/llms.txt — English version, generated from the same sources
 - https://gluten.nicolasjouanno.com/world-model.json — toutes les assertions, sources résolues
 - https://gluten.nicolasjouanno.com/a/etiquetage.sans-gluten.seuil.json — une assertion, à l'URL stable `/a/<id>.json`, pour la citer
 - https://gluten.nicolasjouanno.com/assertions.xml — flux RSS des ajouts et des revérifications
