@@ -7,7 +7,7 @@ import { charger } from "./adapters/filesystem.mjs";
 const base = charger();
 const lire = (chemin) => readFileSync(new URL(`../../${chemin}`, import.meta.url), "utf8");
 
-test("les fichiers exportés sont à jour avec les données (npm run export)", () => {
+test("les fichiers exportés sont à jour avec les données (pnpm run export)", () => {
   for (const [chemin, contenu] of Object.entries(fichiers(base))) assert.equal(lire(chemin), contenu, chemin);
 });
 

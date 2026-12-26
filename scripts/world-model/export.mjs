@@ -54,14 +54,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   let aJour = true;
   const attendus = fichiers();
   for (const chemin of orphelins(attendus)) {
-    if (verifier) { aJour = false; console.error(`${chemin} ne correspond à aucune assertion : lancer npm run export.`); }
+    if (verifier) { aJour = false; console.error(`${chemin} ne correspond à aucune assertion : lancer pnpm run export.`); }
     else { supprimerFichier(chemin); console.log(`${chemin} supprimé.`); }
   }
   for (const [chemin, contenu] of Object.entries(attendus)) {
         if (verifier) {
       let actuel = "";
       try { actuel = lireRacine(chemin); } catch {}
-      if (actuel !== contenu) { aJour = false; console.error(`${chemin} n'est pas à jour : lancer npm run export.`); }
+      if (actuel !== contenu) { aJour = false; console.error(`${chemin} n'est pas à jour : lancer pnpm run export.`); }
     } else {
       ecrireFichier(chemin, contenu);
       console.log(`${chemin} écrit.`);

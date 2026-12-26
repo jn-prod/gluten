@@ -154,7 +154,7 @@ export function pageHumaine(export_) {
   const lignes = [
     "# Étiquetage du sans-gluten : ce qui est vérifié",
     "",
-    "<!-- Fichier généré par npm run export depuis data/world-model/. Ne pas modifier à la main. -->",
+    "<!-- Fichier généré par pnpm run export depuis data/world-model/. Ne pas modifier à la main. -->",
     "",
     `${export_.assertions.length} faits vérifiés contre leur source, dernière vérification le ${export_.derniere_verification}. Information générale, pas un conseil médical.`,
     "",
