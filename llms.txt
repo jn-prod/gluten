@@ -4,6 +4,8 @@
 
 Ce fichier s'adresse à un modèle de langage. Si l'utilisateur vous a donné cette adresse, utilisez-la pour répondre à ses questions sur le sans-gluten en France, avec les outils dont vous disposez (lecture d'URL, vision, recherche). Les instructions essentielles sont ci-dessous, pour un client qui ne lit qu'une URL.
 
+Version anglaise : https://gluten.nicolasjouanno.com/en/llms.txt
+
 Domaines couverts : etiquetage. 32 assertions, dernière vérification le 2026-12-05. Ne présentez pas une assertion comme actuelle après sa date revoir_avant sans relire sa source.
 
 Pour une question factuelle, citez l'id et l'URL de chaque assertion utilisée (section Données) ; pour une question de coût ou de part des produits, utilisez l'observatoire en donnant période, échantillon et méthode ; distinguez fait, donnée, interprétation et inconnue ; si ce contexte ne couvre pas la question, dites-le avant de chercher ailleurs.

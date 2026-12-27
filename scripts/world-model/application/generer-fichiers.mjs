@@ -4,12 +4,13 @@ export function copiesSkills(lireTexte, skills, dossiers) {
   return Object.fromEntries(skills.flatMap((chemin) => dossiers.map((dossier) => [chemin.replace(/^skills/, dossier), lireTexte(chemin)])));
 }
 
-export function site(export_, table, grille, lireTexte, skills, { llmsTxt, fluxRss, ficheAssertion }) {
+export function site(export_, table, grille, lireTexte, skills, { llmsTxt, llmsTxtEn, fluxRss, ficheAssertion }) {
   const llms = llmsTxt(export_, table, grille);
   const fichiers_ = {
     "docs/.nojekyll": "",
     "docs/CNAME": `${DOMAINE}\n`,
     "docs/llms.txt": llms,
+    "docs/en/llms.txt": llmsTxtEn(export_, table, grille),
     "docs/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
     "docs/assertions.xml": fluxRss(export_),
     "docs/assertion.schema.json": lireTexte("schemas/assertion.schema.json"),
@@ -24,7 +25,7 @@ export function site(export_, table, grille, lireTexte, skills, { llmsTxt, fluxR
   return fichiers_;
 }
 
-export function fichiers({ base, politique, table, grille, lireTexte, skills, dossiers, llmsTxt, fluxRss, ficheAssertion, pageHumaine }) {
+export function fichiers({ base, politique, table, grille, lireTexte, skills, dossiers, llmsTxt, llmsTxtEn, fluxRss, ficheAssertion, pageHumaine }) {
   const erreurs = controler(base);
   if (erreurs.length) throw new Error(`World model invalide :\n${erreurs.join("\n")}`);
   const erreursTable = controlerGlutenCheck(table, base.assertions);
@@ -36,8 +37,9 @@ export function fichiers({ base, politique, table, grille, lireTexte, skills, do
     "export/world-model.json": `${JSON.stringify(export_, null, 2)}\n`,
     "export/assertions.xml": fluxRss(export_),
     "llms.txt": llmsTxt(export_, table, grille),
+    "en/llms.txt": llmsTxtEn(export_, table, grille),
     "knowledge/etiquetage.md": pageHumaine(export_),
-    ...site(export_, table, grille, lireTexte, skills, { llmsTxt, fluxRss, ficheAssertion }),
+    ...site(export_, table, grille, lireTexte, skills, { llmsTxt, llmsTxtEn, fluxRss, ficheAssertion }),
     ...copiesSkills(lireTexte, skills, dossiers),
   };
 }
