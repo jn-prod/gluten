@@ -78,6 +78,15 @@ Un domaine nouveau (remboursement, diagnostic, cantine…) s'ouvre en l'ajoutant
 
 Chaque type d'assertion a un délai de revue (`data/world-model/fraicheur.json`). Quand `pnpm run fraicheur` la signale, relire la source : si la citation est toujours là, mettre `verifie_le` à jour ; sinon, corriger l'énoncé et la citation, ou passer le `statut` à `abroge` avec `valide_jusqu`.
 
+## Retirer une assertion
+
+Une assertion publiée ne disparaît jamais sans trace. Pour la retirer ou la remplacer : la
+supprimer de `data/world-model/assertions.json`, ajouter une entrée au registre
+`data/world-model/retirees.json` (id, statut `retiree` ou `remplacee`, `remplacee_par` si
+remplacée, date, raison), puis régénérer l'export. Son URL stable répond alors une tombstone
+JSON qui dit de ne plus la citer ou pointe vers la remplaçante. Ne jamais réutiliser un id
+retiré, et mettre à jour les règles et skills qui citaient l'assertion.
+
 ## Les procédures et l'observatoire
 
 - **Règles des procédures** (`data/gluten-check/`, `data/resto-check/`) : chaque règle s'appuie sur des assertions ou un organisme cité ; une règle de simple prudence est marquée comme telle. Les tests le vérifient.

@@ -1,0 +1,4 @@
+{
+  "description": "Registre des assertions retirées ou remplacées. Une assertion publiée ne disparaît jamais sans trace : son URL stable /a/<id>.json répond une tombstone générée depuis ce registre (statut, date, raison, remplaçante éventuelle). Ne jamais réutiliser un id retiré.",
+  "retirees": []
+}

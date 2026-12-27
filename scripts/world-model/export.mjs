@@ -18,10 +18,11 @@ const BRUT = "https://raw.githubusercontent.com/jn-prod/gluten/main";
 const politique = chargerPolitique();
 export const copiesSkills = () => genererCopiesSkills(lireRacine, SKILLS, DOSSIERS_SKILLS);
 export function site(export_, table = chargerGlutenCheck(), grille = chargerRestoCheck()) { return genererSite(export_, table, grille, lireRacine, SKILLS, { llmsTxt, llmsTxtEn, fluxRss, ficheAssertion }); }
-export function fichiers(base = charger()) { return genererFichiers({ base, politique, table: chargerGlutenCheck(), grille: chargerRestoCheck(), lireTexte: lireRacine, skills: SKILLS, dossiers: DOSSIERS_SKILLS, llmsTxt, llmsTxtEn, fluxRss, ficheAssertion, pageHumaine }); }
+export function fichiers(base = charger()) { return genererFichiers({ base, politique, table: chargerGlutenCheck(), grille: chargerRestoCheck(), retirees: chargerRetirees(), lireTexte: lireRacine, skills: SKILLS, dossiers: DOSSIERS_SKILLS, llmsTxt, llmsTxtEn, fluxRss, ficheAssertion, pageHumaine }); }
 export function orphelins(attendus) { return calculerOrphelins(attendus, listerDocsA()); }
 export const exporter = (base) => exporterPur(base, politique);
 export const chargerGlutenCheck = () => JSON.parse(lireRacine("data/gluten-check/regles.json"));
+export const chargerRetirees = () => JSON.parse(lireRacine("data/world-model/retirees.json"));
 export const chargerRestoCheck = () => ({
   ...JSON.parse(lireRacine("data/resto-check/regles.json")),
   certifications: JSON.parse(lireRacine("data/resto-check/certifications.json")),

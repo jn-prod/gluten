@@ -122,3 +122,40 @@ export function exporter({ assertions, sources }, politique) {
 export const SKILL_REFERENCE = "skills/gluten-reference/SKILL.md";
 export const SKILL_TRACE = "skills/gluten-trace-investigation/SKILL.md";
 export const SKILL_ESCALATION = "skills/gluten-trace-escalation/SKILL.md";
+
+// Tombstones : une assertion retirée ou remplacée garde son URL stable, qui répond
+// statut, date, raison et remplaçante éventuelle, générés depuis le registre
+// data/world-model/retirees.json. Un id retiré ne doit jamais être réutilisé.
+export function controlerRetirees(registre, assertions) {
+  const erreurs = [];
+  const actives = new Set(assertions.map(({ id }) => id));
+  const ids = new Set();
+  for (const entree of registre.retirees ?? []) {
+    if (ids.has(entree.id)) erreurs.push(`retirees ${entree.id} : id en double`);
+    ids.add(entree.id);
+    if (actives.has(entree.id)) erreurs.push(`retirees ${entree.id} : encore active, retirer l'assertion ou l'entrée du registre`);
+    if (!["retiree", "remplacee"].includes(entree.statut)) erreurs.push(`retirees ${entree.id} : statut inconnu ${entree.statut}`);
+    if (entree.statut === "remplacee" && !actives.has(entree.remplacee_par)) erreurs.push(`retirees ${entree.id} : remplaçante inconnue ou inactive ${entree.remplacee_par}`);
+    if (entree.statut === "retiree" && entree.remplacee_par) erreurs.push(`retirees ${entree.id} : statut retiree avec remplaçante, utiliser remplacee`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(entree.date ?? "")) erreurs.push(`retirees ${entree.id} : date requise (AAAA-MM-JJ)`);
+    if (!entree.raison || entree.raison.length < 10) erreurs.push(`retirees ${entree.id} : raison requise`);
+  }
+  return erreurs;
+}
+
+export function tombstone(export_, entree) {
+  return {
+    format: export_.format,
+    url: urlAssertion(entree.id),
+    licence: export_.licence,
+    id: entree.id,
+    statut: entree.statut,
+    remplacee_par: entree.remplacee_par ?? null,
+    remplacee_par_url: entree.remplacee_par ? urlAssertion(entree.remplacee_par) : null,
+    date: entree.date,
+    raison: entree.raison,
+    message: entree.statut === "remplacee"
+      ? `Assertion remplacée par ${entree.remplacee_par} : citer la remplaçante.`
+      : "Assertion retirée : ne plus la citer.",
+  };
+}
