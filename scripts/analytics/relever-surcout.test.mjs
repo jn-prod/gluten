@@ -9,6 +9,6 @@ test("le cas d'utilisation calcule un relevé avec les ports injectés", async (
     prixEnFrance: async () => [],
   });
   assert.equal(releve.generated_at, "2026-12-01T00:00:00.000Z");
-  assert.equal(releve.produits.length, 3);
-  assert.deepEqual(categories, ["en:spaghetti", "en:penne", "en:fusilli", "en:sliced-breads", "en:flours"]);
+  assert.equal(releve.produits.length, 6);
+  assert.deepEqual(categories, ["en:spaghetti", "en:penne", "en:fusilli", "en:sliced-breads", "en:flours", "en:biscuits", "en:breakfast-cereals", "en:meals"]);
 });

@@ -10,6 +10,7 @@ test("le cas d'utilisation injecte le client, l'attente et l'horloge", async () 
     maintenant: () => "2026-12-01T00:00:00.000Z",
   });
   assert.equal(releve.generated_at, "2026-12-01T00:00:00.000Z");
+  assert.deepEqual(releve.periode, { depuis: "2026-12-01", jusqu: "2026-12-01" });
   assert.equal(appels, 1 + 14 * 2);
   assert.equal(pauses, 14 * 2);
   assert.equal(releve.allergenes.length, 14);

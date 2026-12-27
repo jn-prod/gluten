@@ -4,6 +4,9 @@ const TYPES = [
   { type: "Pâtes (spaghetti, penne, fusilli)", categories: ["en:spaghetti", "en:penne", "en:fusilli"] },
   { type: "Pain de mie", categories: ["en:sliced-breads"] },
   { type: "Farine", categories: ["en:flours"], standard: "en:wheat-flours" },
+  { type: "Biscuits", categories: ["en:biscuits"] },
+  { type: "Céréales de petit-déjeuner", categories: ["en:breakfast-cereals"] },
+  { type: "Plats préparés", categories: ["en:meals"] },
 ];
 
 async function enParallele(elements, travail, limite) {
@@ -18,7 +21,7 @@ async function enParallele(elements, travail, limite) {
   return resultats;
 }
 
-export async function releverSurcout({ produitsDeCategorie, prixEnFrance, maintenant = () => new Date().toISOString(), parallele = 8 }) {
+export async function releverSurcout({ produitsDeCategorie, prixEnFrance, maintenant = () => new Date().toISOString(), parallele = 4 }) {
   const generatedAt = maintenant();
   const periode = fenetre(generatedAt);
   const produits = [];

@@ -9,8 +9,8 @@ test("couvre les 14 allergènes réglementaires", () => {
 
 test("les traces excluent les produits qui ont l'allergène dans la recette", () => {
   const { recette, traces } = requetes("en:gluten");
-  assert.equal(recette, `${BASE} AND allergens_tags:"en:gluten"`);
-  assert.match(traces, /traces_tags:"en:gluten" AND NOT allergens_tags:"en:gluten"$/);
+  assert.equal(recette, `${BASE} AND allergens:"en:gluten"`);
+  assert.match(traces, /traces:"en:gluten" AND NOT allergens:"en:gluten"$/);
 });
 
 test("calcule les parts et trie par part totale", () => {

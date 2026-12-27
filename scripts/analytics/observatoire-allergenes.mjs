@@ -6,5 +6,5 @@ import { attendre } from "./adapters/timer.mjs";
 import { compterEnFrance } from "./openfoodfacts.mjs";
 
 const releve = await releverAllergenes({ compterEnFrance, attendre });
-await ecrireJson("../../data/allergenes.json", releve);
+await ecrireJson("data/allergenes.json", releve);
 console.log(releve.allergenes.map((a) => `${a.allergene} : ${a.part_recette} % recette, ${a.part_traces} % traces`).join("\n"));

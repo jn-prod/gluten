@@ -33,6 +33,6 @@ test("réessaie puis remonte l'échec du service", async () => {
     appels += 1;
     return repondre({}, false);
   };
-  await assert.rejects(prixEnFrance({ code: "1", depuis: "a", jusqu: "b", fetchImpl }), /HTTP 503/);
-  assert.equal(appels, 3);
+  await assert.rejects(prixEnFrance({ code: "1", depuis: "a", jusqu: "b", fetchImpl, pause: async () => {} }), /HTTP 503/);
+  assert.equal(appels, 4);
 });
