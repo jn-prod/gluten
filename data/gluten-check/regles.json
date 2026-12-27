@@ -18,6 +18,7 @@
       ],
       "verdict": "probable-sans-gluten",
       "explication": "La mention « sans gluten » n'est autorisée que jusqu'à 20 mg/kg de gluten dans le produit vendu.",
+      "explication_en": "The \"gluten-free\" claim is only allowed up to 20 mg/kg of gluten in the product as sold.",
       "assertions": [
         "etiquetage.sans-gluten.seuil",
         "etiquetage.mentions.liste-fermee",
@@ -34,6 +35,7 @@
       ],
       "verdict": "probable-sans-gluten",
       "explication": "L'épi barré impose une analyse annuelle de chaque produit par un laboratoire indépendant et un audit du site de fabrication.",
+      "explication_en": "The Crossed Grain symbol requires annual testing of each product by an independent laboratory and an audit of the manufacturing site.",
       "assertions": [
         "etiquetage.epi-barre.exigences",
         "etiquetage.epi-barre.propriete"
@@ -47,6 +49,7 @@
       ],
       "verdict": "contient",
       "explication": "« Très faible teneur en gluten » autorise jusqu'à 100 mg/kg : ce n'est pas un produit sans gluten.",
+      "explication_en": "\"Very low gluten content\" allows up to 100 mg/kg: this is not a gluten-free product.",
       "assertions": [
         "etiquetage.tres-faible-teneur.seuil"
       ]
@@ -78,6 +81,7 @@
       ],
       "verdict": "contient",
       "explication": "Blé (dont épeautre et Khorasan), seigle, orge, leurs hybrides et les produits à base de ces céréales sont des céréales contenant du gluten.",
+      "explication_en": "Wheat (including spelt and Khorasan wheat), rye, barley, their hybridised strains and products made from these cereals are cereals containing gluten.",
       "assertions": [
         "etiquetage.allergenes.cereales-gluten",
         "etiquetage.gluten.definition"
@@ -95,6 +99,7 @@
       ],
       "verdict": "contient",
       "explication": "Le malt vient en général de l'orge, céréale à gluten. Seuls les sirops de glucose à base d'orge sont exclus de l'allergène, pas le malt.",
+      "explication_en": "Malt generally comes from barley, a gluten cereal. Only barley-based glucose syrups are exempt from the allergen, not malt.",
       "assertions": [
         "etiquetage.allergenes.cereales-gluten",
         "etiquetage.allergenes.exceptions-gluten"
@@ -108,6 +113,7 @@
       ],
       "verdict": "contient",
       "explication": "L'amidon de blé est un produit à base de blé. Seule exception : un produit qui porte aussi la mention « sans gluten » (amidon traité, au plus 20 mg/kg) ; appliquer alors la règle mention.sans-gluten.",
+      "explication_en": "Wheat starch is a product made from wheat. Sole exception: a product that also carries the \"gluten-free\" claim (treated starch, at most 20 mg/kg); then apply rule mention.sans-gluten.",
       "assertions": [
         "etiquetage.allergenes.cereales-gluten",
         "etiquetage.sans-gluten.seuil"
@@ -123,6 +129,7 @@
       ],
       "verdict": "doute",
       "explication": "La plupart des personnes intolérantes au gluten consomment l'avoine sans effet nocif, mais elle est souvent contaminée par le blé, le seigle ou l'orge. Dans un produit présenté comme sans gluten, l'avoine doit être produite pour éviter cette contamination et rester sous 20 mg/kg ; sinon, doute.",
+      "explication_en": "Most people intolerant to gluten consume oats without adverse effects, but oats are often contaminated by wheat, rye or barley. In a product presented as gluten-free, oats must be produced to avoid this contamination and stay below 20 mg/kg; otherwise, doubt.",
       "assertions": [
         "etiquetage.avoine.condition",
         "etiquetage.avoine.tolerance",
@@ -141,6 +148,7 @@
       ],
       "verdict": "probable-sans-gluten",
       "explication": "Ces dérivés sont exclus de l'allergène « céréales contenant du gluten » par l'annexe II du règlement INCO.",
+      "explication_en": "These derivatives are exempt from the \"cereals containing gluten\" allergen under Annex II of the INCO regulation.",
       "assertions": [
         "etiquetage.allergenes.exceptions-gluten"
       ]
@@ -155,6 +163,7 @@
       ],
       "verdict": "doute",
       "explication": "Une farine ou des céréales sans espèce indiquée : si c'est du blé, du seigle ou de l'orge, la céréale doit être nommée et mise en évidence. Une étiquette qui ne la nomme pas est soit incomplète, soit mal lue : vérifier la photo ou le code-barres.",
+      "explication_en": "A flour or cereals with no species named: if it is wheat, rye or barley, the cereal must be named and emphasised. A label that does not name it is either incomplete or misread: check the photo or the barcode.",
       "assertions": [
         "etiquetage.allergenes.mention-obligatoire",
         "etiquetage.allergenes.mise-en-evidence",
@@ -175,6 +184,7 @@
       ],
       "verdict": "probable-sans-gluten",
       "explication": "Un ingrédient issu d'une céréale à gluten et présent dans le produit fini doit être déclaré comme allergène. Sans céréale nommée ni mise en évidence, l'étiquette ne signale pas de gluten. Si l'étiquette est illisible, incomplète ou étrangère, passer en doute.",
+      "explication_en": "An ingredient derived from a gluten cereal and present in the finished product must be declared as an allergen. With no cereal named or emphasised, the label does not signal gluten. If the label is illegible, incomplete or foreign, treat as doubt.",
       "assertions": [
         "etiquetage.allergenes.mention-obligatoire",
         "etiquetage.allergenes.mise-en-evidence"
@@ -202,6 +212,7 @@
       ],
       "verdict": "probable-sans-gluten",
       "explication": "Ces ingrédients ne figurent pas parmi les céréales contenant du gluten. Le sarrasin, ou blé noir, n'est pas du blé. Ils peuvent toutefois être contaminés en culture ou en usine : voir les traces.",
+      "explication_en": "These ingredients are not among the cereals containing gluten. Buckwheat (blé noir in French) is not wheat. They can however be contaminated in the field or factory: see traces.",
       "assertions": [
         "etiquetage.allergenes.cereales-gluten"
       ]
@@ -220,6 +231,7 @@
       ],
       "verdict": "doute",
       "explication": "La mention « peut contenir » est volontaire : le règlement INCO charge la Commission d'en fixer les règles, et toute information volontaire ne doit pas induire en erreur. Elle signale un risque de contamination sans en donner le niveau ; pour une personne cœliaque, mieux vaut éviter le produit sauf mention « sans gluten » ou épi barré.",
+      "explication_en": "The \"may contain\" statement is voluntary: the INCO regulation charges the Commission with setting its rules, and voluntary information must not mislead. It signals a contamination risk without giving its level; for a person with coeliac disease, avoid the product unless it carries the \"gluten-free\" claim or the Crossed Grain symbol.",
       "assertions": [
         "etiquetage.peut-contenir.habilitation",
         "etiquetage.information-volontaire.exigences"
@@ -237,6 +249,7 @@
       ],
       "verdict": "doute",
       "explication": "Pour un produit non préemballé, il n'y a pas de liste d'ingrédients sur le produit, mais l'information sur les allergènes reste obligatoire et, en restauration, doit être disponible par écrit : la demander.",
+      "explication_en": "For a non-prepacked product there is no ingredient list on the product, but allergen information remains mandatory and, in restaurants, must be available in writing: ask for it.",
       "assertions": [
         "etiquetage.allergenes.non-preemballe",
         "etiquetage.allergenes.restauration-ecrit"

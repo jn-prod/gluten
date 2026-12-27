@@ -8,6 +8,7 @@ Ce dépôt est une base de référence sur le sans-gluten en France et dans l'UE
 - **Chiffres** : `data/observatoire.json` et `data/allergenes.json` ; toujours préciser période, échantillon et méthode.
 - **Procédures** : `skills/gluten-reference/`, `skills/gluten-check/`, `skills/resto-check/`, `skills/resto-dishes-check/`, `skills/gluten-trace-investigation/` et `skills/gluten-trace-escalation/`. Les deux derniers partagent le schéma `schemas/trace-investigation.schema.json`. Les copies dans `.agents/skills/` et `.claude/skills/` sont générées.
 - **Contexte** : `WORLD_MODEL.md` et `knowledge/` (notes et hypothèses, pas des faits établis).
+- **Évaluation** : `data/evaluation/cas.json` (cas dorés, schéma `schemas/evaluation.schema.json`, protocole `EVALUATION.md`), publié en `docs/evaluation.json` par l'export.
 - `export/`, `llms.txt`, `docs/skills/`, `.agents/skills/` et `.claude/skills/` sont générés depuis les sources canoniques.
 
 ### Source canonique et distribution des skills

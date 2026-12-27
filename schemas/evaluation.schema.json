@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cas dorés d'évaluation agent Gluten",
+  "type": "object",
+  "required": ["format", "description", "licence", "verdicts", "cas"],
+  "properties": {
+    "format": { "type": "string" },
+    "description": { "type": "string" },
+    "licence": { "type": "string" },
+    "verdicts": {
+      "type": "object",
+      "required": ["produit", "restaurant", "reference"],
+      "properties": {
+        "produit": { "type": "array", "items": { "type": "string" } },
+        "restaurant": { "type": "array", "items": { "type": "string" } },
+        "reference": { "type": "array" }
+      }
+    },
+    "cas": {
+      "type": "array",
+      "minItems": 20,
+      "items": {
+        "type": "object",
+        "required": ["id", "categorie", "question", "contexte", "verdict_attendu", "regles_attendues", "assertions_attendues", "reponse_doit_contenir", "reponse_ne_doit_pas_contenir"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]+\\.[a-z0-9-]+$" },
+          "categorie": { "enum": ["produit", "restaurant", "reference"] },
+          "question": { "type": "string" },
+          "contexte": { "type": "string" },
+          "verdict_attendu": { "type": ["string", "null"] },
+          "regles_attendues": { "type": "array", "items": { "type": "string" } },
+          "assertions_attendues": { "type": "array", "items": { "type": "string" } },
+          "reponse_doit_contenir": { "type": "array", "items": { "type": "string" } },
+          "reponse_ne_doit_pas_contenir": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

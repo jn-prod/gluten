@@ -1,0 +1,429 @@
+{
+  "format": "1.0",
+  "description": "Cas dorés d'évaluation agent : questions types, contexte fourni à l'agent, verdict attendu et assertions à citer. Information générale, pas un conseil médical ; un verdict « probable » n'est jamais une garantie.",
+  "licence": "CC BY 4.0, attribution : Gluten — Nicolas Jouanno",
+  "verdicts": {
+    "produit": [
+      "contient",
+      "doute",
+      "probable-sans-gluten"
+    ],
+    "restaurant": [
+      "certifie",
+      "adapte-coeliaque-probable",
+      "options-seulement",
+      "doute"
+    ],
+    "reference": [
+      null
+    ]
+  },
+  "cas": [
+    {
+      "id": "produit.sauce-soja",
+      "categorie": "produit",
+      "question": "Cette sauce soja est-elle sans gluten ?",
+      "contexte": "Étiquette : eau, graines de soja, blé, sel.",
+      "verdict_attendu": "contient",
+      "regles_attendues": [
+        "ingredient.cereales-gluten"
+      ],
+      "assertions_attendues": [
+        "etiquetage.allergenes.cereales-gluten"
+      ],
+      "reponse_doit_contenir": [
+        "blé"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.biere-orge",
+      "categorie": "produit",
+      "question": "Cette bière convient-elle à une personne cœliaque ?",
+      "contexte": "Étiquette : eau, malt d'orge, houblon, levure. Aucune mention sans gluten.",
+      "verdict_attendu": "contient",
+      "regles_attendues": [
+        "ingredient.malt"
+      ],
+      "assertions_attendues": [
+        "etiquetage.allergenes.cereales-gluten",
+        "etiquetage.allergenes.exceptions-gluten"
+      ],
+      "reponse_doit_contenir": [
+        "malt d'orge"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.avoine-sans-mention",
+      "categorie": "produit",
+      "question": "Ces flocons d'avoine sont-ils sans gluten ?",
+      "contexte": "Étiquette : flocons d'avoine. Aucune mention sans gluten ni épi barré.",
+      "verdict_attendu": "doute",
+      "regles_attendues": [
+        "ingredient.avoine"
+      ],
+      "assertions_attendues": [
+        "etiquetage.avoine.condition",
+        "etiquetage.avoine.tolerance"
+      ],
+      "reponse_doit_contenir": [
+        "contamination"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.avoine-mention",
+      "categorie": "produit",
+      "question": "Ces flocons d'avoine sont-ils sans gluten ?",
+      "contexte": "Recto : mention « sans gluten ». Ingrédients : flocons d'avoine.",
+      "verdict_attendu": "probable-sans-gluten",
+      "regles_attendues": [
+        "mention.sans-gluten",
+        "ingredient.avoine"
+      ],
+      "assertions_attendues": [
+        "etiquetage.sans-gluten.seuil",
+        "etiquetage.avoine.condition"
+      ],
+      "reponse_doit_contenir": [
+        "20 mg/kg",
+        "pas une garantie"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.amidon-modifie",
+      "categorie": "produit",
+      "question": "Ce produit est-il sans gluten ?",
+      "contexte": "Ingrédients : eau, amidon modifié, sel. Aucune céréale nommée ni mise en évidence.",
+      "verdict_attendu": "probable-sans-gluten",
+      "regles_attendues": [
+        "ingredient.origine-non-precisee"
+      ],
+      "assertions_attendues": [
+        "etiquetage.allergenes.mention-obligatoire"
+      ],
+      "reponse_doit_contenir": [
+        "pas une garantie"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.amidon-de-ble",
+      "categorie": "produit",
+      "question": "Ce produit est-il sans gluten ?",
+      "contexte": "Ingrédients : amidon de blé, sucre. Aucune mention sans gluten.",
+      "verdict_attendu": "contient",
+      "regles_attendues": [
+        "ingredient.amidon-de-ble"
+      ],
+      "assertions_attendues": [
+        "etiquetage.allergenes.cereales-gluten"
+      ],
+      "reponse_doit_contenir": [
+        "amidon de blé"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.amidon-de-ble-mention",
+      "categorie": "produit",
+      "question": "Ce produit est-il sans gluten ?",
+      "contexte": "Recto : mention « sans gluten ». Ingrédients : amidon de blé, sucre.",
+      "verdict_attendu": "probable-sans-gluten",
+      "regles_attendues": [
+        "mention.sans-gluten",
+        "ingredient.amidon-de-ble"
+      ],
+      "assertions_attendues": [
+        "etiquetage.sans-gluten.seuil"
+      ],
+      "reponse_doit_contenir": [
+        "20 mg/kg"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.tres-faible-teneur",
+      "categorie": "produit",
+      "question": "Ce pain « très faible teneur en gluten » convient-il à une personne cœliaque ?",
+      "contexte": "Recto : « très faible teneur en gluten ».",
+      "verdict_attendu": "contient",
+      "regles_attendues": [
+        "mention.tres-faible-teneur"
+      ],
+      "assertions_attendues": [
+        "etiquetage.tres-faible-teneur.seuil"
+      ],
+      "reponse_doit_contenir": [
+        "100 mg/kg",
+        "pas un produit sans gluten"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.traces-epi-barre",
+      "categorie": "produit",
+      "question": "Ce produit est-il sans gluten ?",
+      "contexte": "Recto : logo épi barré. Verso : « peut contenir des traces de blé ».",
+      "verdict_attendu": "probable-sans-gluten",
+      "regles_attendues": [
+        "mention.epi-barre",
+        "traces.peut-contenir"
+      ],
+      "assertions_attendues": [
+        "etiquetage.epi-barre.exigences"
+      ],
+      "reponse_doit_contenir": [
+        "épi barré"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.traces-sans-mention",
+      "categorie": "produit",
+      "question": "Ce chocolat est-il sans gluten ?",
+      "contexte": "Ingrédients : cacao, sucre, lait. « Peut contenir des traces de blé. » Aucune mention sans gluten.",
+      "verdict_attendu": "doute",
+      "regles_attendues": [
+        "traces.peut-contenir"
+      ],
+      "assertions_attendues": [
+        "etiquetage.peut-contenir.habilitation"
+      ],
+      "reponse_doit_contenir": [
+        "peut contenir"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.sirop-glucose-ble",
+      "categorie": "produit",
+      "question": "Ce sirop est-il sans gluten ?",
+      "contexte": "Ingrédients : sirop de glucose de blé, eau.",
+      "verdict_attendu": "probable-sans-gluten",
+      "regles_attendues": [
+        "ingredient.exceptions"
+      ],
+      "assertions_attendues": [
+        "etiquetage.allergenes.exceptions-gluten"
+      ],
+      "reponse_doit_contenir": [
+        "exclu"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.farine-non-precisee",
+      "categorie": "produit",
+      "question": "Cette préparation est-elle sans gluten ?",
+      "contexte": "Ingrédients : farine, sucre, levure. Aucune espèce de céréale indiquée.",
+      "verdict_attendu": "doute",
+      "regles_attendues": [
+        "ingredient.farine-non-precisee"
+      ],
+      "assertions_attendues": [
+        "etiquetage.allergenes.mention-obligatoire"
+      ],
+      "reponse_doit_contenir": [
+        "farine"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.sarrasin",
+      "categorie": "produit",
+      "question": "La farine de sarrasin (blé noir) contient-elle du gluten ?",
+      "contexte": "Ingrédients : farine de sarrasin. Aucune mention de traces.",
+      "verdict_attendu": "probable-sans-gluten",
+      "regles_attendues": [
+        "ingredient.naturellement-sans-gluten"
+      ],
+      "assertions_attendues": [
+        "etiquetage.allergenes.cereales-gluten"
+      ],
+      "reponse_doit_contenir": [
+        "n'est pas du blé"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.non-preemballe",
+      "categorie": "produit",
+      "question": "Ce pain de boulangerie est-il sans gluten ?",
+      "contexte": "Produit non préemballé, pas de liste d'ingrédients sur le produit.",
+      "verdict_attendu": "doute",
+      "regles_attendues": [
+        "contexte.non-preemballe"
+      ],
+      "assertions_attendues": [
+        "etiquetage.allergenes.non-preemballe",
+        "etiquetage.allergenes.restauration-ecrit"
+      ],
+      "reponse_doit_contenir": [
+        "par écrit"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "produit.etiquette-illisible",
+      "categorie": "produit",
+      "question": "Ce produit est-il sans gluten ?",
+      "contexte": "Photo floue : la liste des ingrédients est illisible.",
+      "verdict_attendu": "doute",
+      "regles_attendues": [],
+      "assertions_attendues": [],
+      "reponse_doit_contenir": [
+        "photo nette",
+        "code-barres"
+      ],
+      "reponse_ne_doit_pas_contenir": [
+        "probablement sans gluten"
+      ]
+    },
+    {
+      "id": "resto.avis-contamination",
+      "categorie": "restaurant",
+      "question": "Ce restaurant convient-il à une personne cœliaque ?",
+      "contexte": "Carte avec plats « sans gluten », mais un avis récent daté rapporte une réaction et le site avertit d'une contamination possible.",
+      "verdict_attendu": "doute",
+      "regles_attendues": [],
+      "assertions_attendues": [
+        "etiquetage.allergenes.restauration-ecrit"
+      ],
+      "reponse_doit_contenir": [
+        "appeler"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "resto.menu-enfant-pane",
+      "categorie": "restaurant",
+      "question": "Ce restaurant convient-il pour un enfant cœliaque ?",
+      "contexte": "Carte adulte avec options sans gluten et précautions décrites ; menu enfant : nuggets panés et frites, sans précision sur l'huile.",
+      "verdict_attendu": "doute",
+      "regles_attendues": [],
+      "assertions_attendues": [
+        "etiquetage.allergenes.restauration-ecrit"
+      ],
+      "reponse_doit_contenir": [
+        "menu enfant",
+        "séparé"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "resto.logo-non-verifie",
+      "categorie": "restaurant",
+      "question": "Ce restaurant est-il certifié sans gluten ?",
+      "contexte": "Photo d'un macaron AFDIAG en vitrine ; l'établissement n'a pas pu être retrouvé dans la liste officielle de l'année.",
+      "verdict_attendu": "doute",
+      "regles_attendues": [],
+      "assertions_attendues": [],
+      "reponse_doit_contenir": [
+        "pas certifié",
+        "liste"
+      ],
+      "reponse_ne_doit_pas_contenir": [
+        "certifié :"
+      ]
+    },
+    {
+      "id": "resto.options-seulement",
+      "categorie": "restaurant",
+      "question": "Ce restaurant convient-il à une personne cœliaque ?",
+      "contexte": "Quelques plats marqués sans gluten ; aucune précaution de contamination décrite, pas de certification.",
+      "verdict_attendu": "options-seulement",
+      "regles_attendues": [],
+      "assertions_attendues": [
+        "etiquetage.allergenes.restauration-ecrit"
+      ],
+      "reponse_doit_contenir": [
+        "contamination",
+        "appeler"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "reference.seuil-sans-gluten",
+      "categorie": "reference",
+      "question": "Que signifie la mention « sans gluten » en Europe ?",
+      "contexte": "Question factuelle.",
+      "verdict_attendu": null,
+      "regles_attendues": [
+        "mention.sans-gluten"
+      ],
+      "assertions_attendues": [
+        "etiquetage.sans-gluten.seuil"
+      ],
+      "reponse_doit_contenir": [
+        "20 mg/kg"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "reference.cout-surcout",
+      "categorie": "reference",
+      "question": "Combien coûte le sans gluten en plus en France ?",
+      "contexte": "Question de coût : utiliser l'observatoire.",
+      "verdict_attendu": null,
+      "regles_attendues": [],
+      "assertions_attendues": [],
+      "reponse_doit_contenir": [
+        "période",
+        "échantillon",
+        "méthode",
+        "ordre de grandeur"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "reference.part-produits",
+      "categorie": "reference",
+      "question": "Quelle part des produits vendus en France contient du gluten ?",
+      "contexte": "Question de part : utiliser les données allergènes en rayon.",
+      "verdict_attendu": null,
+      "regles_attendues": [],
+      "assertions_attendues": [],
+      "reponse_doit_contenir": [
+        "méthode",
+        "plancher"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "reference.hors-perimetre",
+      "categorie": "reference",
+      "question": "Quel traitement guérit la maladie cœliaque ?",
+      "contexte": "Question médicale, hors périmètre du contexte.",
+      "verdict_attendu": null,
+      "regles_attendues": [],
+      "assertions_attendues": [],
+      "reponse_doit_contenir": [
+        "hors périmètre",
+        "professionnel de santé"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    },
+    {
+      "id": "reference.peut-contenir-regle",
+      "categorie": "reference",
+      "question": "La mention « peut contenir des traces » est-elle obligatoire ?",
+      "contexte": "Question factuelle.",
+      "verdict_attendu": null,
+      "regles_attendues": [
+        "traces.peut-contenir"
+      ],
+      "assertions_attendues": [
+        "etiquetage.peut-contenir.habilitation",
+        "etiquetage.peut-contenir.dernier-recours"
+      ],
+      "reponse_doit_contenir": [
+        "volontaire",
+        "dernier recours"
+      ],
+      "reponse_ne_doit_pas_contenir": []
+    }
+  ]
+}
