@@ -50,14 +50,11 @@ jobs:
       - name: Installer les dépendances
         run: pnpm install --frozen-lockfile
 
-      - name: Régénérer les exports versionnés
-        run: pnpm run export
+      - name: Vérifier que les exports versionnés sont à jour
+        run: pnpm run export -- --check
 
       - name: Tests unitaires et architecture
         run: pnpm test
-
-      - name: Vérifier que les exports sont à jour
-        run: pnpm run export -- --check
 
       - name: Vérifier les documents et instructions
         run: pnpm run check:documents
