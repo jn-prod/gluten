@@ -7,6 +7,15 @@ description: Vérifier si un produit alimentaire vendu en France ou dans l'UE co
 
 Répondre à « ce produit est-il sans gluten ? » avec la table de décision du world model Gluten : https://gluten.nicolasjouanno.com/gluten-check.json. Chaque règle cite les assertions qui la fondent (https://gluten.nicolasjouanno.com/a/<id>.json).
 
+## Contrat de données
+
+Ce domaine est une compétence sans état personnel : il ne se connecte à aucun compte et ne stocke rien sur l'utilisateur. Si l'utilisateur a déclaré une **mémoire externe** à son LLM (locale, GitHub, API, MCP, serveur…), c'est le LLM hôte qui s'y connecte et qui en lit les entrées ; à défaut, les mêmes informations sont demandées en conversation, sans les redemander si elles y figurent déjà.
+
+- **Entrées déclarées, lues par le LLM hôte** : le statut déclaré, les produits et lieux vérifiés et le contexte de déplacement (pays d'achat, voyage) consignés dans la mémoire externe, lorsqu'ils y figurent. L'étiquette ou le code-barres de la demande reste l'entrée principale ; ne pas redemander un statut déjà déclaré.
+- **Produit** : une vérification datée du produit (verdict, raisons, sources, date de vérification ci-dessous). La proposer à la mémoire externe comme vérification datée réutilisable ; l'écriture n'a lieu que sur approbation de l'utilisateur, par le LLM hôte.
+- **Consentement d'accès ≠ approbation d'action** : le consentement d'accès à la mémoire externe est donné par l'utilisateur à son LLM hôte, qui établit la connexion ; ce domaine ne le recueille pas et n'accède à rien par lui-même. L'approbation d'action (écrire dans la mémoire externe, envoyer un message, déposer un signalement) est distincte et se demande au cas par cas, avant l'action.
+- **Sans stockage côté domaine** : Gluten ne stocke ni statut, ni lieux, ni contexte, ni résultat personnel ; il déclare la compétence, le LLM hôte lit, propose et, sur approbation, écrit.
+
 ## Procédure
 
 1. **Demander une photo nette de l'étiquette** : la liste des ingrédients, et le recto si une mention ou un logo y figure (« sans gluten », épi barré). Si l'utilisateur donne déjà le nom ou le code-barres, passer à l'étape 4 en parallèle.
@@ -24,6 +33,7 @@ Répondre à « ce produit est-il sans gluten ? » avec la table de décision du
 ## Format de réponse
 
 - **Verdict** : Contient du gluten / Doute / Probablement sans gluten.
+- **Date de vérification** : la date du jour de la vérification, si la source le permet — distinguer la date de consultation de l'étiquette ou d'Open Food Facts et, si elle est connue, la date de la source elle-même (photo, fiche produit) ; si aucune date de source n'est connue, écrire « date de source inconnue » sans en inventer une.
 - **Pourquoi** : les ingrédients ou mentions décisifs, cités tels qu'écrits.
 - **Sources** : les ids de règles et d'assertions utilisés, avec leurs URL.
 - **À faire** : selon le cas, chercher l'épi barré, demander le code-barres, interroger le fabricant, ou demander l'information écrite sur les allergènes (boulangerie, restaurant).

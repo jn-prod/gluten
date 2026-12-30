@@ -5,6 +5,16 @@ description: Investiguer une mention de précaution concernant le gluten (« peu
 
 # Investigation des mentions de précaution liées au gluten
 
+## Contrat de données
+
+Ce domaine est une compétence sans état personnel : il ne se connecte à aucun compte et ne stocke rien sur l'utilisateur. Si l'utilisateur a déclaré une **mémoire externe** à son LLM (locale, GitHub, API, MCP, serveur…), c'est le LLM hôte qui s'y connecte et qui en lit les entrées ; à défaut, les mêmes informations sont demandées en conversation, sans les redemander si elles y figurent déjà.
+
+- **Entrées déclarées, lues par le LLM hôte** : le statut déclaré, les lieux vérifiés (lieu et pays d'achat, produits déjà vérifiés) et le contexte de déplacement consignés dans la mémoire externe, lorsqu'ils y figurent, ainsi que tout dossier d'investigation antérieur qui y serait conservé.
+- **Produit** : une investigation datée (faits, déclarations du fabricant, inconnues, statut normalisé) et le dossier structuré correspondant. Les proposer à la mémoire externe comme vérification datée ; l'écriture n'a lieu que sur approbation de l'utilisateur, par le LLM hôte.
+- **Destination du dossier d'investigation** : la mémoire externe déclarée par l'utilisateur, écrite par le LLM hôte sur approbation. Ce domaine ne stocke aucun dossier ; sans mémoire externe ni approbation, le dossier est seulement restitué en conversation. Une éventuelle publication est un acte séparé, expurgé et consenti (voir « Vie privée et sécurité »).
+- **Consentement d'accès ≠ approbation d'action** : le consentement d'accès à la mémoire externe est donné par l'utilisateur à son LLM hôte, qui établit la connexion ; ce domaine ne le recueille pas et n'accède à rien par lui-même. L'approbation d'action (écrire dans la mémoire externe, envoyer un message, déposer un signalement) est distincte et se demande au cas par cas, avant l'action.
+- **Sans stockage côté domaine** : Gluten ne stocke ni statut, ni lieux, ni contexte, ni résultat personnel ; il déclare la compétence, le LLM hôte lit, propose et, sur approbation, écrit.
+
 ## Objectif et limites
 
 Établir ce qui est connu, ce qui est déclaré par le fabricant et ce qui reste inconnu au sujet d'un risque de présence fortuite de gluten. La mention n'est ni une preuve qu'une contamination s'est produite, ni une preuve que le produit est dangereux à chaque lot. Son absence n'est pas une garantie d'absence de contamination.
@@ -110,7 +120,7 @@ Ne jamais employer « mention abusive », « fraude » ou « produit sûr » san
 
 Produire un objet conforme à `schemas/trace-investigation.schema.json` si le fichier est disponible. À défaut, reprendre les champs décrits ci-dessous. Inclure les sources, dates, pièces, questions, réponses et statut. N'inclure aucune donnée personnelle superflue.
 
-Le dossier doit séparer les éléments publics et privés. Ne pas verser automatiquement les courriels privés, noms de salariés, coordonnées ou pièces confidentielles à l'observatoire public. Préparer une version expurgée et demander le consentement avant toute publication.
+Destination du dossier : la mémoire externe déclarée par l'utilisateur, écrite par le LLM hôte sur approbation ; ce domaine ne le stocke pas. Le dossier doit séparer les éléments publics et privés. Ne pas verser automatiquement les courriels privés, noms de salariés, coordonnées ou pièces confidentielles à l'observatoire public. Préparer une version expurgée et demander le consentement avant toute publication.
 
 ## Format de restitution
 
