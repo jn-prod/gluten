@@ -11,10 +11,15 @@ Plutôt que de créer un nouvel outil, Gluten donne un contexte de référence �
 - **Les procédures** : des skills au format [Agent Skills](https://agentskills.io), fondés sur les assertions.
   - `gluten-reference` : répondre à une question factuelle ou chiffrée en citant le contexte.
   - `gluten-check` : vérifier un produit à partir d'une photo de l'étiquette, puis d'Open Food Facts.
-  - `resto-check` : évaluer un restaurant (certification par pays, carte, avis), séparément pour les adultes et les enfants.
+  - `resto-check` : évaluer un restaurant (certification par pays, carte, avis), séparément pour les adultes et les enfants. Il appelle obligatoirement `resto-dishes-check` pour l'analyse de la carte et des plats.
+  - `resto-dishes-check` : analyser en détail la carte et les plats d'un restaurant (menus enfants et adultes, ingrédients, prix, allergènes, contaminations croisées) ; appelé par `resto-check`, utilisable seul.
   - `gluten-trace-investigation` : enquêter sur les mentions « peut contenir des traces » liées au gluten, interroger le fabricant et structurer les éléments recueillis.
   - `gluten-trace-escalation` : évaluer si des faits documentés justifient une démarche auprès de SignalConso / DGCCRF et préparer un signalement sans l'envoyer.
 - **Le contexte** : [WORLD_MODEL.md](WORLD_MODEL.md) (acteurs, relations, règles de preuve) et [knowledge/](knowledge/) (notes de lecture et hypothèses, pas encore converties en assertions).
+
+## Contrat de données : mémoire externe
+
+Gluten est une compétence sans état personnel : aucun compte, aucun stockage du statut, des lieux ou du contexte de l'utilisateur. Si l'utilisateur a déclaré une mémoire externe à son LLM (locale, GitHub, API, MCP, serveur…), c'est le LLM hôte qui s'y connecte et en lit les entrées déclarées (statut, lieux vérifiés, contexte de déplacement) ; le produit des skills — vérifications et sélections datées, dossier d'investigation, métadonnées de signalement — est proposé à cette mémoire externe et n'y est écrit, par le LLM hôte, que sur approbation de l'utilisateur. Le consentement d'accès à la mémoire externe, donné au LLM hôte, est distinct de l'approbation d'une action (écrire, envoyer, signaler), demandée au cas par cas. Chaque skill déclare ce contrat dans sa section « Contrat de données ».
 
 ## L'utiliser
 
@@ -37,7 +42,7 @@ Lire les fichiers publiés (aucun HTML, tout est fait pour les machines) :
 - https://gluten.nicolasjouanno.com/gluten-check.json et https://gluten.nicolasjouanno.com/resto-check.json — les règles des procédures
 - https://gluten.nicolasjouanno.com/skills/gluten-trace-investigation/SKILL.md et https://gluten.nicolasjouanno.com/skills/gluten-trace-escalation/SKILL.md — les skills d’investigation et de signalement
 - https://gluten.nicolasjouanno.com/schemas/trace-investigation.schema.json — le format commun des dossiers
-- https://gluten.nicolasjouanno.com/skills/gluten-reference/SKILL.md, https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md, https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md — les skills, à installer tels quels
+- https://gluten.nicolasjouanno.com/skills/gluten-reference/SKILL.md, https://gluten.nicolasjouanno.com/skills/gluten-check/SKILL.md, https://gluten.nicolasjouanno.com/skills/resto-check/SKILL.md, https://gluten.nicolasjouanno.com/skills/resto-dishes-check/SKILL.md — les skills, à installer tels quels
 
 ### En clonant le dépôt
 
