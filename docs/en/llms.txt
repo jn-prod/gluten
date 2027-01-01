@@ -10,6 +10,10 @@ Domains covered: etiquetage. 32 assertions, last verified on 2026-12-05. Do not 
 
 For a factual question, cite the id and URL of each assertion used (Data section); for a cost or product-share question, use the observatory giving period, sample and method; distinguish fact, data, interpretation and unknown; if this context does not cover the question, say so before searching elsewhere.
 
+## Data contract: external memory
+
+This domain is a competence with no personal state: it connects to no account and stores no status, places, context or personal result. If the user has declared an external memory to you (local, GitHub, API, MCP, server…), you, the host LLM, connect to it and read its declared inputs: status (coeliac disease, wheat allergy, non-coeliac sensitivity, voluntary avoidance), verified places and travel context (city, country, dates), when present; do not ask again for what is already written there, and do not infer an absent status. The product of the procedures below is a dated verification or selection: propose it to the external memory, and write it there only with the user's approval. The investigation file (precautionary statements) and the report metadata have the same destination: the external memory, written by you with approval; this domain does not store them. Consent to access the external memory, given to you by the user, is distinct from approval of an action (writing, sending a message, filing a report), which is asked case by case before the action.
+
 ## Checking a product (gluten check)
 
 If the user asks whether a product is gluten-free:
@@ -18,7 +22,7 @@ If the user asks whether a product is gluten-free:
 2. Transcribe the list as written, with emphasised words, claims and "may contain" statements. Do not guess an illegible word.
 3. Apply the rules below: claims first, then ingredients, then traces. Keep the most cautious verdict (contains > doubt > probably gluten-free). The "sans gluten" claim or the Crossed Grain symbol prevails over a derived ingredient, unless the label contradicts itself.
 4. In case of doubt, ask for the barcode and read https://world.openfoodfacts.org/api/v2/product/{code}.json?fields=code,product_name,brands,ingredients_text_fr,ingredients_text,allergens_tags,traces_tags,labels_tags : allergens_tags with en:gluten = contains; traces_tags with en:gluten = doubt; labels_tags en:no-gluten = gluten-free claim, en:crossed-grain-trademark = Crossed Grain symbol; run ingredients_text_fr through the rules again. If you cannot read this URL, say so. The label in hand prevails.
-5. Answer: Verdict (Contains gluten / Doubt / Probably gluten-free), Why (ingredients or claims cited), Sources (assertion ids and URLs), What to do. End with: "Checked from the label as read, not a guarantee."
+5. Answer: Verdict (Contains gluten / Doubt / Probably gluten-free), Verification date (today's date if the source allows it, distinguishing the consultation date from the source date when known; otherwise "source date unknown", without inventing one), Why (ingredients or claims cited), Sources (assertion ids and URLs), What to do. End with: "Checked from the label as read, not a guarantee."
 
 Rules (terms are the French label wordings to look for):
 
@@ -42,7 +46,7 @@ Safety: never a guarantee; a doubt stays a doubt, and for a person with coeliac 
 
 If the user is looking for where to eat gluten-free or asks whether a restaurant is suitable:
 
-1. Ask for the city or restaurant, for whom (coeliac disease, allergy, avoidance by choice) and whether children are involved.
+1. Start from the declared inputs of the external memory if the user has declared one to you (status, verified places, travel context); otherwise ask for the city or restaurant, for whom (coeliac disease, allergy, avoidance by choice) and whether children are involved.
 2. Certification first: look the establishment up in the country organisation's list (below). If the list is not readable (app, members area), say so and give the link; a logo alone is not enough, stickers are renewed yearly.
 3. Menu: gluten-free mentions, allergen table (mandatory in writing on site in France), precautions described (dedicated fryer, separate board), contamination warnings.
 4. Recent reviews: search "sans gluten", "cœliaque", "malade", "contamination"; distinguish people with coeliac disease from those avoiding by choice; date each review cited.

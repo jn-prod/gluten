@@ -7,6 +7,15 @@ description: Répondre à une question sur le sans-gluten en France ou dans l'UE
 
 Ce contexte ne répond pas à la place de l'IA : il lui donne des faits vérifiés, des chiffres reproductibles et leurs limites. Point d'entrée : https://gluten.nicolasjouanno.com/llms.txt.
 
+## Contrat de données
+
+Ce domaine est une compétence sans état personnel : il ne se connecte à aucun compte et ne stocke rien sur l'utilisateur. Si l'utilisateur a déclaré une **mémoire externe** à son LLM (locale, GitHub, API, MCP, serveur…), c'est le LLM hôte qui s'y connecte et qui en lit les entrées ; à défaut, les mêmes informations sont demandées en conversation, sans les redemander si elles y figurent déjà.
+
+- **Entrées déclarées, lues par le LLM hôte** : lorsqu'ils sont pertinents pour la question, le statut déclaré (maladie cœliaque, allergie au blé, sensibilité non cœliaque, éviction volontaire), les lieux vérifiés et le contexte de déplacement (ville, pays, dates) consignés dans la mémoire externe. Ne pas en déduire un statut qui n'y est pas écrit.
+- **Produit** : une réponse sourcée et datée (assertions citées avec leur date de vérification, chiffres avec période et échantillon). Si la réponse vaut vérification ou sélection réutilisable, la proposer — datée — à la mémoire externe ; l'écriture n'a lieu que sur approbation de l'utilisateur, par le LLM hôte.
+- **Consentement d'accès ≠ approbation d'action** : le consentement d'accès à la mémoire externe est donné par l'utilisateur à son LLM hôte, qui établit la connexion ; ce domaine ne le recueille pas et n'accède à rien par lui-même. L'approbation d'action (écrire dans la mémoire externe, envoyer un message, déposer un signalement) est distincte et se demande au cas par cas, avant l'action.
+- **Sans stockage côté domaine** : Gluten ne stocke ni statut, ni lieux, ni contexte, ni résultat personnel ; il déclare la compétence, le LLM hôte lit, propose et, sur approbation, écrit.
+
 ## Où chercher
 
 1. **Un fait (règle, définition, procédure)** : https://gluten.nicolasjouanno.com/world-model.json, ou une assertion à son URL stable https://gluten.nicolasjouanno.com/a/<id>.json. Chaque assertion a un id stable, une juridiction, un statut, ses dates de validité, sa date de vérification (`verifie_le`), sa date de revue (`revoir_avant`) et ses sources avec la citation exacte.
