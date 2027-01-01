@@ -39,24 +39,69 @@ jobs:
         id: tests
         run: pnpm test
 
+      # Relevés indépendants : chaque source relève puis persiste son seul
+      # fichier, sans condition success() sur l'autre source. Un échec prix
+      # (par exemple Open Prices HTTP 429) n'empêche ni le relevé ni la
+      # persistance des allergènes, et inversement ; le fichier de la source
+      # en échec reste celui du relevé précédent, avec son generated_at et sa
+      # periode propres. Le bilan final remet le run en échec si une source a
+      # échoué, après persistance de celle qui a réussi.
       - name: Relever les prix
-        if: ${{ github.event_name != 'pull_request' }}
+        id: prix
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' }}
         run: pnpm run observatoire
 
-      - name: Relever les allergènes
-        if: ${{ success() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' }}
-        run: pnpm run allergenes
-
-      - name: Persister les données
-        if: ${{ success() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' }}
+      - name: Persister les prix
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' && steps.prix.outcome == 'success' }}
+        env:
+          FICHIER: data/observatoire.json
+          LIBELLE: prix
+          MESSAGE: 'data(observatoire): relevé mensuel du surcoût sans gluten'
         run: |
-          if [ -z "$(git status --porcelain -- data/observatoire.json data/allergenes.json)" ]; then
+          node -e 'const fs = require("fs"); const r = JSON.parse(fs.readFileSync(process.env.FICHIER, "utf8")); const ligne = `${process.env.LIBELLE} : relevé du ${r.generated_at}, période ${r.periode.depuis} → ${r.periode.jusqu} (${r.periode.nature ?? "nature non précisée"})`; console.log(ligne); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, ligne + "\\n");'
+          if [ -z "$(git status --porcelain -- "$FICHIER")" ]; then
             echo 'Aucun changement.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- data/observatoire.json data/allergenes.json
-          git commit -m 'data(observatoire): relevé mensuel du surcoût sans gluten et des allergènes'
+          git add -- "$FICHIER"
+          git commit -m "$MESSAGE"
           git pull --rebase
           git push
+
+      - name: Relever les allergènes
+        id: allergenes
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' }}
+        run: pnpm run allergenes
+
+      - name: Persister les allergènes
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' && steps.allergenes.outcome == 'success' }}
+        env:
+          FICHIER: data/allergenes.json
+          LIBELLE: allergènes
+          MESSAGE: 'data(observatoire): relevé mensuel des allergènes'
+        run: |
+          node -e 'const fs = require("fs"); const r = JSON.parse(fs.readFileSync(process.env.FICHIER, "utf8")); const ligne = `${process.env.LIBELLE} : relevé du ${r.generated_at}, période ${r.periode.depuis} → ${r.periode.jusqu} (${r.periode.nature ?? "nature non précisée"})`; console.log(ligne); if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, ligne + "\\n");'
+          if [ -z "$(git status --porcelain -- "$FICHIER")" ]; then
+            echo 'Aucun changement.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$FICHIER"
+          git commit -m "$MESSAGE"
+          git pull --rebase
+          git push
+
+      - name: Bilan des relevés
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.tests.outcome == 'success' && (steps.prix.outcome != 'success' || steps.allergenes.outcome != 'success') }}
+        env:
+          PRIX: ${{ steps.prix.outcome }}
+          ALLERGENES: ${{ steps.allergenes.outcome }}
+        run: |
+          for fichier in data/observatoire.json data/allergenes.json; do
+            FICHIER="$fichier" node -e 'const fs = require("fs"); const r = JSON.parse(fs.readFileSync(process.env.FICHIER, "utf8")); console.log(`${process.env.FICHIER} : generated_at ${r.generated_at}, période ${r.periode.depuis} → ${r.periode.jusqu} (${r.periode.nature ?? "nature non précisée"})`);'
+          done
+          echo "::error::Relevé incomplet : prix=$PRIX, allergènes=$ALLERGENES. La source réussie a été persistée ; le fichier de la source en échec reste celui du relevé précédent, à la fraîcheur indiquée ci-dessus."
+          exit 1
