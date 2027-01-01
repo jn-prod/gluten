@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0
+
+### Minor Changes
+
+- 389bc4b: Ajoute une suite d’évaluation agent : 24 cas dorés publiés en `evaluation.json` avec leur schéma et un protocole d’évaluation, pour vérifier les réponses des IA qui lisent ce contexte.
+- 9f850a8: Ajoute une version anglaise du `llms.txt` (`/en/llms.txt`), générée depuis les mêmes sources que la version française, avec mentions réciproques ; les assertions restent en français avec leurs identifiants stables.
+- 238fef4: Observatoire : `allergenes.json` porte désormais une période explicite (instantané du jour du relevé), le surcoût couvre trois catégories de plus (biscuits, céréales de petit-déjeuner, plats préparés) et les relevés sont régénérés.
+- a2c4bd6: Ajoute les tombstones d’assertions : un registre des ids retirés ou remplacés, dont l’export génère une page JSON à l’URL stable de l’assertion (statut, date, raison, remplaçante), avec validation et tests. Aucune assertion réelle n’est retirée.
+
+### Patch Changes
+
+- b4a8b72: Déclare le contrat de données de la mémoire externe dans chaque skill (entrées déclarées lues par le LLM hôte, vérifications et sélections datées proposées sur approbation, destinations du dossier d'investigation et des métadonnées de signalement, consentement d'accès distinct de l'approbation d'action), ajoute la date de vérification au format `gluten-check`, le paragraphe correspondant au générateur du `llms.txt` (français et anglais) et aligne le README sur `resto-dishes-check`. Export à régénérer avant fusion.
+- cb80fdf: Régénère les exports publiés : 32 assertions exposées, skills trace et leur schéma publiés dans `docs/`, `resto-check` à jour avec sa délégation obligatoire, `llms.txt` mentionnant les skills trace. Corrige aussi les messages « npm run export » en « pnpm run export ».
+- 63285d1: Découple les relevés prix et allergènes de l'observatoire : chaque source persiste indépendamment son fichier (écriture atomique, uniquement si le relevé est complet), l'échec d'une source ne perd plus l'autre et laisse son fichier précédent intact, et chaque fichier explicite sa propre fraîcheur (`generated_at` de fin de relevé, `periode.nature`).
+- 5583e24: Distribue le skill d’analyse détaillée des plats dans les exports et les environnements d’agents, et renforce les garde-fous d’architecture pour détecter automatiquement les modules et leurs frontières.
+
 Les entrées antérieures à l'adoption de Changesets ont été reconstituées à partir des descriptions des pull requests fusionnées. Elles décrivent l'évolution du dépôt, pas une garantie que chaque fonctionnalité historique est encore présente.
 
 ## 0.1.0 — 2026-12-06
