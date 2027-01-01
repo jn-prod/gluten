@@ -22,8 +22,10 @@ async function enParallele(elements, travail, limite) {
 }
 
 export async function releverSurcout({ produitsDeCategorie, prixEnFrance, maintenant = () => new Date().toISOString(), parallele = 4 }) {
-  const generatedAt = maintenant();
-  const periode = fenetre(generatedAt);
+  // La fenêtre de prix est figée au début du relevé ; `generated_at` est
+  // l'instant de fin, une fois toutes les requêtes réussies. Les deux sont
+  // propres à cette source et ne disent rien de la fraîcheur des allergènes.
+  const periode = { ...fenetre(maintenant()), nature: "fenetre_glissante_12_mois" };
   const produits = [];
   for (const { type, categories, standard } of TYPES) {
     const parCode = new Map();
@@ -35,7 +37,7 @@ export async function releverSurcout({ produitsDeCategorie, prixEnFrance, mainte
     produits.push(comparer(type, await enParallele(sansGluten, prixDe, parallele), await enParallele(reference, prixDe, parallele)));
   }
   return {
-    generated_at: generatedAt,
+    generated_at: maintenant(),
     periode,
     source: { nom: "Open Prices, Open Food Facts", licence: "ODbL", url: "https://prices.openfoodfacts.org" },
     methode: "médiane au kilo des médianes par produit, prix saisis en France ; sans gluten : label ou catégorie sans gluten",

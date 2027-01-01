@@ -7,6 +7,15 @@ description: Évaluer un restaurant pour une personne qui mange sans gluten en v
 
 Évaluer le niveau de confiance qu'on peut accorder à un restaurant pour une personne qui mange sans gluten (maladie cœliaque, allergie au blé ou éviction par choix). La grille de référence est https://gluten.nicolasjouanno.com/resto-check.json ; les règles de droit citées sont des assertions : https://gluten.nicolasjouanno.com/a/<id>.json.
 
+## Contrat de données
+
+Ce domaine est une compétence sans état personnel : il ne se connecte à aucun compte et ne stocke rien sur l'utilisateur. Si l'utilisateur a déclaré une **mémoire externe** à son LLM (locale, GitHub, API, MCP, serveur…), c'est le LLM hôte qui s'y connecte et qui en lit les entrées ; à défaut, les mêmes informations sont demandées en conversation, sans les redemander si elles y figurent déjà.
+
+- **Entrées déclarées, lues par le LLM hôte** : le statut déclaré (y compris la présence éventuelle d'enfants et leur statut), les lieux vérifiés (établissements déjà évalués, avec leur date) et le contexte de déplacement (ville, pays, dates, contraintes) consignés dans la mémoire externe, lorsqu'ils y figurent. Ne poser en conversation que les questions dont la réponse manque et change l'évaluation.
+- **Produit** : une évaluation datée et, pour une recherche dans une ville, une sélection datée d'établissements classés par niveau de preuve. Les proposer à la mémoire externe comme vérification/sélection datée ; l'écriture n'a lieu que sur approbation de l'utilisateur, par le LLM hôte.
+- **Consentement d'accès ≠ approbation d'action** : le consentement d'accès à la mémoire externe est donné par l'utilisateur à son LLM hôte, qui établit la connexion ; ce domaine ne le recueille pas et n'accède à rien par lui-même. L'approbation d'action (écrire dans la mémoire externe, envoyer un message, déposer un signalement) est distincte et se demande au cas par cas, avant l'action.
+- **Sans stockage côté domaine** : Gluten ne stocke ni statut, ni lieux, ni contexte, ni résultat personnel ; il déclare la compétence, le LLM hôte lit, propose et, sur approbation, écrit.
+
 ## Responsabilités
 
 Ce skill est le **parent**. Il orchestre l'évaluation du restaurant dans son ensemble : identité de l'établissement, certification, sources officielles, avis, pratiques générales, appel et verdict global.
@@ -26,7 +35,7 @@ Dépendances obligatoires : `resto-dishes-check`.
 
 ## Procédure
 
-1. **Cadrer** : identifier la ville ou le restaurant visé, le contexte (personne cœliaque, allergie, éviction par choix) et la présence éventuelle d'enfants. Si une information indispensable manque et change la réponse, poser une seule question ciblée.
+1. **Cadrer** : partir des entrées déclarées lues par le LLM hôte dans la mémoire externe (statut, lieux vérifiés, contexte de déplacement) si elle existe ; sinon identifier en conversation la ville ou le restaurant visé, le contexte (personne cœliaque, allergie, éviction par choix) et la présence éventuelle d'enfants. Si une information indispensable manque et change la réponse, poser une seule question ciblée.
 2. **Identifier l'établissement** : vérifier le nom exact, l'adresse, le pays et, si possible, le site officiel. Éviter de mélanger des établissements homonymes.
 3. **Certification d'abord** : trouver l'organisme du pays dans organismes et consulter sa liste.
    - Liste public-web : la lire et chercher l'établissement.

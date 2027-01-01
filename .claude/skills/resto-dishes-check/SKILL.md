@@ -9,9 +9,18 @@ Contrôler les plats et les préparations d'un restaurant pour une personne qui 
 
 La grille de référence est https://gluten.nicolasjouanno.com/resto-check.json. Les règles de droit citées sont des assertions : https://gluten.nicolasjouanno.com/a/<id>.json.
 
+## Contrat de données
+
+Ce domaine est une compétence sans état personnel : il ne se connecte à aucun compte et ne stocke rien sur l'utilisateur. Si l'utilisateur a déclaré une **mémoire externe** à son LLM (locale, GitHub, API, MCP, serveur…), c'est le LLM hôte qui s'y connecte et qui en lit les entrées ; à défaut, les mêmes informations sont demandées en conversation, sans les redemander si elles y figurent déjà.
+
+- **Entrées déclarées, lues par le LLM hôte** : le statut déclaré (adulte et, le cas échéant, enfant), les lieux vérifiés (établissement ou carte déjà analysés, avec leur date) et le contexte de déplacement (ville, pays, dates) consignés dans la mémoire externe, lorsqu'ils y figurent, en plus des entrées transmises par le skill parent ou l'utilisateur ci-dessous.
+- **Produit** : une analyse datée de la carte et des plats (sources, prix affichés, risques à vérifier, inconnues). La proposer à la mémoire externe comme vérification datée ; l'écriture n'a lieu que sur approbation de l'utilisateur, par le LLM hôte.
+- **Consentement d'accès ≠ approbation d'action** : le consentement d'accès à la mémoire externe est donné par l'utilisateur à son LLM hôte, qui établit la connexion ; ce domaine ne le recueille pas et n'accède à rien par lui-même. L'approbation d'action (écrire dans la mémoire externe, envoyer un message, déposer un signalement) est distincte et se demande au cas par cas, avant l'action.
+- **Sans stockage côté domaine** : Gluten ne stocke ni statut, ni lieux, ni contexte, ni résultat personnel ; il déclare la compétence, le LLM hôte lit, propose et, sur approbation, écrit.
+
 ## Entrées
 
-Accepter, selon ce qui est disponible :
+Accepter, selon ce qui est disponible — y compris les entrées déclarées lues par le LLM hôte dans la mémoire externe (voir « Contrat de données ») :
 - nom, adresse et pays du restaurant ;
 - contexte alimentaire (cœliaque, allergie au blé, éviction par choix) ;
 - liens du site officiel, carte, menus, PDF, menu en ligne ou page de réservation ;

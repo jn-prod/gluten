@@ -5,6 +5,16 @@ description: Évaluer si un dossier documenté sur une mention de précaution li
 
 # Escalade et signalement des mentions de précaution liées au gluten
 
+## Contrat de données
+
+Ce domaine est une compétence sans état personnel : il ne se connecte à aucun compte et ne stocke rien sur l'utilisateur. Si l'utilisateur a déclaré une **mémoire externe** à son LLM (locale, GitHub, API, MCP, serveur…), c'est le LLM hôte qui s'y connecte et qui en lit les entrées ; à défaut, les mêmes informations sont demandées en conversation, sans les redemander si elles y figurent déjà.
+
+- **Entrées déclarées, lues par le LLM hôte** : le statut déclaré, les lieux vérifiés (lieu et pays d'achat) et le contexte de déplacement consignés dans la mémoire externe, lorsqu'ils y figurent, ainsi que le dossier d'investigation qui y serait conservé.
+- **Produit** : une orientation datée et, le cas échéant, un brouillon de signalement factuel, jamais envoyé par ce domaine. Les proposer à la mémoire externe comme vérification datée ; l'écriture n'a lieu que sur approbation de l'utilisateur, par le LLM hôte.
+- **Destination des métadonnées de signalement** : la mémoire externe déclarée par l'utilisateur, écrite par le LLM hôte sur approbation, après confirmation du dépôt par l'utilisateur (date, canal, référence si disponible, statut déclaré). Ce domaine ne stocke ni métadonnées ni dossier ; sans mémoire externe ni approbation, elles sont seulement restituées en conversation.
+- **Consentement d'accès ≠ approbation d'action** : le consentement d'accès à la mémoire externe est donné par l'utilisateur à son LLM hôte, qui établit la connexion ; ce domaine ne le recueille pas et n'accède à rien par lui-même. L'approbation d'action (écrire dans la mémoire externe, envoyer un message, déposer un signalement) est distincte et se demande au cas par cas, avant l'action.
+- **Sans stockage côté domaine** : Gluten ne stocke ni statut, ni lieux, ni contexte, ni résultat personnel ; il déclare la compétence, le LLM hôte lit, propose et, sur approbation, écrit.
+
 ## Objectif
 
 Aider l'utilisateur à déterminer si des faits précis justifient un signalement ou une demande d'information à la DGCCRF. Ce skill intervient idéalement après `gluten-trace-investigation`, mais peut analyser un dossier existant.
@@ -91,7 +101,7 @@ Vérifier la catégorie et le parcours actuellement proposés par SignalConso av
 
 ### 6. Mettre à jour le dossier
 
-Après que l'utilisateur confirme le dépôt, enregistrer uniquement les métadonnées qu'il souhaite conserver : date, canal, référence du signalement si disponible, statut déclaré par l'utilisateur. Ne pas supposer que la DGCCRF a enquêté ou conclu.
+Après que l'utilisateur confirme le dépôt, proposer d'enregistrer uniquement les métadonnées qu'il souhaite conserver — date, canal, référence du signalement si disponible, statut déclaré par l'utilisateur — dans sa mémoire externe déclarée, écrite par le LLM hôte sur approbation ; ce domaine ne les stocke pas. Ne pas supposer que la DGCCRF a enquêté ou conclu.
 
 ## Format de restitution
 
